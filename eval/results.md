@@ -123,19 +123,26 @@ false that would mislead the student.
 | Qwen 3.5 9B | 0.63 | 0.10 | 0.19 | 0.09 | 0.59 | 0.22 | 0.16 | 0.04 |
 | Qwen 3.5 4B | 0.50 | 0.11 | 0.33 | 0.07 | 0.47 | 0.24 | 0.24 | 0.06 |
 
-What can be counted without a judge (`scripts/eval_answers.py`), on the 60 unanswerable and all questions:
+What can be counted without a judge (`scripts/eval_answers.py`), dev / test. "Refused" includes refusals in words without
+the agreed NOT_COVERED; they are recognised by a pattern that also catches a few real answers.
 
-| Model | dev answered although unanswerable | test | dev refused in words, without NOT_COVERED | test | median seconds on L4 |
-|---|---|---|---|---|---|
-| Gemma 4 26B (MoE) | 0.02 | 0.00 | 0.02 | 0.03 | 1.89 |
-| Gemma 4 E4B | 0.05 | 0.00 | 0.02 | 0.00 | 1.33 |
-| Qwen 3.5 9B | 0.02 | 0.00 | 0.04 | 0.01 | 3.44 |
-| Qwen 3.5 4B | 0.05 | 0.05 | 0.17 | 0.10 | 2.36 |
+| Model | refused although answerable | answered although unanswerable | refused in words | wrong language | no citation | citation of a missing passage | median seconds on L4 |
+|---|---|---|---|---|---|---|---|
+| Gemma 4 26B (MoE) | 0.05 / 0.06 | 0.02 / 0.00 | 0.02 / 0.03 | 0.01 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 1.89 |
+| Gemma 4 E4B | 0.04 / 0.02 | 0.05 / 0.00 | 0.02 / 0.00 | 0.00 / 0.00 | 0.01 / 0.00 | 0.00 / 0.00 | 1.33 |
+| Qwen 3.5 9B | 0.09 / 0.06 | 0.02 / 0.00 | 0.04 / 0.01 | 0.00 / 0.02 | 0.00 / 0.00 | 0.00 / 0.00 | 3.44 |
+| Qwen 3.5 4B | 0.05 / 0.02 | 0.05 / 0.05 | 0.17 / 0.10 | 0.00 / 0.00 | 0.00 / 0.02 | 0.00 / 0.02 | 2.36 |
 
 Chosen on dev: Gemma 4 26B. It is correct more often than E4B (14 questions against 1, sign test p = 0.001); the
 difference in wrong answers is too small to be certain. Both Qwen models mislead the student much more often. E4B is the
 fallback if 26B is too slow on the laptop, which has not been measured. Typical errors of E4B: rules that depend on when
 the student started, and left-out conditions.
 
-Limits: one judge, which is strict; a sample of its verdicts was read against the reference answers, and some "wrong"
-verdicts are debatable (q021, q087, q145). The questions were drafted from the documents, so real questions will be harder.
+Refusing is left to the language model. Gemma 4 26B alone answered only 0.02 (dev) and 0.00 (test) of the unanswerable
+questions, so `src/` does not use the lenient reranker threshold of step 7 (0.068) by default: it would needlessly refuse
+up to another 4 % of the answerable questions. Test has only 19 unanswerable questions.
+
+Limits: the judge, Gemini, is from the same family as the two Gemma models and may prefer their style, although it did
+not see the model names. It is a single, strict judge; a sample of its verdicts was read against the reference answers,
+and some "wrong" verdicts are debatable (q021, q087, q145). The questions were drafted from the documents, so real
+questions will be harder.

@@ -90,7 +90,7 @@ def detect_lang(text: str) -> str | None:
 def refusal_flags(answerable: bool, answer: str) -> list[str]:
     """Issue tags about refusing or answering."""
     flags = []
-    if answerable and is_refusal(answer):
+    if answerable and (is_refusal(answer) or is_worded_refusal(answer)):
         flags.append("refused_ans")
     if is_worded_refusal(answer):
         flags.append("no_marker")
@@ -113,9 +113,9 @@ def answer_flags(question: dict, row: dict, passage_count: int | None) -> list[s
     if detect_lang(answer) not in (None, question["lang"]):
         flags.append("wrong_lang")
     cites = cited_numbers(answer)
-    if not cites:
+    if not cites and not is_worded_refusal(answer):
         flags.append("no_cite")
-    elif passage_count is not None and any(n < 1 or n > passage_count for n in cites):
+    if passage_count is not None and any(n < 1 or n > passage_count for n in cites):
         flags.append("bad_cite")
     return flags
 
@@ -255,6 +255,7 @@ def self_check() -> None:
     assert flags("NOT_COVERED: not in the regulations.", gold=[]) == []
     assert "answered_unans" in flags("The fee is 100 euros per semester [P1].", gold=[])
     assert flags("The passages do not contain the fee [P1].", gold=[]) == ["no_marker"]
+    assert flags("The passages do not contain the number of credits.") == ["refused_ans", "no_marker"]
 
 
 def parse_args() -> argparse.Namespace:
