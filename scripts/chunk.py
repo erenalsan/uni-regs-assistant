@@ -24,8 +24,10 @@ OUT = PROCESSED / "chunks.jsonl"
 
 MAX_SECTION = 1500  # decides which passages exist; the eval gold names them, so changing it changes the gold ids
 MAX_CHARS = 1200  # header and context come on top; together they stay below the 512 tokens of e5
+# a new line that starts with "(2) "
 PARA_RE = re.compile(r"\n(?=\(\d+\) )")
 
+# how the first line of a chunk names its document; filled with the metadata
 DOC_LABEL = {
     "AStuPO": "Allgemeine Studien- und Prüfungsordnung (AStuPO) {level}, {programme}",
     "FStuPO": "Fachstudien- und Prüfungsordnung (FStuPO) {programme}",
@@ -33,6 +35,7 @@ DOC_LABEL = {
 
 
 def doc_label(meta: dict, docs: dict[str, dict]) -> str:
+    """Name of a document; an amendment also names the document it changes."""
     if meta["doc_type"] == "amendment":
         return f"Änderungssatzung {meta['version_date']} zu: {doc_label(docs[meta['amends_doc']]['metadata'], docs)}"
     return DOC_LABEL[meta["doc_type"]].format(**meta)
@@ -46,46 +49,63 @@ def preamble_section(doc: dict) -> dict:
 
 def passages(section: dict) -> list[tuple[str, str]]:
     """(reference, text) of the passages of a section: the whole § or its paragraphs."""
-    text = section["text"]
-    parts = PARA_RE.split(text) if len(text) > MAX_SECTION else [text]
-    result = []
+    name, text = section["section"], section["text"]
     signature = text.find(" Ausgefertigt aufgrund")  # who signed and announced it: not part of the rule
     if signature > 0:
-        parts = [text[:signature]]
-        result.append((section["section"] + " Ausfertigung", text[signature:].strip()))
+        return [(f"{name} Ausfertigung", text[signature:].strip()), (name, text[:signature])]
+    if len(text) <= MAX_SECTION:
+        return [(name, text)]
+
+    parts = PARA_RE.split(text)
+    result = []
     for part in parts:
         number = re.match(r"\((\d+)\) ", part) if len(parts) > 1 else None
-        result.append((section["section"] + (f" Abs. {number.group(1)}" if number else ""), part))
+        result.append((f"{name} Abs. {number.group(1)}" if number else name, part))
     return result
 
 
 def section_texts(doc: dict) -> dict[str, str]:
+    """§ -> its text, to look up references."""
     return {s["section"]: s["text"] for s in doc["sections"]}
 
 
+def section_titles(doc: dict) -> dict[str, str]:
+    """§ -> its title."""
+    return {s["section"]: s["title"] for s in doc["sections"]}
+
+
+def general_rules(level: str, docs: dict[str, dict]) -> dict[str, str]:
+    """Sections of the general regulations (AStuPO) for a degree level."""
+    return next(section_texts(doc) for doc in docs.values()
+                if doc["metadata"]["doc_type"] == "AStuPO" and doc["metadata"]["level"] == level)
+
+
+def header_line(label: str, ref: str, section: dict, base_titles: dict[str, str]) -> str:
+    """"<document> – § 9 Abs. 3 <title>"; for an amendment item also the § it changes, with the title of that §."""
+    header = f"{label} – {ref} {section['title']}".strip()
+    changed = section.get("amends")
+    if not changed:
+        return header
+    return header + f" (ändert {changed} {base_titles.get(changed, '')}".rstrip() + ")"
+
+
 def chunks_for(doc: dict, stem: str, docs: dict[str, dict]) -> list[dict]:
+    """All chunks of one document. The links are still empty: connect() fills them when all chunks exist."""
     meta = doc["metadata"]
     label = doc_label(meta, docs)
-    general = next(section_texts(d) for d in docs.values()
-                   if d["metadata"]["doc_type"] == "AStuPO" and d["metadata"]["level"] == meta["level"])
-    amended = {s["section"]: s["title"] for s in docs[meta["amends_doc"]]["sections"]} if meta["amends_doc"] else {}
-    own = section_texts(doc)
-    out = []
+    own, general = section_texts(doc), general_rules(meta["level"], docs)
+    base_titles = section_titles(docs[meta["amends_doc"]]) if meta["amends_doc"] else {}
+    chunks = []
     for section in [preamble_section(doc), *doc["sections"]]:
         for ref, passage in passages(section):
-            header = f"{label} – {ref} {section['title']}".strip()
-            if section.get("amends"):
-                header += f" (ändert {section['amends']} {amended.get(section['amends'], '')})".replace(" )", ")")
+            header = header_line(label, ref, section, base_titles)
+            is_rule = meta["doc_type"] != "amendment" and ref != "Präambel"  # amendments get their context later
             pieces = split_passage(passage, MAX_CHARS)
             for number, piece in enumerate(pieces, 1):
-                is_rule = meta["doc_type"] != "amendment" and ref != "Präambel"
-                out.append({
+                chunks.append({
                     "id": f"{stem}#{ref}" + (f" [{number}/{len(pieces)}]" if len(pieces) > 1 else ""),
                     "doc": stem,
-                    "doc_type": meta["doc_type"],
-                    "level": meta["level"],
-                    "programme": meta["programme"],
-                    "version_date": meta["version_date"],
+                    **{field: meta[field] for field in ("doc_type", "level", "programme", "version_date")},
                     "section": section["section"],
                     "ref": ref,
                     "amends": section.get("amends"),
@@ -93,10 +113,11 @@ def chunks_for(doc: dict, stem: str, docs: dict[str, dict]) -> list[dict]:
                     "context": cited_quotes(piece, section["section"], own, general) if is_rule else "",
                     "links": [],
                 })
-    return out
+    return chunks
 
 
 def main() -> None:
+    """Chunk every document, connect the amendments and write the result."""
     docs = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in sorted(PROCESSED.glob("*.json"))}
     chunks = [c for stem, doc in docs.items() for c in chunks_for(doc, stem, docs)]
     connect(chunks, docs)

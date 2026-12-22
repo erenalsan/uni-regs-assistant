@@ -1,4 +1,8 @@
-"""Score question-passage pairs with the cross-encoder BAAI/bge-reranker-v2-m3 (CPU)."""
+"""Score how well a passage answers a question, with the cross-encoder BAAI/bge-reranker-v2-m3 on the CPU.
+
+An embedding model reads question and passage separately; a cross-encoder reads them together. That is more accurate
+but slow (almost a second per pair), so it only scores the best candidates of the embedding search.
+"""
 
 import hashlib
 import json
@@ -10,32 +14,45 @@ BATCH = 8
 MAX_TOKENS = 640  # question, chunk and context fit
 CACHE = Path(__file__).resolve().parent.parent / "data" / "processed" / "embeddings" / "rerank.json"
 
+Pair = tuple[str, str]  # (question, passage)
 
-def score_new(pairs: list[tuple[str, str]]) -> list[float]:
+
+def sigmoid(value: float) -> float:
+    """Map the raw model output to 0..1."""
+    return 1 / (1 + math.exp(-value))
+
+
+def score_new(pairs: list[Pair]) -> list[float]:
+    """Run the model on pairs that are not in the cache yet."""
+    # imported here because loading torch takes seconds and is not needed when everything is cached
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID, dtype=torch.float32).eval()
-    order = sorted(range(len(pairs)), key=lambda i: len(pairs[i][1]))
-    result = [0.0] * len(pairs)
+
+    relevance = [0.0] * len(pairs)
+    order = sorted(range(len(pairs)), key=lambda i: len(pairs[i][1]))  # similar lengths together: less padding
     for start in range(0, len(order), BATCH):
         rows = order[start:start + BATCH]
-        batch = tokenizer([pairs[i][0] for i in rows], [pairs[i][1] for i in rows], padding=True,
-                          truncation="only_second", max_length=MAX_TOKENS, return_tensors="pt")
+        questions, passages = zip(*(pairs[i] for i in rows))
+        batch = tokenizer(list(questions), list(passages), padding=True, truncation="only_second",
+                          max_length=MAX_TOKENS, return_tensors="pt")
         with torch.inference_mode():
-            for i, logit in zip(rows, model(**batch).logits[:, 0].tolist()):
-                result[i] = 1 / (1 + math.exp(-logit))
-    return result
+            logits = model(**batch).logits[:, 0].tolist()
+        for i, logit in zip(rows, logits):
+            relevance[i] = sigmoid(logit)
+    return relevance
 
 
-def rerank_scores(pairs: list[tuple[str, str]]) -> list[float]:
-    """Relevance 0..1 per (question, passage); every pair is scored once and then read from the cache."""
+def rerank_scores(pairs: list[Pair]) -> list[float]:
+    """Relevance from 0 to 1 of every pair; each pair is scored once and then read from the cache."""
+    # shortcut: the keys do not contain MODEL_ID or MAX_TOKENS, delete the cache file when one of them changes
     keys = [hashlib.sha256("\0".join(pair).encode()).hexdigest() for pair in pairs]
     known = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    new = {k: pair for k, pair in zip(keys, pairs) if k not in known}
+    new = {key: pair for key, pair in zip(keys, pairs) if key not in known}
     if new:
         known |= zip(new, score_new(list(new.values())))
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.write_text(json.dumps(known))
-    return [known[k] for k in keys]
+    return [known[key] for key in keys]

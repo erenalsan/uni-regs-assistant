@@ -5,13 +5,16 @@ Only names and degree words count. An unclear question gets no programme and is 
 
 import re
 
+# How questions name a programme or a degree level, in German and English. Upper and lower case do not matter.
 AI = r"\b(ai|ki|artificial intelligence)[ -]engineering\b|\baie\b"
 INTERNET = r"\binternet[ -]computing\b"
 INFORMATIK = r"\b(informatik|computer science)\b"
 MATHEMATICS = r"\bmathemati(k|cs)\b"
+# also matches "Masterarbeit" and "Masterstudium", but not the English words "mastering" and "mastery"
 MASTER = r"\b(master(?!ing|y)|m\.? ?sc\b)"
 BACHELOR = r"\b(bachelor|b\.? ?sc\b)"
 
+# (pattern, level, name in metadata.csv)
 PROGRAMMES = [
     (AI, "master", "M.Sc. Artificial Intelligence Engineering"),
     (INTERNET, "bachelor", "B.Sc. Internet Computing"),
@@ -19,12 +22,15 @@ PROGRAMMES = [
     (INFORMATIK, "bachelor", "B.Sc. Informatik"),
     (MATHEMATICS, "master", "M.Sc. Mathematics"),
 ]
-# these names exist at one level only, so the question need not mention it
+# These names exist at one level only, so the question need not mention "Master" or "Bachelor".
+# Mathematics is missing here because there is a bachelor too, although its regulations are not among our documents.
 UNIQUE = {"M.Sc. Artificial Intelligence Engineering", "B.Sc. Internet Computing"}
 
 
 def mentioned_levels(question: str) -> set[str]:
-    return {level for level, pattern in (("master", MASTER), ("bachelor", BACHELOR)) if re.search(pattern, question, re.I)}
+    """Which degree levels the question names, as a word or as "M.Sc." or "B.Sc."."""
+    patterns = {"master": MASTER, "bachelor": BACHELOR}
+    return {level for level, pattern in patterns.items() if re.search(pattern, question, re.I)}
 
 
 def guess(question: str) -> tuple[str | None, str | None]:
@@ -34,7 +40,9 @@ def guess(question: str) -> tuple[str | None, str | None]:
              if re.search(pattern, question, re.I) and (level in levels or programme in UNIQUE)]
     if len(named) == 1:
         return named[0]
-    return None, levels.pop() if len(levels) == 1 and not named else None
+    if named or len(levels) != 1:  # several programmes, both levels or none: search everything
+        return None, None
+    return None, levels.pop()
 
 
 def in_scope(question: str, chunk: dict) -> bool:
@@ -46,6 +54,7 @@ def in_scope(question: str, chunk: dict) -> bool:
 
 
 def self_check() -> None:
+    """Examples that went wrong once or are easy to get wrong."""
     assert guess("Pflichtmodule im Master Informatik?") == ("M.Sc. Informatik", "master")
     assert guess("Pflichtmodule im Master Wirtschaftsinformatik?") == (None, "master")
     assert guess("Is a bachelor's thesis required for the master?") == (None, None)

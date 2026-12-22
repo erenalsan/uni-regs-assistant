@@ -8,6 +8,13 @@ Reads metadata.csv, processes every file in data/raw/, and writes to data/proces
     <name>.txt   full cleaned text (for checking by eye)
     <name>.json  metadata + list of sections (one per paragraph sign, e.g. "§ 5")
 
+Steps for every document:
+    page_lines            read the lines of every page, tables as Markdown rows
+    drop_headers_footers  remove running headers and page numbers
+    join_lines, clean     join the lines to running text and repair hyphens and sentence numbers
+    split_sections        cut the text at its § headings
+    split_amendment_items cut the change list of an amendment into its numbered items
+
 .doc files are converted to PDF first with LibreOffice:
     sudo apt install -y libreoffice-writer
 """
@@ -30,6 +37,7 @@ OUT_DIR = ROOT / "data" / "processed"
 # Words after a line-end hyphen that mean "Studien- und ..." (keep the hyphen).
 KEEP_HYPHEN_BEFORE = {"und", "oder", "bzw", "sowie", "bis"}
 
+# Control characters put in front of a line to remember what it is. They never occur in the documents.
 ROW = "\x02"  # marks a table row, already formatted as Markdown
 ROW_REST = "\x03"  # marks the rest of a table row that was cut by a page break
 BOLD = "\x01"  # marks lines set entirely in bold; § headings are bold, cross-references are not
@@ -58,11 +66,12 @@ def to_pdf(path: Path) -> Path:
 
 def line_text(spans: list[dict]) -> str:
     """Text of a line; superscript sentence numbers are small digit spans: "5" + "§ 21" -> "[5] § 21"."""
-    size = max((s["size"] for s in spans), default=0)
-    return "".join(
-        f" [{s['text'].strip()}] " if s["text"].strip().isdigit() and s["size"] < 0.8 * size else s["text"]
-        for s in spans
-    ).strip()
+    largest = max((span["size"] for span in spans), default=0)
+    text = ""
+    for span in spans:
+        is_sentence_number = span["text"].strip().isdigit() and span["size"] < 0.8 * largest
+        text += f" [{span['text'].strip()}] " if is_sentence_number else span["text"]
+    return text.strip()
 
 
 def cell_text(words: list[tuple], cell: tuple | None) -> str:
@@ -78,7 +87,7 @@ def cell_text(words: list[tuple], cell: tuple | None) -> str:
     for line_words in lines.values():
         text = append_line(text, " ".join(line_words))
     text = re.sub(r"(?<=\d) -(?=\d)", "-", text).replace("ECTS- LP", "ECTS-LP")  # "5 -9" -> "5-9"
-    return text.replace("|", "/").replace("\n", " ")
+    return text.replace("|", "/").replace("\n", " ")  # "|" and line breaks would end the Markdown cell
 
 
 def table_rows(table, words: list[tuple]) -> list[str]:
@@ -87,12 +96,18 @@ def table_rows(table, words: list[tuple]) -> list[str]:
     lines = [ROW + "| " + " | ".join(row) + " |" for row in rows]
     if any("ECTS" in cell for cell in rows[0]):
         lines.insert(1, ROW + "|" + " --- |" * len(rows[0]))
-    elif not rows[0][0]:
+    elif not rows[0][0]:  # an empty first cell: the page break went through a row
         lines[0] = ROW_REST + lines[0][1:]
     return lines
 
 
+def is_bold(span: dict) -> bool:
+    """Bold according to the font flags or the font name; not every PDF sets both."""
+    return bool(span["flags"] & 16) or "bold" in span["font"].lower()
+
+
 def lines_of_page(page) -> list[str]:
+    """Marked lines of a page in reading order; a table replaces the lines inside its box."""
     words = page.get_text("words")
     tables = {tuple(t.bbox): table_rows(t, words) for t in page.find_tables(use_layout=False).tables}
     lines = []
@@ -108,8 +123,7 @@ def lines_of_page(page) -> list[str]:
                 lines += tables[box]  # the whole table at its first line, nothing for the others
                 tables[box] = []
                 continue
-            spans = [s for s in line["spans"] if s["text"].strip()]
-            bold = all(s["flags"] & 16 or "bold" in s["font"].lower() for s in spans)
+            bold = all(is_bold(span) for span in line["spans"] if span["text"].strip())
             lines.append(BOLD + text if bold else text)
     return lines
 
@@ -121,10 +135,12 @@ def page_lines(pdf: Path) -> list[list[str]]:
 
 
 def edges(page: list[str]) -> set[int]:
+    """Indexes of the first and last lines of a page."""
     return set(range(min(EDGE, len(page)))) | set(range(max(0, len(page) - EDGE), len(page)))
 
 
 def bare_number(line: str) -> int | None:
+    """The number if the line is nothing but a number of up to three digits."""
     text = line.lstrip(BOLD)
     return int(text) if re.fullmatch(r"\d{1,3}", text) else None
 
@@ -133,6 +149,7 @@ def page_number_lines(pages: list[list[str]], threshold: int) -> list[int | None
     """Index of each page's page-number line. Page numbers grow by one per page; table values at a page break do not."""
     candidates = [[(i, value) for i in sorted(edges(page)) if (value := bare_number(page[i])) is not None]
                   for page in pages]
+    # number minus page index is the same on every page for page numbers, and random for table values
     offsets = Counter(o for n, found in enumerate(candidates) for o in {value - n for _, value in found})
     offset, count = max(offsets.items(), key=lambda item: item[1], default=(0, 0))
     if count < threshold:
@@ -147,19 +164,20 @@ def drop_headers_footers(pages: list[list[str]]) -> list[list[str]]:
         return pages
 
     def norm(line: str) -> str:
+        """The line with "#" for every number, so that "Seite 3" and "Seite 4" count as the same header."""
         return re.sub(r"\d+", "#", line.lstrip(BOLD)).strip()
 
-    counts = Counter(key for page in pages for key in {norm(page[i]) for i in edges(page) if bare_number(page[i]) is None})
+    counts = Counter()
+    for page in pages:
+        counts.update({norm(page[i]) for i in edges(page) if bare_number(page[i]) is None})
     threshold = min(len(pages), max(3, len(pages) // 2))
     # "3." is a list number at a page break, not a header
     repeated = {key for key, n in counts.items() if n >= threshold and re.search(r"[^\W\d_]", key)}
     cleaned = []
     for page, number_line in zip(pages, page_number_lines(pages, threshold)):
         edge = edges(page)
-        cleaned.append([
-            ln for i, ln in enumerate(page)
-            if i != number_line and not (i in edge and bare_number(ln) is None and norm(ln) in repeated)
-        ])
+        headers = {i for i in edge if bare_number(page[i]) is None and norm(page[i]) in repeated}
+        cleaned.append([line for i, line in enumerate(page) if i != number_line and i not in headers])
     return cleaned
 
 
@@ -182,14 +200,15 @@ def append_line(out: str, line: str) -> str:
 def merge_row(out: str, rest: str) -> str:
     """Complete the last table row of out with the rest that was on the next page."""
     before, _, last = out.rpartition("\n")
-    cells = zip(*(row.strip().removeprefix("|").removesuffix("|").split("|") for row in (last, rest)), strict=True)
-    return before + "\n| " + " | ".join(append_line(a.strip(), b.strip()).strip() for a, b in cells) + " |"
+    upper, lower = (row.strip().removeprefix("|").removesuffix("|").split("|") for row in (last, rest))
+    cells = [append_line(a.strip(), b.strip()).strip() for a, b in zip(upper, lower, strict=True)]
+    return before + "\n| " + " | ".join(cells) + " |"
 
 
 def join_lines(lines: list[str]) -> str:
     """Join lines into text; § headings and table rows get lines of their own."""
     out = ""
-    in_heading = after_row = False
+    in_heading = after_row = False  # what the previous line was
     for raw in lines:
         bold = raw.startswith(BOLD)
         line = raw.lstrip(BOLD)
@@ -213,6 +232,7 @@ def drop_stray_hyphens(text: str) -> str:
     vocabulary = set(re.findall(r"\w+", text.lower()))
 
     def repair(match: re.Match) -> str:
+        """The joined word if the document uses it elsewhere, else the original, so that real hyphens stay."""
         joined = match.group(1) + match.group(2)
         return joined if joined in vocabulary else match.group(0)
 
@@ -220,6 +240,7 @@ def drop_stray_hyphens(text: str) -> str:
 
 
 def clean(text: str) -> str:
+    """Repair what the conversion to PDF left behind: soft hyphens, superscript sentence numbers, extra spaces."""
     text = re.sub(r"\xad\s*", "", text)  # soft hyphens from the .doc conversion: "beson\xad deren" -> "besonderen"
     text = re.sub(r"([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\s*", lambda m: f"[{m.group(1).translate(SUPERSCRIPTS)}] ", text)  # "²Die" -> "[2] Die"
     text = SENTENCE_NO_RE.sub(r"[\1] ", text)
@@ -231,21 +252,20 @@ def clean(text: str) -> str:
 def split_sections(text: str) -> tuple[str, list[dict]]:
     """Split text into preamble + sections by § headings, skipping the table of contents."""
     lines = text.split("\n")
-    heading_idx = [i for i, ln in enumerate(lines) if SECTION_RE.match(ln)]
+    headings = {i: match for i, line in enumerate(lines) if (match := SECTION_RE.match(line))}
 
     # The table of contents lists "§ 1 ..." too; the body starts at the LAST "§ 1".
-    first_sections = [i for i in heading_idx if SECTION_RE.match(lines[i]).group(1) == "1"]
-    start = first_sections[-1] if first_sections else (heading_idx[0] if heading_idx else len(lines))
-    body_heads = [i for i in heading_idx if i >= start]
+    first_sections = [i for i, match in headings.items() if match.group(1) == "1"]
+    start = first_sections[-1] if first_sections else min(headings, default=len(lines))
+    body = [i for i in headings if i >= start]
 
     preamble = "\n".join(lines[:start]).strip()
     sections = []
-    for n, i in enumerate(body_heads):
-        end = body_heads[n + 1] if n + 1 < len(body_heads) else len(lines)
-        m = SECTION_RE.match(lines[i])
+    for i, end in zip(body, [*body[1:], len(lines)]):  # a section ends where the next one starts
+        number, title = headings[i].groups()
         sections.append({
-            "section": f"§ {m.group(1)}",
-            "title": (m.group(2) or "").strip(),
+            "section": f"§ {number}",
+            "title": (title or "").strip(),
             "text": "\n".join(lines[i + 1:end]).strip(),
         })
     return preamble, sections
@@ -265,66 +285,85 @@ def amended_section(item: str) -> str | None:
 def numbered_items(text: str) -> list[str]:
     """Split "... 1. § 4 wird ... 2. In § 8 ..." at 1., 2., 3., ...; other numbers in the text are quoted lists."""
     starts, position = [], 0
-    while match := re.compile(rf"(?:^|(?<=\s)){len(starts) + 1}\. (?=§|In |Im |Nach |Die |Der |Es )").search(text, position):
+    while True:
+        # only the next number in the sequence, and only in front of a word that starts a change instruction
+        next_item = re.compile(rf"(?:^|(?<=\s)){len(starts) + 1}\. (?=§|In |Im |Nach |Die |Der |Es )")
+        match = next_item.search(text, position)
+        if not match:
+            break
         starts.append(match.start())
         position = match.end()
-    return [text[a:b].strip() for a, b in zip([0, *starts], [*starts, len(text)])]
+    return [text[start:end].strip() for start, end in zip([0, *starts], [*starts, len(text)])]
 
 
 def split_amendment_items(sections: list[dict]) -> list[dict]:
     """Split an amendment's "§ 1" change list into numbered items, each tagged with the § it amends."""
-    out = []
-    for sec in sections:
-        intro, *items = numbered_items(sec["text"]) if sec["section"] == "§ 1" else [sec["text"]]
-        amends = amended_section(intro) if sec["section"] == "§ 1" and not items else None
-        out.append({**sec, "amends": amends, "text": intro})
+    result = []
+    for section in sections:
+        if section["section"] != "§ 1":
+            result.append({**section, "amends": None})
+            continue
+        intro, *items = numbered_items(section["text"])
+        # an amendment with a single change has no numbered list: the intro is the change itself
+        result.append({**section, "amends": None if items else amended_section(intro), "text": intro})
         for item in items:
-            no = ITEM_RE.match(item).group(1)
-            out.append({
-                "section": f"{sec['section']} Nr. {no}",
-                "title": sec["title"],
+            result.append({
+                "section": f"§ 1 Nr. {ITEM_RE.match(item).group(1)}",
+                "title": section["title"],
                 "amends": amended_section(item),
                 "text": item,
             })
-    return out
+    return result
+
+
+def extract(pdf: Path, doc_type: str) -> tuple[str, str, list[dict]]:
+    """(full text, preamble, sections) of one document."""
+    pages = drop_headers_footers(page_lines(pdf))
+    lines = [line for page in pages for line in page]
+    if doc_type == "amendment":
+        lines = mark_amendment_headings(lines)
+    text = clean(join_lines(lines))
+    preamble, sections = split_sections(text)
+    if doc_type == "amendment":
+        sections = split_amendment_items(sections)
+    return text, preamble, sections
+
+
+def warn_about_gaps(sections: list[dict]) -> None:
+    """The § numbers should run 1, 2, 3, ... (§ 2a and amendment items excepted), and no section may be empty."""
+    numbers = [s["section"] for s in sections if re.fullmatch(r"§ \d+", s["section"])]
+    expected = [f"§ {i}" for i in range(1, len(numbers) + 1)]
+    if numbers != expected or not all(s["text"] for s in sections):
+        print(f"  WARNING: section numbering gaps or empty sections: {numbers}")
+
+
+def process(row: dict) -> None:
+    """Extract the document of one metadata row and write its .txt and .json; problems are reported and skipped."""
+    source = RAW_DIR / row["file"]
+    if not source.exists():
+        print(f"missing, skipped: {row['file']}")
+        return
+    try:
+        pdf = to_pdf(source)
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        print(f"conversion failed for {row['file']} (is LibreOffice installed?): {exc}")
+        return
+
+    text, preamble, sections = extract(pdf, row["doc_type"])
+    document = {"metadata": row, "preamble": preamble, "sections": sections}
+    (OUT_DIR / f"{source.stem}.txt").write_text(text, encoding="utf-8")
+    (OUT_DIR / f"{source.stem}.json").write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{row['file']}: {len(text):,} chars, {len(sections)} sections")
+    warn_about_gaps(sections)
 
 
 def main() -> None:
+    """Process every document listed in metadata.csv."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with METADATA.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-
     for row in rows:
-        src = RAW_DIR / row["file"]
-        if not src.exists():
-            print(f"missing, skipped: {row['file']}")
-            continue
-        try:
-            pdf = to_pdf(src)
-        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-            print(f"conversion failed for {row['file']} (is LibreOffice installed?): {exc}")
-            continue
-
-        pages = drop_headers_footers(page_lines(pdf))
-        lines = [ln for page in pages for ln in page]
-        if row["doc_type"] == "amendment":
-            lines = mark_amendment_headings(lines)
-        text = clean(join_lines(lines))
-        preamble, sections = split_sections(text)
-        if row["doc_type"] == "amendment":
-            sections = split_amendment_items(sections)
-
-        stem = Path(row["file"]).stem
-        (OUT_DIR / f"{stem}.txt").write_text(text, encoding="utf-8")
-        (OUT_DIR / f"{stem}.json").write_text(
-            json.dumps({"metadata": row, "preamble": preamble, "sections": sections}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        print(f"{row['file']}: {len(pages)} pages, {len(text):,} chars, {len(sections)} sections")
-        # self-check: main § numbers should run 1..n (§ 2a and amendment items excepted)
-        nums = [s["section"] for s in sections if re.fullmatch(r"§ \d+", s["section"])]
-        if nums != [f"§ {i}" for i in range(1, len(nums) + 1)] or not all(s["text"] for s in sections):
-            print(f"  WARNING: section numbering gaps or empty sections: {nums}")
+        process(row)
 
 
 if __name__ == "__main__":

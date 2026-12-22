@@ -21,39 +21,54 @@ LANGS = {"de", "en"}
 SPLITS = {"dev", "test"}  # tune on dev, report test
 
 
-def main() -> None:
-    path = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "eval/questions_draft.jsonl")
-    passages: dict[str, str] = {}  # "<doc>#<§ Abs.>" -> text of all its chunks
-    for c in map(json.loads, CHUNKS.read_text(encoding="utf-8").splitlines()):
-        key = f"{c['doc']}#{c['ref']}"
-        passages[key] = f"{passages[key]}\n\n{c['text']}" if key in passages else c["text"]
-    with (ROOT / "metadata.csv").open(encoding="utf-8") as f:
-        programmes = {r["programme"] for r in csv.DictReader(f)}
-    questions = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def passage_texts() -> dict[str, str]:
+    """"<doc>#<§ Abs.>" -> text of all its chunks."""
+    passages: dict[str, str] = {}
+    for chunk in map(json.loads, CHUNKS.read_text(encoding="utf-8").splitlines()):
+        key = f"{chunk['doc']}#{chunk['ref']}"
+        passages[key] = f"{passages[key]}\n\n{chunk['text']}" if key in passages else chunk["text"]
+    return passages
 
+
+def question_errors(q: dict, programmes: set[str], passages: dict[str, str]) -> list[str]:
+    """What is wrong with one question."""
     errors = []
-    for q in questions:
-        if q["lang"] not in LANGS or q["type"] not in TYPES or q["programme"] not in programmes \
-                or q["split"] not in SPLITS:
-            errors.append(f"{q['id']}: bad lang/type/programme/split")
-        if (q["type"] == "unanswerable") != (not q["gold"]):
-            errors.append(f"{q['id']}: unanswerable questions (and only those) must have empty gold")
-        if q.get("gold_alt") and (not q["gold"] or set(q["gold"]) & set(q["gold_alt"])):
-            errors.append(f"{q['id']}: gold_alt needs a non-empty gold and must not repeat it")
-        errors += [f"{q['id']}: unknown gold id {g!r}" for g in q["gold"] + q.get("gold_alt", []) if g not in passages]
-    ids = [q["id"] for q in questions]
-    errors += [f"duplicate id {i}" for i, n in Counter(ids).items() if n > 1]
+    if q["lang"] not in LANGS or q["type"] not in TYPES or q["programme"] not in programmes or q["split"] not in SPLITS:
+        errors.append(f"{q['id']}: bad lang/type/programme/split")
+    if (q["type"] == "unanswerable") != (not q["gold"]):
+        errors.append(f"{q['id']}: unanswerable questions (and only those) must have empty gold")
+    if q.get("gold_alt") and (not q["gold"] or set(q["gold"]) & set(q["gold_alt"])):
+        errors.append(f"{q['id']}: gold_alt needs a non-empty gold and must not repeat it")
+    gold_ids = q["gold"] + q.get("gold_alt", [])
+    return errors + [f"{q['id']}: unknown gold id {gold!r}" for gold in gold_ids if gold not in passages]
+
+
+def render(q: dict, passages: dict[str, str]) -> list[str]:
+    """Markdown lines for one question, with its passages folded in."""
+    lines = [f"## {q['id']} · {q['lang']} · {q['type']} · {q['programme']}\n",
+             f"**Q:** {q['question']}\n\n**A:** {q['answer']}\n"]
+    for gold in q["gold"] + q.get("gold_alt", []):
+        label = gold if gold in q["gold"] else f"{gold} (alternative)"
+        lines.append(f"<details><summary>{label}</summary>\n\n{passages[gold]}\n\n</details>\n")
+    return [*lines, "Decision: [ ] keep  [ ] fix  [ ] drop\n"]
+
+
+def main() -> None:
+    """Stop with a list of all errors, or write the review file and print how the questions are distributed."""
+    path = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "eval/questions_draft.jsonl")
+    questions = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    passages = passage_texts()
+    with (ROOT / "metadata.csv").open(encoding="utf-8") as f:
+        programmes = {row["programme"] for row in csv.DictReader(f)}
+
+    errors = [error for q in questions for error in question_errors(q, programmes, passages)]
+    errors += [f"duplicate id {i}" for i, count in Counter(q["id"] for q in questions).items() if count > 1]
     if errors:
         sys.exit("\n".join(errors))
 
     lines = [f"# Eval review: {path.name}\n", "Mark each question keep / fix / drop.\n"]
     for q in questions:
-        lines.append(f"## {q['id']} · {q['lang']} · {q['type']} · {q['programme']}\n")
-        lines.append(f"**Q:** {q['question']}\n\n**A:** {q['answer']}\n")
-        for g in q["gold"] + q.get("gold_alt", []):
-            label = g if g in q["gold"] else f"{g} (alternative)"
-            lines.append(f"<details><summary>{label}</summary>\n\n{passages[g]}\n\n</details>\n")
-        lines.append("Decision: [ ] keep  [ ] fix  [ ] drop\n")
+        lines += render(q, passages)
     OUT.write_text("\n".join(lines), encoding="utf-8")
 
     print(f"{len(questions)} questions OK -> {OUT.relative_to(ROOT)}")

@@ -9,13 +9,14 @@ from extract import METADATA, OUT_DIR, RAW_DIR, csv, to_pdf
 
 
 def markdown_tables(text: str) -> list[list[list[str]]]:
+    """Tables as rows of cells; each table starts with the row above a "| --- |" line."""
     blocks = re.findall(r"(?:^\|.*\n?)+", text, flags=re.M)
     tables = []
     for block in blocks:
         rows = [[c.strip() for c in ln.strip()[1:-1].split("|")] for ln in block.strip().split("\n")]
         for row in rows:
             if set("".join(row)) == {"-"} and len(row[0]) == 3:
-                tables[-1] = tables[-1][:-1]  # the header belongs to the table that starts here
+                tables[-1] = tables[-1][:-1]  # the row before is the header and belongs to the table that starts here
                 tables.append([previous])
             else:
                 if not tables:
@@ -26,6 +27,7 @@ def markdown_tables(text: str) -> list[list[list[str]]]:
 
 
 def squash(text: str) -> str:
+    """Letters and digits only, so that spaces and hyphens do not matter in the comparison."""
     return re.sub(r"[\W_]+", "", text)
 
 

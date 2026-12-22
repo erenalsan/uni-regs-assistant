@@ -10,12 +10,13 @@ import json
 import numpy as np
 
 import bge_m3
-from eval_retrieval import CHUNKS, QUESTIONS, ROOT, reranked
+from eval_retrieval import CHUNKS, QUESTIONS, ROOT, full_text, read_jsonl, reranked
 from programme import in_scope
 from translate import is_english
 
 OUT = ROOT / "eval" / "prompts.jsonl"
 PASSAGES = 5  # plus the passages they link to
+# The passages contain sentence numbers such as "[2]", so passages are called [P2] to keep the two apart.
 SYSTEM = """You answer questions of students about the study and examination regulations of the Faculty of Computer \
 Science and Mathematics (FIM), University of Passau.
 Rules:
@@ -30,33 +31,50 @@ regulations you have do not answer it."""
 
 def with_links(best: list[dict], by_id: dict[str, dict]) -> list[dict]:
     """The best chunks, each followed by the chunks it has to be read with."""
-    ids = [i for chunk in best for i in (chunk["id"], *chunk["links"])]
-    return [by_id[i] for i in dict.fromkeys(ids)]
+    ids = [chunk_id for chunk in best for chunk_id in (chunk["id"], *chunk["links"])]
+    return [by_id[chunk_id] for chunk_id in dict.fromkeys(ids)]  # dict.fromkeys drops repeated ids, keeps the order
 
 
 def user_message(question: str, passages: list[dict]) -> str:
-    language = "English" if is_english(question) else "German"  # small models drift into the language of the passages
-    texts = [f"[P{n}] {c['text']}\n{c['context']}".strip() for n, c in enumerate(passages, 1)]
-    return "Passages:\n\n" + "\n\n".join(texts) + f"\n\nQuestion: {question}\nAnswer in {language}."
+    """The numbered passages, the question, and the language of the answer."""
+    # named explicitly because small models drift into the language of the passages
+    language = "English" if is_english(question) else "German"
+    numbered = "\n\n".join(f"[P{number}] {full_text(chunk)}" for number, chunk in enumerate(passages, 1))
+    return f"Passages:\n\n{numbered}\n\nQuestion: {question}\nAnswer in {language}."
+
+
+def prompt_record(question: dict, passages: list[dict], top_score: float) -> dict:
+    """One line of the output: the chat messages, plus what is needed to judge the answers later."""
+    return {
+        "id": question["id"],
+        "lang": question["lang"],
+        "split": question["split"],
+        "answerable": bool(question["gold"]),
+        "score": round(top_score - 1, 4),  # reranked() adds 1 to the reranker score
+        "passages": [chunk["id"] for chunk in passages],
+        "messages": [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": user_message(question["question"], passages)},
+        ],
+    }
 
 
 def main() -> None:
-    chunks = [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines()]
-    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
-    by_id = {c["id"]: c for c in chunks}
-    texts = [q["question"] for q in questions], [f"{c['text']}\n{c['context']}".strip() for c in chunks]
-    allowed = np.array([[in_scope(q, c) for c in chunks] for q in texts[0]])
-    scores = reranked(np.where(allowed, bge_m3.scores(*texts)[0], -np.inf), *texts)
+    """Search passages for every question the way the assistant will, and write the prompts."""
+    chunks, questions = read_jsonl(CHUNKS), read_jsonl(QUESTIONS)
+    by_id = {chunk["id"]: chunk for chunk in chunks}
+    question_texts = [q["question"] for q in questions]
+    passage_texts = [full_text(chunk) for chunk in chunks]
+
+    dense, _ = bge_m3.scores(question_texts, passage_texts)
+    allowed = np.array([[in_scope(q, chunk) for chunk in chunks] for q in question_texts])
+    scores = reranked(np.where(allowed, dense, -np.inf), question_texts, passage_texts)
+
     with OUT.open("w", encoding="utf-8") as f:
         for question, row in zip(questions, scores):
-            passages = with_links([chunks[i] for i in np.argsort(-row)[:PASSAGES]], by_id)
-            f.write(json.dumps({
-                "id": question["id"], "lang": question["lang"], "split": question["split"],
-                "answerable": bool(question["gold"]), "score": round(float(row.max()) - 1, 4),
-                "passages": [c["id"] for c in passages],
-                "messages": [{"role": "system", "content": SYSTEM},
-                             {"role": "user", "content": user_message(question["question"], passages)}],
-            }, ensure_ascii=False) + "\n")
+            best = [chunks[i] for i in np.argsort(-row)[:PASSAGES]]
+            record = prompt_record(question, with_links(best, by_id), float(row.max()))
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
     print(f"{len(questions)} prompts -> {OUT.relative_to(ROOT)}, {OUT.stat().st_size / 1e6:.1f} MB")
 
 

@@ -1,6 +1,9 @@
-"""Dense and lexical ("sparse") vectors of BAAI/bge-m3 from one pass, on the CPU.
+"""Turn texts into vectors with the embedding model BAAI/bge-m3, on the CPU.
 
-sentence-transformers only gives the dense vector. The lexical one is a weight per token: a learned BM25 term weight.
+The model gives two kinds of vectors in one pass:
+    dense    1024 numbers for the meaning of the whole text
+    lexical  one weight per token, like BM25 but with learned weights ("sparse" in the bge-m3 paper)
+sentence-transformers only returns the dense one, so this file runs the model directly.
 """
 
 import hashlib
@@ -12,67 +15,94 @@ MODEL_ID = "BAAI/bge-m3"
 BATCH = 8
 CACHE = Path(__file__).resolve().parent.parent / "data" / "processed" / "embeddings" / "bge_m3.npz"
 
+Lexical = dict[int, float]  # token id -> weight
+Encoded = tuple[np.ndarray, Lexical]  # (dense vector, lexical weights)
 
-def encode_new(texts: list[str]) -> list[tuple[np.ndarray, dict[int, float]]]:
+
+def token_weights(token_ids: list[int], weights: list[float], special_ids: set[int]) -> Lexical:
+    """Highest weight of every token in a text, without special tokens (padding etc.) and without weight 0."""
+    lexical: Lexical = {}
+    for token, weight in zip(token_ids, weights):
+        if token not in special_ids and weight > lexical.get(token, 0):
+            lexical[token] = weight
+    return lexical
+
+
+def encode_new(texts: list[str]) -> list[Encoded]:
+    """Run the model on texts that are not in the cache yet."""
+    # imported here because loading torch takes seconds and is not needed when everything is cached
     import torch
     from huggingface_hub import hf_hub_download
     from transformers import AutoModel, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModel.from_pretrained(MODEL_ID).eval()
+    # the small extra layer that turns the model output into one weight per token
     head = torch.load(hf_hub_download(MODEL_ID, "sparse_linear.pt"), map_location="cpu", weights_only=True)
+
+    encoded: dict[int, Encoded] = {}  # position in texts -> vectors
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # similar lengths together: less padding
-    result: list = [None] * len(texts)
     for start in range(0, len(order), BATCH):
         rows = order[start:start + BATCH]
         batch = tokenizer([texts[i] for i in rows], padding=True, truncation=True, max_length=8192, return_tensors="pt")
         with torch.inference_mode():
-            hidden = model(**batch).last_hidden_state
+            hidden = model(**batch).last_hidden_state  # texts x tokens x 1024
             weights = torch.relu(hidden @ head["weight"].float().T + head["bias"].float()).squeeze(-1)
-            dense = torch.nn.functional.normalize(hidden[:, 0], dim=-1)
-        for i, vector, ids, token_weights in zip(rows, dense, batch["input_ids"], weights):
-            lexical: dict[int, float] = {}
-            for token, weight in zip(ids.tolist(), token_weights.tolist()):
-                if token not in tokenizer.all_special_ids and weight > lexical.get(token, 0):
-                    lexical[token] = weight
-            result[i] = (vector.numpy(), lexical)
-    return result
+            dense = torch.nn.functional.normalize(hidden[:, 0], dim=-1)  # the first token stands for the whole text
+        for i, vector, ids, text_weights in zip(rows, dense, batch["input_ids"], weights):
+            encoded[i] = vector.numpy(), token_weights(ids.tolist(), text_weights.tolist(), set(tokenizer.all_special_ids))
+    return [encoded[i] for i in range(len(texts))]
 
 
-def load_cache() -> dict[str, tuple[np.ndarray, dict[int, float]]]:
+def load_cache() -> dict[str, Encoded]:
+    """Text hash -> vectors, as written by save_cache()."""
     if not CACHE.exists():
         return {}
     with np.load(CACHE) as stored:
-        dense, tokens, weights = stored["dense"], stored["tokens"].tolist(), stored["weights"].tolist()
+        tokens, weights = stored["tokens"].tolist(), stored["weights"].tolist()
         ends = np.cumsum(stored["counts"]).tolist()
-        return {key: (vector, dict(zip(tokens[a:b], weights[a:b])))
-                for key, vector, a, b in zip(stored["keys"].tolist(), dense, [0, *ends], ends)}
+        starts = [0, *ends]
+        return {key: (vector, dict(zip(tokens[start:end], weights[start:end])))
+                for key, vector, start, end in zip(stored["keys"].tolist(), stored["dense"], starts, ends)}
 
 
-def save_cache(known: dict[str, tuple[np.ndarray, dict[int, float]]]) -> None:
+def save_cache(known: dict[str, Encoded]) -> None:
+    """Store the vectors as plain arrays. The lexical weights of all texts go into one long list; "counts" says how
+    many belong to each text. (A pickle would be simpler, but loading one can run code.)"""
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     lexical = [weights for _, weights in known.values()]
-    np.savez(CACHE, keys=list(known), dense=np.array([vector for vector, _ in known.values()]),
-             counts=[len(w) for w in lexical], tokens=[t for w in lexical for t in w],
-             weights=[v for w in lexical for v in w.values()])
+    np.savez(
+        CACHE,
+        keys=list(known),
+        dense=np.array([vector for vector, _ in known.values()]),
+        counts=[len(weights) for weights in lexical],
+        tokens=[token for weights in lexical for token in weights],
+        weights=[weight for weights in lexical for weight in weights.values()],
+    )
 
 
-def encode(texts: list[str]) -> list[tuple[np.ndarray, dict[int, float]]]:
-    """(dense, lexical) per text; every text is encoded once and then read from the cache."""
-    keys = [hashlib.sha256(t.encode()).hexdigest() for t in texts]
+def encode(texts: list[str]) -> list[Encoded]:
+    """Vectors of every text; each text is encoded once and then read from the cache."""
+    keys = [hashlib.sha256(text.encode()).hexdigest() for text in texts]
     known = load_cache()
-    new = {k: t for k, t in zip(keys, texts) if k not in known}
+    new = {key: text for key, text in zip(keys, texts) if key not in known}
     if new:
         print(f"{MODEL_ID}: encoding {len(new)} texts")
         known |= zip(new, encode_new(list(new.values())))
         save_cache(known)
-    return [known[k] for k in keys]
+    return [known[key] for key in keys]
+
+
+def lexical_similarity(question: Lexical, passage: Lexical) -> float:
+    """Sum over the shared tokens of weight in the question times weight in the passage."""
+    return sum(weight * passage.get(token, 0.0) for token, weight in question.items())
 
 
 def scores(questions: list[str], passages: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    """(dense, lexical) similarity matrices, questions x passages."""
+    """(dense, lexical) similarity matrices with one row per question and one column per passage."""
     encoded = encode(questions + passages)
-    q, p = encoded[:len(questions)], encoded[len(questions):]
-    dense = np.array([v for v, _ in q]) @ np.array([v for v, _ in p]).T
-    lexical = np.array([[sum(w * b.get(t, 0.0) for t, w in a.items()) for _, b in p] for _, a in q])
+    question_vectors, passage_vectors = encoded[:len(questions)], encoded[len(questions):]
+    # the vectors have length 1, so the dot product is the cosine similarity
+    dense = np.array([vector for vector, _ in question_vectors]) @ np.array([vector for vector, _ in passage_vectors]).T
+    lexical = np.array([[lexical_similarity(q, p) for _, p in passage_vectors] for _, q in question_vectors])
     return dense, lexical

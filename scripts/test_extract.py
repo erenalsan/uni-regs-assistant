@@ -2,11 +2,13 @@
 
 from extract import drop_headers_footers
 
+# five short pages without headers
 BODIES = [["alpha", "beta", "gamma"], ["delta", "epsilon", "zeta"], ["eta", "theta", "iota"],
           ["kappa", "lambda", "mu"], ["nu", "xi", "omicron"]]
 
 
 def test_keeps_table_values_at_page_break() -> None:
+    """The header and the page numbers 1 to 5 go, other numbers at the page edges stay."""
     pages = [["Header", str(n), *body] for n, body in enumerate(BODIES, 1)]
     pages[3] += ["6", "9"]  # table row cut by the page break
     pages[2] += ["2025", "tail"]  # four digits: never a page number
@@ -16,6 +18,7 @@ def test_keeps_table_values_at_page_break() -> None:
 
 
 def test_without_page_numbers() -> None:
+    """Numbers stay when the document has no page numbers at all."""
     pages = [["Header", *body] for body in BODIES]
     pages[1] += ["16", "24"]
     assert drop_headers_footers(pages) == [BODIES[0], [*BODIES[1], "16", "24"], *BODIES[2:]]
