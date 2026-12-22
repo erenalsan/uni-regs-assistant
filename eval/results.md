@@ -106,3 +106,36 @@ help, so they stay out.
 | lenient, 0.068 | 0.04 | 0.34 | 0.12 | 0.04 | 0.21 | 0.08 |
 
 The balanced threshold moved from 0.225 to 0.558 for about the same number of errors on dev: it is not stable.
+
+## Step 8: comparing language models
+
+Four models (4-bit, Ollama, Colab L4) answered all 224 questions from the prompts of commit cb7a1d7 (hash bb612c20). The
+prompts were regenerated in step 7, which changed 114 of them; the answers were not repeated.
+
+Gemini graded the 164 answerable questions against the reference answer and the rule text, without model names and in
+shuffled order. Verdicts and reasons: `eval/answer_verdicts.jsonl`. Partly = a condition is missing, wrong = something
+false that would mislead the student.
+
+| Model | dev correct | dev partly | dev wrong | dev refused | test correct | test partly | test wrong | test refused |
+|---|---|---|---|---|---|---|---|---|
+| Gemma 4 26B (MoE) | 0.80 | 0.12 | 0.03 | 0.05 | 0.78 | 0.14 | 0.04 | 0.04 |
+| Gemma 4 E4B | 0.68 | 0.23 | 0.06 | 0.03 | 0.69 | 0.20 | 0.10 | 0.02 |
+| Qwen 3.5 9B | 0.63 | 0.10 | 0.19 | 0.09 | 0.59 | 0.22 | 0.16 | 0.04 |
+| Qwen 3.5 4B | 0.50 | 0.11 | 0.33 | 0.07 | 0.47 | 0.24 | 0.24 | 0.06 |
+
+What can be counted without a judge (`scripts/eval_answers.py`), on the 60 unanswerable and all questions:
+
+| Model | dev answered although unanswerable | test | dev refused in words, without NOT_COVERED | test | median seconds on L4 |
+|---|---|---|---|---|---|
+| Gemma 4 26B (MoE) | 0.02 | 0.00 | 0.02 | 0.03 | 1.89 |
+| Gemma 4 E4B | 0.05 | 0.00 | 0.02 | 0.00 | 1.33 |
+| Qwen 3.5 9B | 0.02 | 0.00 | 0.04 | 0.01 | 3.44 |
+| Qwen 3.5 4B | 0.05 | 0.05 | 0.17 | 0.10 | 2.36 |
+
+Chosen on dev: Gemma 4 26B. It is correct more often than E4B (14 questions against 1, sign test p = 0.001); the
+difference in wrong answers is too small to be certain. Both Qwen models mislead the student much more often. E4B is the
+fallback if 26B is too slow on the laptop, which has not been measured. Typical errors of E4B: rules that depend on when
+the student started, and left-out conditions.
+
+Limits: one judge, which is strict; a sample of its verdicts was read against the reference answers, and some "wrong"
+verdicts are debatable (q021, q087, q145). The questions were drafted from the documents, so real questions will be harder.
