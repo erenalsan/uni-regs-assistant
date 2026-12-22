@@ -11,7 +11,8 @@ Metrics, over all chunks ("all") and over only the chunks of the asker's program
     All@k   every needed passage in the top k, i.e. the question can be answered completely
     MRR     reciprocal rank of the first needed passage, 0 beyond rank 10
     AUROC   chance that an answerable question has a higher top score than an unanswerable one (0.5 = no signal)
-Gold ids name a passage ("<doc>#<§ Abs.>"), not a chunk, so they stay valid when chunking changes.
+Gold ids name a passage ("<doc>#<§ Abs.>"), not a chunk, so they stay valid when chunking changes. If a passage is
+split into several chunks, "evidence" gives the quotes that answer the question; every quote has to be found.
 Writes the rank of every gold passage to eval/retrieval_ranks.jsonl.
 """
 
@@ -96,10 +97,24 @@ def scope_mask(questions: list[dict], chunks: list[dict]) -> np.ndarray:
                       for c in chunks] for q in questions])
 
 
-def gold_ranks(scores: np.ndarray, question: dict, passage_ids: np.ndarray) -> dict[str, int]:
-    """1-based rank of the best chunk of every gold and gold_alt passage; ties count against the retriever."""
-    ids = question["gold"] + question.get("gold_alt", [])
-    return {g: int(np.count_nonzero(scores >= scores[passage_ids == g].max())) for g in ids}
+def gold_masks(question: dict, chunks: list[dict]) -> dict[str, list[np.ndarray]]:
+    """Per gold and gold_alt passage: one mask per quote, True for the chunks of the passage that contain it."""
+    masks = {}
+    for gold in question["gold"] + question.get("gold_alt", []):
+        of_passage = np.array([f"{c['doc']}#{c['ref']}" == gold for c in chunks])
+        quotes = question.get("evidence", {}).get(gold)
+        if quotes is None and of_passage.sum() != 1:
+            raise ValueError(f"{question['id']}: {gold} has {of_passage.sum()} chunks, evidence needed")
+        masks[gold] = [of_passage & np.array([quote in c["text"] for c in chunks]) for quote in quotes or [""]]
+        if not all(mask.any() for mask in masks[gold]):
+            raise ValueError(f"{question['id']}: evidence not found in {gold}")
+    return masks
+
+
+def gold_ranks(scores: np.ndarray, masks: dict[str, list[np.ndarray]]) -> dict[str, int]:
+    """1-based rank at which all quotes of a passage have been found; ties count against the retriever."""
+    return {g: max(int(np.count_nonzero(scores >= scores[mask].max())) for mask in quotes)
+            for g, quotes in masks.items()}
 
 
 def recall(question: dict, ranks: dict[str, int], k: int) -> float:
@@ -137,8 +152,9 @@ def self_check() -> None:
     both = {"gold": ["a", "b"]}
     assert recall(both, {"a": 1, "b": 9}, 5) == 0.5
     assert recall(both | {"gold_alt": ["c"]}, {"a": 7, "b": 9, "c": 2}, 5) == 1.0
-    ids = np.array(["a", "b", "c", "a"])
-    assert gold_ranks(np.array([0.0, 0.5, 1.0, 0.5]), {"gold": ["a"]}, ids) == {"a": 3}
+    chunks = [{"doc": "d", "ref": ref, "text": text} for ref, text in (("a", "x"), ("b", "x"), ("a", "y"))]
+    masks = gold_masks({"id": "q", "gold": ["d#a"], "evidence": {"d#a": ["x", "y"]}}, chunks)
+    assert gold_ranks(np.array([0.1, 0.5, 0.9]), masks) == {"d#a": 3}
     assert metrics(both, {"a": 1, "b": 9}) == [True, True, 0.5, False, True, 1.0]
     assert auroc(np.array([2.0, 1.0]), np.array([1.0])) == 0.75
 
@@ -147,20 +163,19 @@ def main() -> None:
     self_check()
     chunks = [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines()]
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
-    passage_ids = np.array([f"{c['doc']}#{c['ref']}" for c in chunks])
+    masks = [gold_masks(q, chunks) for q in questions]
     mask = scope_mask(questions, chunks)
     for row, q in enumerate(questions):
-        missing = set(q["gold"] + q.get("gold_alt", [])) - set(passage_ids[mask[row]])
-        assert not missing, f"{q['id']}: gold not in the programme's documents: {missing}"
+        assert all(mask[row][m].any() for quotes in masks[row].values() for m in quotes), f"{q['id']}: gold out of scope"
 
-    texts = [q["question"] for q in questions], [c["text"] for c in chunks]
+    texts = [q["question"] for q in questions], [f"{c['text']}\n{c['context']}".strip() for c in chunks]
     all_scores = {"bm25": bm25_scores(*texts)} | {name: dense_scores(name, *texts) for name in DENSE_MODELS}
 
     print(f"\n{'model':8} {'chunks':10} {'questions':15} {'n':>4}  Hit@1  Hit@5  Rec@5  All@5 All@10    MRR AUROC")
     with OUT.open("w", encoding="utf-8") as f:
         for name, scores in all_scores.items():
             for scope, scoped in (("all", scores), ("programme", np.where(mask, scores, -np.inf))):
-                ranks = [gold_ranks(row, q, passage_ids) for row, q in zip(scoped, questions)]
+                ranks = [gold_ranks(row, m) for row, m in zip(scoped, masks)]
                 report(name, scope, questions, ranks, scoped.max(axis=1))
                 for q, r in zip(questions, ranks):
                     f.write(json.dumps({"model": name, "scope": scope, "id": q["id"], "ranks": r}, ensure_ascii=False) + "\n")

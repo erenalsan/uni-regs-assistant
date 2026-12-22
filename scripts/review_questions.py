@@ -23,7 +23,10 @@ SPLITS = {"dev", "test"}  # tune on dev, report test
 
 def main() -> None:
     path = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "eval/questions_draft.jsonl")
-    chunks = {c["id"]: c for c in map(json.loads, CHUNKS.read_text(encoding="utf-8").splitlines())}
+    passages: dict[str, str] = {}  # "<doc>#<§ Abs.>" -> text of all its chunks
+    for c in map(json.loads, CHUNKS.read_text(encoding="utf-8").splitlines()):
+        key = f"{c['doc']}#{c['ref']}"
+        passages[key] = f"{passages[key]}\n\n{c['text']}" if key in passages else c["text"]
     with (ROOT / "metadata.csv").open(encoding="utf-8") as f:
         programmes = {r["programme"] for r in csv.DictReader(f)}
     questions = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -37,7 +40,7 @@ def main() -> None:
             errors.append(f"{q['id']}: unanswerable questions (and only those) must have empty gold")
         if q.get("gold_alt") and (not q["gold"] or set(q["gold"]) & set(q["gold_alt"])):
             errors.append(f"{q['id']}: gold_alt needs a non-empty gold and must not repeat it")
-        errors += [f"{q['id']}: unknown gold id {g!r}" for g in q["gold"] + q.get("gold_alt", []) if g not in chunks]
+        errors += [f"{q['id']}: unknown gold id {g!r}" for g in q["gold"] + q.get("gold_alt", []) if g not in passages]
     ids = [q["id"] for q in questions]
     errors += [f"duplicate id {i}" for i, n in Counter(ids).items() if n > 1]
     if errors:
@@ -49,7 +52,7 @@ def main() -> None:
         lines.append(f"**Q:** {q['question']}\n\n**A:** {q['answer']}\n")
         for g in q["gold"] + q.get("gold_alt", []):
             label = g if g in q["gold"] else f"{g} (alternative)"
-            lines.append(f"<details><summary>{label}</summary>\n\n{chunks[g]['text']}\n\n</details>\n")
+            lines.append(f"<details><summary>{label}</summary>\n\n{passages[g]}\n\n</details>\n")
         lines.append("Decision: [ ] keep  [ ] fix  [ ] drop\n")
     OUT.write_text("\n".join(lines), encoding="utf-8")
 
