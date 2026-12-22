@@ -5,9 +5,14 @@ Usage (from the project root, with .venv active):
     pip install sentence-transformers
     python scripts/eval_retrieval.py
 
-Unanswerable questions are left out: they have no chunk to find.
-Prints recall@k and MRR@10 per language, once over all chunks and once over only the chunks that apply to the
-asker's programme. Writes the rank of every gold chunk to eval/retrieval_ranks.jsonl.
+Metrics, over all chunks ("all") and over only the chunks of the asker's programme ("programme", assumes it is known):
+    Hit@k   at least one needed passage in the top k
+    Rec@k   share of the needed passages in the top k
+    All@k   every needed passage in the top k, i.e. the question can be answered completely
+    MRR     reciprocal rank of the first needed passage, 0 beyond rank 10
+    AUROC   chance that an answerable question has a higher top score than an unanswerable one (0.5 = no signal)
+Gold ids name a passage ("<doc>#<§ Abs.>"), not a chunk, so they stay valid when chunking changes.
+Writes the rank of every gold passage to eval/retrieval_ranks.jsonl.
 """
 
 import hashlib
@@ -86,10 +91,10 @@ def scope_mask(questions: list[dict], chunks: list[dict]) -> np.ndarray:
                       for c in chunks] for q in questions])
 
 
-def gold_ranks(scores: np.ndarray, question: dict, position: dict[str, int]) -> dict[str, int]:
-    """1-based rank of every gold and gold_alt chunk; ties count against the retriever."""
+def gold_ranks(scores: np.ndarray, question: dict, passage_ids: np.ndarray) -> dict[str, int]:
+    """1-based rank of the best chunk of every gold and gold_alt passage; ties count against the retriever."""
     ids = question["gold"] + question.get("gold_alt", [])
-    return {g: int(np.count_nonzero(scores >= scores[position[g]])) for g in ids}
+    return {g: int(np.count_nonzero(scores >= scores[passage_ids == g].max())) for g in ids}
 
 
 def recall(question: dict, ranks: dict[str, int], k: int) -> float:
@@ -98,18 +103,28 @@ def recall(question: dict, ranks: dict[str, int], k: int) -> float:
     return float(np.mean([ranks[g] <= k for g in question["gold"]]))
 
 
-def reciprocal_rank(ranks: dict[str, int]) -> float:
+def metrics(question: dict, ranks: dict[str, int]) -> list[float]:
     best = min(ranks.values())
-    return 1 / best if best <= 10 else 0.0
+    return [best <= 1, best <= 5, recall(question, ranks, 5), recall(question, ranks, 5) == 1,
+            recall(question, ranks, 10) == 1, 1 / best if best <= 10 else 0.0]
 
 
-def report(name: str, scope: str, questions: list[dict], ranks: list[dict[str, int]]) -> None:
-    for lang in ("all", "en", "de"):
-        rows = [(q, r) for q, r in zip(questions, ranks) if lang in ("all", q["lang"])]
-        recalls = [np.mean([recall(q, r, k) for q, r in rows]) for k in (1, 3, 5, 10)]
-        mrr = np.mean([reciprocal_rank(r) for _, r in rows])
-        cells = "  ".join(f"{value:.2f}" for value in (*recalls, mrr))
-        print(f"{name:8} {scope:10} {lang:4} {len(rows):4}  {cells}")
+def auroc(positive: np.ndarray, negative: np.ndarray) -> float:
+    wins = positive[:, None] > negative[None, :]
+    ties = positive[:, None] == negative[None, :]
+    return float(np.mean(wins + 0.5 * ties))
+
+
+def report(name: str, scope: str, questions: list[dict], ranks: list[dict], top_scores: np.ndarray) -> None:
+    answerable = np.array([bool(q["gold"]) for q in questions])
+    slices = {"all": answerable} | {
+        f"{field}={value}": answerable & np.array([q[field] == value for q in questions])
+        for field, value in (("split", "dev"), ("split", "test"), ("lang", "en"), ("lang", "de"), ("type", "amendment"))
+    }
+    for label, chosen in slices.items():
+        rows = np.mean([metrics(q, r) for q, r, keep in zip(questions, ranks, chosen) if keep], axis=0)
+        separation = f"{auroc(top_scores[answerable], top_scores[~answerable]):6.2f}" if label == "all" else ""
+        print(f"{name:8} {scope:10} {label:15} {chosen.sum():4} " + " ".join(f"{v:6.2f}" for v in rows) + separation)
 
 
 def self_check() -> None:
@@ -117,27 +132,31 @@ def self_check() -> None:
     both = {"gold": ["a", "b"]}
     assert recall(both, {"a": 1, "b": 9}, 5) == 0.5
     assert recall(both | {"gold_alt": ["c"]}, {"a": 7, "b": 9, "c": 2}, 5) == 1.0
-    assert gold_ranks(np.array([0.0, 0.0, 1.0]), {"gold": ["a"]}, {"a": 0}) == {"a": 3}
+    ids = np.array(["a", "b", "c", "a"])
+    assert gold_ranks(np.array([0.0, 0.5, 1.0, 0.5]), {"gold": ["a"]}, ids) == {"a": 3}
+    assert metrics(both, {"a": 1, "b": 9}) == [True, True, 0.5, False, True, 1.0]
+    assert auroc(np.array([2.0, 1.0]), np.array([1.0])) == 0.75
 
 
 def main() -> None:
     self_check()
     chunks = [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines()]
-    questions = [q for q in map(json.loads, QUESTIONS.read_text(encoding="utf-8").splitlines()) if q["gold"]]
-    position = {c["id"]: i for i, c in enumerate(chunks)}
+    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
+    passage_ids = np.array([f"{c['doc']}#{c['ref']}" for c in chunks])
     mask = scope_mask(questions, chunks)
     for row, q in enumerate(questions):
-        assert all(mask[row, position[g]] for g in q["gold"] + q.get("gold_alt", [])), f"{q['id']}: gold out of scope"
+        missing = set(q["gold"] + q.get("gold_alt", [])) - set(passage_ids[mask[row]])
+        assert not missing, f"{q['id']}: gold not in the programme's documents: {missing}"
 
     texts = [q["question"] for q in questions], [c["text"] for c in chunks]
     all_scores = {"bm25": bm25_scores(*texts)} | {name: dense_scores(name, *texts) for name in DENSE_MODELS}
 
-    print(f"\n{'model':8} {'chunks':10} {'lang':4} {'n':>4}   R@1   R@3   R@5  R@10   MRR")
+    print(f"\n{'model':8} {'chunks':10} {'questions':15} {'n':>4}  Hit@1  Hit@5  Rec@5  All@5 All@10    MRR AUROC")
     with OUT.open("w", encoding="utf-8") as f:
         for name, scores in all_scores.items():
             for scope, scoped in (("all", scores), ("programme", np.where(mask, scores, -np.inf))):
-                ranks = [gold_ranks(row, q, position) for row, q in zip(scoped, questions)]
-                report(name, scope, questions, ranks)
+                ranks = [gold_ranks(row, q, passage_ids) for row, q in zip(scoped, questions)]
+                report(name, scope, questions, ranks, scoped.max(axis=1))
                 for q, r in zip(questions, ranks):
                     f.write(json.dumps({"model": name, "scope": scope, "id": q["id"], "ranks": r}, ensure_ascii=False) + "\n")
 

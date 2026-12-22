@@ -512,23 +512,16 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 Decision: [ ] keep  [ ] fix  [ ] drop
 
-## q032 · de · amendment · M.Sc. Artificial Intelligence Engineering
+## q032 · de · factual · M.Sc. Artificial Intelligence Engineering
 
 **Q:** Gilt es als Täuschung, wenn ich einem Kommilitonen in der Klausur helfe?
 
-**A:** Ja. Seit der Änderung 2025 gilt auch die Unterstützung eines anderen Prüfungsteilnehmers bei einer Täuschung als Täuschung; die Prüfung wird mit 5,0 bewertet.
+**A:** Ja. Auch wer einen anderen Prüfungsteilnehmer bei einer Täuschung unterstützt, dessen Prüfung wird mit „nicht ausreichend“ (5,0) bzw. „nicht bestanden“ bewertet.
 
 <details><summary>AStuPO_MSc_FIM#§ 13 Abs. 3</summary>
 
 Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 13 Abs. 3 Versäumnis, Rücktritt, Täuschung, Ordnungsverstoß und Prüfungsunfähigkeit
 (3) [1] Versucht der Kandidat oder die Kandidatin, das Ergebnis einer Prüfungsleistung durch Täuschung (z.B. durch Unterschleif, Plagiat oder nicht zugelassene Hilfsmittel) zu beeinflussen oder unterstützt er oder sie einen anderen Prüfungsteilnehmer oder eine andere Prüfungsteilnehmerin bei einer solchen Handlung, gilt die betreffende Prüfungsleistung als mit „nicht ausreichend" (5,0) bzw. mit „nicht bestanden“ bewertet. [2] Ein Plagiat liegt vor, wenn in einem wissenschaftserheblichen Zusammenhang bewusst oder grob fahrlässig geistiges Eigentum anderer verletzt wird, indem das von einem oder einer anderen geschaffene, urheberrechtlich geschützte Werk oder von einem oder einer anderen stammende wesentliche wissenschaftliche Erkenntnisse, Hypothesen, Lehren oder Forschungsansätze unter Anmaßung der Autorenschaft unbefugt verwertet werden; entscheidend sind jeweils die Umstände des Einzelfalles. [3] Bei schriftlichen Klausurarbeiten liegt bereits dann ein Täuschungsversuch vor, wenn unerlaubte Hilfsmittel am Arbeitsplatz durch die Aufsicht vorgefunden werden. [4] Werden dem Kandidaten oder der Kandidatin im Laufe seines oder ihres Studiums wiederholt erhebliche Täuschungen oder entsprechende Versuche in besonders schweren Fällen nachgewiesen, kann der Prüfungsausschuss den Prüfungsanspruch für die Masterprüfung des jeweiligen Studiengangs endgültig entziehen. [5] Ein Kandidat oder eine Kandidatin, der oder die den ordnungsgemäßen Ablauf der Prüfung stört, kann von dem jeweiligen Prüfer oder der jeweiligen Prüferin oder dem oder der Aufsichtsführenden von der Fortsetzung der Prüfungsleistung ausgeschlossen werden; in diesem Fall gilt die betreffende Prüfungsleistung als mit „nicht ausreichend" (5,0) bzw. mit „nicht bestanden“ bewertet. [6] Schriftliche Arbeiten wie Referate, Seminararbeiten, Masterarbeiten o.ä. sind unter Beachtung der Satzung der Universität Passau zur Sicherung guter wissenschaftlicher Praxis vom 25. Juli 2023 (vABlUP S. 186) in der jeweils geltenden Fassung anzufertigen. [7] Solche schriftlichen Arbeiten sind in der Regel auch in der durch den Prüfer oder die Prüferin vorgegebenen elektronischen Form einzureichen. [8] Insbesondere sind beizufügen: - schriftliche Erklärung, dass die schriftliche Arbeit selbstständig und ohne unzulässige Hilfe verfasst wurde sowie dass alle verwendeten Hilfsmittel und Quellen sowie wörtlich oder sinngemäß übernommene Passagen aus anderen Werken kenntlich gemacht wurden. - Schriftliche Erklärung, durch die der Universität Passau zum Zwecke der Überprüfung mittels einer Plagiatssoftware ein einfaches Nutzungsrecht eingeräumt wird. [9] Die als Datei eingereichte Fassung (Satz 7) kann mittels geeigneter Software darauf überprüft werden, ob sie selbstständig und ohne unerlaubte Hilfe angefertigt wurde, insbesondere mit Hilfe von Plagiatserkennungssoftware auf möglicherweise nicht kenntlich gemachte übernommene Textpassagen oder sonstige Quellen hin überprüft werden. [10] Werden im Rahmen der automatisierten Überprüfung nach Satz 9 Daten an externe Dienstleister übermittelt, sind diese soweit möglich zu anonymisieren, soweit dies nicht möglich ist zu pseudonymisieren; es ist zu gewährleisten, dass die Daten nach Abschluss des Prüfungsverfahrens gelöscht werden.
-
-</details>
-
-<details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7</summary>
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 7 (ändert § 13 der AStuPO master)
-7. § 13 Abs. 3 wird wie folgt geändert: a) In Satz 1 werden nach den Wörtern „zu beeinflussen“ die Wörter „oder unterstützt er oder sie einen anderen Prüfungsteilnehmer oder eine andere Prüfungsteilnehmerin bei einer solchen Handlung“ eingefügt. b) In Satz 6 wird der Passus „Satzung der Universität Passau zur Sicherung guter wissenschaftlicher Praxis und für den Umgang mit wissenschaftlichem Fehlverhalten vom 31. Juli 2008 (vABlUP Seite 283)“ durch den Passus „Satzung der Universität Passau zur Sicherung guter wissenschaftlicher Praxis vom 25. Juli 2023 (vABlUP S. 186)“ ersetzt. c) Satz 8 wird wie folgt geändert: aa) Im ersten Bindestrich wird das Wort „Versicherung“ durch die Wörter „schriftliche Erklärung“ ersetzt. bb) Im zweiten Bindestrich wird der Passus „dass einer Überprüfung unter Zuhilfenahme von Dienstleistungen Dritter (z. B. Anti-Plagiatssoftware) zugestimmt wird“ durch die Wörter „durch die der Universität Passau zum Zwecke der Überprüfung mittels einer Plagiatssoftware ein einfaches Nutzungsrecht eingeräumt wird“ ersetzt. d) Es werden folgende Sätze 9 und 10 angefügt: „ [9] Die als Datei eingereichte Fassung (Satz 7) kann mittels geeigneter Software darauf überprüft werden, ob sie selbstständig und ohne unerlaubte Hilfe angefertigt wurde, insbesondere mit Hilfe von Plagiatserkennungssoftware auf möglicherweise nicht kenntlich gemachte übernommene Textpassagen oder sonstige Quellen hin überprüft werden. [10] Werden im Rahmen der automatisierten Überprüfung nach Satz 9 Daten an externe Dienstleister übermittelt, sind diese soweit möglich zu anonymisieren, soweit dies nicht möglich ist zu pseudonymisieren; es ist zu gewährleisten, dass die Daten nach Abschluss des Prüfungsverfahrens gelöscht werden.“.
 
 </details>
 
@@ -1103,11 +1096,11 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 Decision: [ ] keep  [ ] fix  [ ] drop
 
-## q066 · de · amendment · M.Sc. Mathematics
+## q066 · de · factual · M.Sc. Mathematics
 
 **Q:** Wird die Masterarbeit immer von zwei Prüfern bewertet?
 
-**A:** Nein. Seit der Änderung 2025 bewertet nur der Betreuer; ein Zweitprüfer wird nur bestellt, wenn die Arbeit mit „nicht ausreichend“ bewertet wird (gilt für Zulassungsanträge ab 1. Oktober 2025).
+**A:** Nein. Der Betreuer bewertet die Arbeit; ein Zweitprüfer wird nur bestellt, wenn sie mit „nicht ausreichend“ bewertet wird.
 
 <details><summary>AStuPO_MSc_FIM#§ 21 Abs. 7</summary>
 
@@ -1116,17 +1109,10 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 </details>
 
-<details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11</summary>
+<details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11 (alternative)</summary>
 
 Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 der AStuPO master)
 11. § 21 wird wie folgt geändert: a) Abs. 2 wird wie folgt geändert: aa) In Satz 1 wird der Passus „auf Vorschlag des Betreuers (Erstprüfer) oder der Betreuerin (Erstprüferin) ist außerdem ein Zweitprüfer oder eine Zweitprüferin zu bestellen“ durch den Passus „auf Antrag des Kandidaten oder der Kandidatin können andere gemäß § 11 Abs. 2 prüfungsberechtigte Personen als Betreuer oder Betreuerin bestellt werden“ ersetzt. bb) Es werden folgende neue Sätze 2 und 3 eingefügt: „ [2] Abweichend von Satz 1 kann die Masterarbeit auf begründeten Antrag des Kandidaten oder der Kandidatin mit Zustimmung des oder der Vorsitzenden des Prüfungsausschusses in einem anderen Fach und/oder unter Beteiligung einer anderen Fakultät der Universität Passau angefertigt werden, wenn sie dort zusätzlich von einem prüfungsberechtigten Vertreter oder einer prüfungsberechtigten Vertreterin dieses Faches betreut werden kann, ohne dass er oder sie die Masterarbeit als Prüfer oder Prüferin bewertet. [3] Der Prüfungsausschuss kann abweichend von Satz 1 auf Grundlage von Kooperationsvereinbarungen auch prüfungsberechtigte Personen inländischer oder ausländischer staatlicher oder staatlich anerkannter Hochschulen als Betreuer oder Betreuerin bestellen.“. cc) Die bisherigen Sätze 2 bis 4 werden zu den Sätzen 4 bis 6. b) Der bisherige Abs. 3 wird gestrichen. c) Die bisherigen Abs. 4 bis 10 werden zu den Abs. 3 bis 9. d) Im neuen Abs. 3 Satz 4 wird das Zitat „Abs. 2 Satz 4“ durch das Zitat „Abs. 2 Satz 6“ ersetzt. e) Der neue Abs. 7 wird wie folgt geändert: aa) In Satz 1 werden nach den Wörtern „der Betreuerin“ das Komma und der Passus „der oder die das Thema ausgegeben hat, als Erstprüfer bzw. Erstprüferin und vom Zweitprüfer oder von der Zweitprüferin“ gestrichen. bb) Es wird folgender neuer Satz 2 eingefügt: „ [2] Wird die Masterarbeit mit „nicht ausreichend“ bewertet, bestellt der oder die Vorsitzende des Prüfungsausschusses einen weiteren prüfungsberechtigten Hochschullehrer oder eine weitere prüfungsberechtigte Hochschullehrerin der Fakultät für Informatik oder Mathematik als Zweitprüfer oder Zweitprüferin.“. cc) Die bisherigen Sätze 2 bis 5 werden zu den Sätzen 3 bis 6. dd) Im neuen Satz 3 wird nach den Wörtern „Prüfer oder Prüferinnen“ der Passus „nach Satz 2“ eingefügt.
-
-</details>
-
-<details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 2</summary>
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 16. Juli 2025 und der Genehmigung durch den Präsidenten der Universität Passau vom 04. August 2025 (Aktenzeichen V/S.I-10.3950/2025). Passau, den 04. August 2025 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 04. August 2025 in der Hochschule niedergelegt; die Niederlegung wurde am 04. August 2025 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 04. August 2025.
 
 </details>
 
@@ -1428,11 +1414,11 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 Decision: [ ] keep  [ ] fix  [ ] drop
 
-## q086 · en · amendment · M.Sc. Artificial Intelligence Engineering
+## q086 · en · factual · M.Sc. Artificial Intelligence Engineering
 
 **Q:** If 30 ECTS from previous studies are recognised, am I placed in a higher semester?
 
-**A:** Yes. Since the 2025 amendment you move up one semester (Fachsemester) per 30 recognised ECTS.
+**A:** Yes. You move up one semester (Fachsemester) per 30 recognised ECTS.
 
 <details><summary>AStuPO_MSc_FIM#§ 8 Abs. 5</summary>
 
@@ -1441,7 +1427,7 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 </details>
 
-<details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3</summary>
+<details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3 (alternative)</summary>
 
 Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 3 (ändert § 8 der AStuPO master)
 3. § 8 wird wie folgt geändert: a) Abs. 1 Satz 2 erhält folgende Fassung: „ [2] Gleiches gilt für Studienzeiten, Studien- und Prüfungsleistungen, die an einer staatlich oder staatlich anerkannten Hochschule im Rahmen von Modul- und Zusatzstudien, an der Virtuellen Hochschule Bayern oder im Rahmen eines Früh- oder Jungstudiums erbracht worden sind.“. b) In Abs. 3 Satz 1 wird das Zitat „Art. 56 Abs. 6 Nr. 3 BayHSchG“ durch das Zitat „Art. 78 BayHIG“ ersetzt. c) Abs. 5 wird wie folgt geändert: aa) In Satz 3 wird das Wort „Einvernehmen“ durch das Wort „Benehmen“ ersetzt. bb) In Satz 4 wird das Zitat „Art. 63 Abs. 3 Satz 1 BayHSchG“ durch das Zitat „Art. 86 Abs. 3 Sätze 5 und 6 BayHIG“ ersetzt. cc) Es wird folgender Satz 5 angefügt: „ [5] Sofern durch Anerkennungen aus einem oder mehreren Semestern ECTS-Leistungspunkte erworben werden, erfolgt eine Höherstufung je 30 ECTS-Leistungspunkte um ein Fachsemester.“.

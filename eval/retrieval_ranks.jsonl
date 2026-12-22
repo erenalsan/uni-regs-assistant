@@ -29,7 +29,7 @@
 {"model": "bm25", "scope": "all", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 2}}
 {"model": "bm25", "scope": "all", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 263, "AStuPO_MSc_FIM#§ 13 Abs. 2": 263}}
 {"model": "bm25", "scope": "all", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 101}}
-{"model": "bm25", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 4, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 52}}
+{"model": "bm25", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 4}}
 {"model": "bm25", "scope": "all", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 263}}
 {"model": "bm25", "scope": "all", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 12}}
 {"model": "bm25", "scope": "all", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
@@ -63,7 +63,7 @@
 {"model": "bm25", "scope": "all", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 127}}
 {"model": "bm25", "scope": "all", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
 {"model": "bm25", "scope": "all", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 109}}
-{"model": "bm25", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 8, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 85}}
+{"model": "bm25", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 8}}
 {"model": "bm25", "scope": "all", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 116}}
 {"model": "bm25", "scope": "all", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 4, "AStuPO_MSc_FIM#§ 5": 3}}
 {"model": "bm25", "scope": "all", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 99}}
@@ -154,6 +154,26 @@
 {"model": "bm25", "scope": "all", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 1, "Bachelor_Internet_Computing#§ 5 Abs. 4": 6}}
 {"model": "bm25", "scope": "all", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 3}}
 {"model": "bm25", "scope": "all", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bm25", "scope": "all", "id": "q157", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q158", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q159", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q160", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q161", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q162", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q163", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q164", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q165", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q166", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q167", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q168", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q169", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q170", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q171", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q172", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q173", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q174", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q175", "ranks": {}}
+{"model": "bm25", "scope": "all", "id": "q176", "ranks": {}}
 {"model": "bm25", "scope": "programme", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 55}}
 {"model": "bm25", "scope": "programme", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 2}}
 {"model": "bm25", "scope": "programme", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 5}}
@@ -185,7 +205,7 @@
 {"model": "bm25", "scope": "programme", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 1}}
 {"model": "bm25", "scope": "programme", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 113, "AStuPO_MSc_FIM#§ 13 Abs. 2": 113}}
 {"model": "bm25", "scope": "programme", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 48}}
-{"model": "bm25", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 20}}
+{"model": "bm25", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
 {"model": "bm25", "scope": "programme", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 113}}
 {"model": "bm25", "scope": "programme", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
 {"model": "bm25", "scope": "programme", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
@@ -219,7 +239,7 @@
 {"model": "bm25", "scope": "programme", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 105}}
 {"model": "bm25", "scope": "programme", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
 {"model": "bm25", "scope": "programme", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 88}}
-{"model": "bm25", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 3, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 6, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 50}}
+{"model": "bm25", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 3, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 6}}
 {"model": "bm25", "scope": "programme", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 95}}
 {"model": "bm25", "scope": "programme", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 3, "AStuPO_MSc_FIM#§ 5": 2}}
 {"model": "bm25", "scope": "programme", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 81}}
@@ -310,6 +330,26 @@
 {"model": "bm25", "scope": "programme", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 1, "Bachelor_Internet_Computing#§ 5 Abs. 4": 6}}
 {"model": "bm25", "scope": "programme", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 3}}
 {"model": "bm25", "scope": "programme", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q157", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q158", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q159", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q160", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q161", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q162", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q163", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q164", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q165", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q166", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q167", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q168", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q169", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q170", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q171", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q172", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q173", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q174", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q175", "ranks": {}}
+{"model": "bm25", "scope": "programme", "id": "q176", "ranks": {}}
 {"model": "e5-base", "scope": "all", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
 {"model": "e5-base", "scope": "all", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 3}}
 {"model": "e5-base", "scope": "all", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
@@ -341,7 +381,7 @@
 {"model": "e5-base", "scope": "all", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 2}}
 {"model": "e5-base", "scope": "all", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 2, "AStuPO_MSc_FIM#§ 13 Abs. 2": 22}}
 {"model": "e5-base", "scope": "all", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 8}}
-{"model": "e5-base", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 32}}
+{"model": "e5-base", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
 {"model": "e5-base", "scope": "all", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 214}}
 {"model": "e5-base", "scope": "all", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 5}}
 {"model": "e5-base", "scope": "all", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
@@ -375,7 +415,7 @@
 {"model": "e5-base", "scope": "all", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 4}}
 {"model": "e5-base", "scope": "all", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 16}}
 {"model": "e5-base", "scope": "all", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
-{"model": "e5-base", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 9, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 112}}
+{"model": "e5-base", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 9}}
 {"model": "e5-base", "scope": "all", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 2}}
 {"model": "e5-base", "scope": "all", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 5}}
 {"model": "e5-base", "scope": "all", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
@@ -466,6 +506,26 @@
 {"model": "e5-base", "scope": "all", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 2, "Bachelor_Internet_Computing#§ 5 Abs. 4": 3}}
 {"model": "e5-base", "scope": "all", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 13}}
 {"model": "e5-base", "scope": "all", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q157", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q158", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q159", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q160", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q161", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q162", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q163", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q164", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q165", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q166", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q167", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q168", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q169", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q170", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q171", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q172", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q173", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q174", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q175", "ranks": {}}
+{"model": "e5-base", "scope": "all", "id": "q176", "ranks": {}}
 {"model": "e5-base", "scope": "programme", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
 {"model": "e5-base", "scope": "programme", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 3}}
 {"model": "e5-base", "scope": "programme", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
@@ -497,7 +557,7 @@
 {"model": "e5-base", "scope": "programme", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 1}}
 {"model": "e5-base", "scope": "programme", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 1, "AStuPO_MSc_FIM#§ 13 Abs. 2": 11}}
 {"model": "e5-base", "scope": "programme", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 3}}
-{"model": "e5-base", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 16}}
+{"model": "e5-base", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
 {"model": "e5-base", "scope": "programme", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 96}}
 {"model": "e5-base", "scope": "programme", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
 {"model": "e5-base", "scope": "programme", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
@@ -531,7 +591,7 @@
 {"model": "e5-base", "scope": "programme", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 4}}
 {"model": "e5-base", "scope": "programme", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 12}}
 {"model": "e5-base", "scope": "programme", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
-{"model": "e5-base", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 6, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 74}}
+{"model": "e5-base", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 6}}
 {"model": "e5-base", "scope": "programme", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 2}}
 {"model": "e5-base", "scope": "programme", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 4}}
 {"model": "e5-base", "scope": "programme", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
@@ -622,6 +682,26 @@
 {"model": "e5-base", "scope": "programme", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 2, "Bachelor_Internet_Computing#§ 5 Abs. 4": 3}}
 {"model": "e5-base", "scope": "programme", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 8}}
 {"model": "e5-base", "scope": "programme", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q157", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q158", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q159", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q160", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q161", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q162", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q163", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q164", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q165", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q166", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q167", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q168", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q169", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q170", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q171", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q172", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q173", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q174", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q175", "ranks": {}}
+{"model": "e5-base", "scope": "programme", "id": "q176", "ranks": {}}
 {"model": "bge-m3", "scope": "all", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
 {"model": "bge-m3", "scope": "all", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
 {"model": "bge-m3", "scope": "all", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
@@ -653,7 +733,7 @@
 {"model": "bge-m3", "scope": "all", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 2}}
 {"model": "bge-m3", "scope": "all", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 2, "AStuPO_MSc_FIM#§ 13 Abs. 2": 6}}
 {"model": "bge-m3", "scope": "all", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
-{"model": "bge-m3", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 30}}
+{"model": "bge-m3", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
 {"model": "bge-m3", "scope": "all", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 27}}
 {"model": "bge-m3", "scope": "all", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
 {"model": "bge-m3", "scope": "all", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 6}}
@@ -687,7 +767,7 @@
 {"model": "bge-m3", "scope": "all", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
 {"model": "bge-m3", "scope": "all", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 4}}
 {"model": "bge-m3", "scope": "all", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
-{"model": "bge-m3", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 12, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 110}}
+{"model": "bge-m3", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 12}}
 {"model": "bge-m3", "scope": "all", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 1}}
 {"model": "bge-m3", "scope": "all", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 2}}
 {"model": "bge-m3", "scope": "all", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
@@ -778,6 +858,26 @@
 {"model": "bge-m3", "scope": "all", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 7, "Bachelor_Internet_Computing#§ 5 Abs. 4": 2}}
 {"model": "bge-m3", "scope": "all", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
 {"model": "bge-m3", "scope": "all", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q157", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q158", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q159", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q160", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q161", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q162", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q163", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q164", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q165", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q166", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q167", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q168", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q169", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q170", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q171", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q172", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q173", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q174", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q175", "ranks": {}}
+{"model": "bge-m3", "scope": "all", "id": "q176", "ranks": {}}
 {"model": "bge-m3", "scope": "programme", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
@@ -809,7 +909,7 @@
 {"model": "bge-m3", "scope": "programme", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 1, "AStuPO_MSc_FIM#§ 13 Abs. 2": 3}}
 {"model": "bge-m3", "scope": "programme", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
-{"model": "bge-m3", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 12}}
+{"model": "bge-m3", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 12}}
 {"model": "bge-m3", "scope": "programme", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 3}}
@@ -843,7 +943,7 @@
 {"model": "bge-m3", "scope": "programme", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 2}}
 {"model": "bge-m3", "scope": "programme", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
-{"model": "bge-m3", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 7, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 62}}
+{"model": "bge-m3", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 7}}
 {"model": "bge-m3", "scope": "programme", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 1}}
 {"model": "bge-m3", "scope": "programme", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 2}}
 {"model": "bge-m3", "scope": "programme", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
@@ -934,3 +1034,23 @@
 {"model": "bge-m3", "scope": "programme", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 6, "Bachelor_Internet_Computing#§ 5 Abs. 4": 2}}
 {"model": "bge-m3", "scope": "programme", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
 {"model": "bge-m3", "scope": "programme", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q157", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q158", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q159", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q160", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q161", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q162", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q163", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q164", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q165", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q166", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q167", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q168", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q169", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q170", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q171", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q172", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q173", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q174", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q175", "ranks": {}}
+{"model": "bge-m3", "scope": "programme", "id": "q176", "ranks": {}}

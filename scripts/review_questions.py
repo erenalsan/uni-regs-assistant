@@ -18,6 +18,7 @@ OUT = ROOT / "eval" / "review.md"
 
 TYPES = {"factual", "table", "amendment", "programme", "unanswerable"}
 LANGS = {"de", "en"}
+SPLITS = {"dev", "test"}  # tune on dev, report test
 
 
 def main() -> None:
@@ -29,8 +30,9 @@ def main() -> None:
 
     errors = []
     for q in questions:
-        if q["lang"] not in LANGS or q["type"] not in TYPES or q["programme"] not in programmes:
-            errors.append(f"{q['id']}: bad lang/type/programme")
+        if q["lang"] not in LANGS or q["type"] not in TYPES or q["programme"] not in programmes \
+                or q["split"] not in SPLITS:
+            errors.append(f"{q['id']}: bad lang/type/programme/split")
         if (q["type"] == "unanswerable") != (not q["gold"]):
             errors.append(f"{q['id']}: unanswerable questions (and only those) must have empty gold")
         if q.get("gold_alt") and (not q["gold"] or set(q["gold"]) & set(q["gold_alt"])):
@@ -52,7 +54,7 @@ def main() -> None:
     OUT.write_text("\n".join(lines), encoding="utf-8")
 
     print(f"{len(questions)} questions OK -> {OUT.relative_to(ROOT)}")
-    for field in ("lang", "type", "programme"):
+    for field in ("lang", "type", "programme", "split"):
         print(f"  {field}: {dict(Counter(q[field] for q in questions))}")
 
 
