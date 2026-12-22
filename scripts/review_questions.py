@@ -1,7 +1,8 @@
 """Validate an eval question file and render it for manual review.
 
 Usage (from the project root): python scripts/review_questions.py [eval/questions_draft.jsonl]
-Checks every gold id exists in chunks.jsonl, then writes eval/review.md:
+"gold" lists the chunks an answer needs; optional "gold_alt" lists chunks that alone answer the question too.
+Checks every gold and gold_alt id exists in chunks.jsonl, then writes eval/review.md:
 each question with its expected answer and the full text of its gold chunks.
 """
 
@@ -32,7 +33,9 @@ def main() -> None:
             errors.append(f"{q['id']}: bad lang/type/programme")
         if (q["type"] == "unanswerable") != (not q["gold"]):
             errors.append(f"{q['id']}: unanswerable questions (and only those) must have empty gold")
-        errors += [f"{q['id']}: unknown gold id {g!r}" for g in q["gold"] if g not in chunks]
+        if q.get("gold_alt") and (not q["gold"] or set(q["gold"]) & set(q["gold_alt"])):
+            errors.append(f"{q['id']}: gold_alt needs a non-empty gold and must not repeat it")
+        errors += [f"{q['id']}: unknown gold id {g!r}" for g in q["gold"] + q.get("gold_alt", []) if g not in chunks]
     ids = [q["id"] for q in questions]
     errors += [f"duplicate id {i}" for i, n in Counter(ids).items() if n > 1]
     if errors:
@@ -42,8 +45,9 @@ def main() -> None:
     for q in questions:
         lines.append(f"## {q['id']} · {q['lang']} · {q['type']} · {q['programme']}\n")
         lines.append(f"**Q:** {q['question']}\n\n**A:** {q['answer']}\n")
-        for g in q["gold"]:
-            lines.append(f"<details><summary>{g}</summary>\n\n{chunks[g]['text']}\n\n</details>\n")
+        for g in q["gold"] + q.get("gold_alt", []):
+            label = g if g in q["gold"] else f"{g} (alternative)"
+            lines.append(f"<details><summary>{label}</summary>\n\n{chunks[g]['text']}\n\n</details>\n")
         lines.append("Decision: [ ] keep  [ ] fix  [ ] drop\n")
     OUT.write_text("\n".join(lines), encoding="utf-8")
 

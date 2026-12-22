@@ -77,26 +77,44 @@ def page_lines(pdf: Path) -> list[list[str]]:
     return pages
 
 
+def edges(page: list[str]) -> set[int]:
+    return set(range(min(EDGE, len(page)))) | set(range(max(0, len(page) - EDGE), len(page)))
+
+
+def bare_number(line: str) -> int | None:
+    text = line.lstrip(BOLD)
+    return int(text) if re.fullmatch(r"\d{1,3}", text) else None
+
+
+def page_number_lines(pages: list[list[str]], threshold: int) -> list[int | None]:
+    """Index of each page's page-number line. Page numbers grow by one per page; table values at a page break do not."""
+    candidates = [[(i, value) for i in sorted(edges(page)) if (value := bare_number(page[i])) is not None]
+                  for page in pages]
+    offsets = Counter(o for n, found in enumerate(candidates) for o in {value - n for _, value in found})
+    offset, count = max(offsets.items(), key=lambda item: item[1], default=(0, 0))
+    if count < threshold:
+        return [None] * len(pages)
+    # shortcut: the first match on a page wins; prefer the usual position if a footer-numbered document is added.
+    return [next((i for i, value in found if value - n == offset), None) for n, found in enumerate(candidates)]
+
+
 def drop_headers_footers(pages: list[list[str]]) -> list[list[str]]:
-    """Remove lines that repeat on many pages (running headers, footers, page numbers)."""
+    """Remove lines that repeat on many pages (running headers, footers) and page numbers."""
     if len(pages) < 3:
         return pages
 
     def norm(line: str) -> str:
         return re.sub(r"\d+", "#", line.lstrip(BOLD)).strip()
 
-    def edges(page: list[str]) -> set[int]:
-        return set(range(min(EDGE, len(page)))) | set(range(max(0, len(page) - EDGE), len(page)))
-
-    counts = Counter(key for page in pages for key in {norm(page[i]) for i in edges(page)})
+    counts = Counter(key for page in pages for key in {norm(page[i]) for i in edges(page) if bare_number(page[i]) is None})
     threshold = max(3, len(pages) // 2)
     repeated = {key for key, n in counts.items() if n >= threshold}
     cleaned = []
-    for page in pages:
+    for page, number_line in zip(pages, page_number_lines(pages, threshold)):
         edge = edges(page)
         cleaned.append([
             ln for i, ln in enumerate(page)
-            if not (i in edge and (norm(ln) in repeated or re.fullmatch(r"\d{1,3}", ln.lstrip(BOLD))))
+            if i != number_line and not (i in edge and bare_number(ln) is None and norm(ln) in repeated)
         ])
     return cleaned
 
