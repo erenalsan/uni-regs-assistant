@@ -3649,3 +3649,323 @@ Diese Satzung tritt am 01. September 2025 in Kraft.
 </details>
 
 Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q185 · en · unanswerable · B.Sc. Informatik
+
+**Q:** What is the numerus clausus for the bachelor in computer science?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q186 · de · unanswerable · M.Sc. Informatik
+
+**Q:** Wie lange hat die Bibliothek während der Prüfungsphase geöffnet?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q187 · en · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** How do I reset my university password?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q188 · de · unanswerable · B.Sc. Internet Computing
+
+**Q:** Gibt es einen Mathe-Vorkurs für Erstsemester?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q189 · en · unanswerable · M.Sc. Informatik
+
+**Q:** How much does a replacement student ID card cost?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q190 · de · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** Wie viel verdiene ich als studentische Hilfskraft am Lehrstuhl?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q191 · en · unanswerable · M.Sc. Mathematics
+
+**Q:** Are the lectures in the Mathematics master recorded?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q192 · de · unanswerable · B.Sc. Informatik
+
+**Q:** Bekomme ich BAföG, wenn ich im dritten Semester nur 20 ECTS habe?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q193 · en · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** Which companies offer internships for AI Engineering students?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q194 · de · unanswerable · M.Sc. Mathematics
+
+**Q:** Wer hält im nächsten Semester die Vorlesung Funktionalanalysis?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q195 · en · unanswerable · B.Sc. Informatik
+
+**Q:** Which textbook is used in Algorithmen und Datenstrukturen?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q196 · de · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** Was kostet das Semesterticket?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q197 · en · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** On what date is the exam for Introduction to AI Engineering?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q198 · de · unanswerable · B.Sc. Informatik
+
+**Q:** Wie viele Übungsblätter muss ich in Lineare Algebra bestehen?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q199 · en · unanswerable · M.Sc. Informatik
+
+**Q:** Is there a scholarship for the double degree year in Prague?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q200 · de · unanswerable · M.Sc. Mathematics
+
+**Q:** In welchem Raum findet meine mündliche Prüfung statt?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q201 · en · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** How do I apply for an Erasmus semester?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q202 · de · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** Wie lautet die E-Mail-Adresse des Prüfungssekretariats?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q203 · en · unanswerable · B.Sc. Informatik
+
+**Q:** Does the faculty have a mentoring programme for first-year students?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q204 · de · unanswerable · B.Sc. Informatik
+
+**Q:** Welchen Laptop brauche ich für das Informatikstudium?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q205 · en · unanswerable · M.Sc. Informatik
+
+**Q:** What was the average grade of last year's master's theses in computer science?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q206 · de · unanswerable · M.Sc. Mathematics
+
+**Q:** Gibt es in Passau ein strukturiertes Promotionsprogramm in Mathematik?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q207 · en · unanswerable · M.Sc. Mathematics
+
+**Q:** What percentage of applicants is admitted to the M.Sc. Mathematics?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q208 · de · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** Muss ich Studiengebühren zahlen, wenn ich nicht aus der EU komme?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q209 · en · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** How long can I stay in Germany to look for a job after my master's?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q210 · de · unanswerable · M.Sc. Informatik
+
+**Q:** Wie hoch ist das Einstiegsgehalt nach dem Master Informatik?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q211 · en · unanswerable · B.Sc. Informatik
+
+**Q:** Where can I park my car on campus?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q212 · de · unanswerable · M.Sc. Informatik
+
+**Q:** Wie werde ich Mitglied der Fachschaft?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q213 · en · unanswerable · M.Sc. Informatik
+
+**Q:** Which modules are compulsory in the Master Business Informatics?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q214 · de · unanswerable · B.Sc. Informatik
+
+**Q:** Welche Pflichtmodule gibt es im Master Wirtschaftsinformatik?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q215 · en · unanswerable · B.Sc. Informatik
+
+**Q:** What are the compulsory modules of the B.Sc. Artificial Intelligence?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q216 · de · unanswerable · B.Sc. Informatik
+
+**Q:** Wie viele ECTS hat die Bachelorarbeit im Bachelor Rechtswissenschaft?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q217 · en · unanswerable · M.Sc. Informatik
+
+**Q:** Who pays my travel costs for the double degree in Prague?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q218 · de · unanswerable · M.Sc. Informatik
+
+**Q:** Wie viele Studierende nehmen am Double Degree mit Prag teil?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q219 · en · unanswerable · B.Sc. Internet Computing
+
+**Q:** What salary can I expect with a degree in Internet Computing?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q220 · de · unanswerable · B.Sc. Internet Computing
+
+**Q:** Wer war der letzte Studiengangsverantwortliche für Internet Computing?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q221 · en · unanswerable · M.Sc. Mathematics
+
+**Q:** Which topics are covered in the lecture on algebraic geometry?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q222 · de · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** Gibt es für die Masterarbeit eine LaTeX-Vorlage der Fakultät?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q223 · en · unanswerable · M.Sc. Artificial Intelligence Engineering
+
+**Q:** How many hours per week can I work next to my studies on a student visa?
+
+**A:** Not covered by the regulations.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q224 · de · unanswerable · M.Sc. Mathematics
+
+**Q:** Gibt es an der Uni eine Kinderbetreuung während der Prüfungen?
+
+**A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop

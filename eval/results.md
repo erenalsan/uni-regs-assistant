@@ -62,3 +62,21 @@ per question on a Ryzen 5 5500U). It finds more complete answers, but on test it
 Not kept: lexical weights and translation, at most 0.02 on dev. Rank fusion with BM25 made it clearly worse
 (dev All@5 0.63 over all documents). int8 made the reranker only 1.6 times faster and changed its scores.
 Knowing the programme helps about as much as the reranker, so the assistant should let the user choose it once.
+
+## Step 6: refusing unanswerable questions
+
+60 unanswerable questions instead of 20, most of the new ones close to the topic. The assistant answers if the top score
+reaches a threshold chosen on dev: "balanced" makes the fewest errors, "lenient" refuses at most 5 % of the answerable
+questions. Needless = answerable but refused, wrong = unanswerable but answered, incomplete = answered although a needed
+passage is missing in the top 5. Chunks searched: guessed.
+
+| System | Threshold | dev needless | dev wrong | dev incomplete | test needless | test wrong | test incomplete |
+|---|---|---|---|---|---|---|---|
+| bge-m3 | balanced, 0.633 | 0.21 | 0.12 | 0.13 | 0.22 | 0.11 | 0.12 |
+| bge-m3 | lenient, 0.587 | 0.04 | 0.41 | 0.18 | 0.04 | 0.37 | 0.16 |
+| + reranker | balanced, 0.225 | 0.11 | 0.10 | 0.11 | 0.16 | 0.11 | 0.04 |
+| + reranker | lenient, 0.070 | 0.04 | 0.34 | 0.12 | 0.04 | 0.16 | 0.10 |
+
+AUROC on all questions: 0.89 without, 0.95 with the reranker. The score alone is not enough. The lenient threshold plus a
+language model that may say "not covered" is the better candidate; that still has to be measured. Test has only 19
+unanswerable questions, so one question is 0.05. `scripts/eval_retrieval.py` prints reranker scores plus 1.

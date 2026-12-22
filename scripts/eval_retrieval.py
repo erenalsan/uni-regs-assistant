@@ -19,6 +19,10 @@ Gold ids name a passage ("<doc>#<§ Abs.>"), not a chunk, so they stay valid whe
 split into several chunks, "evidence" gives the quotes that answer the question; every quote has to be found.
 Chunks are delivered together with their "links" (amendments and whom they apply to), so a passage also counts as
 found at the rank of a chunk that links to it.
+Refusal: the assistant answers if the top score reaches a threshold chosen on the dev questions.
+    needless    answerable questions that are refused
+    wrong       unanswerable questions that are answered
+    incomplete  answerable questions that are answered although a needed passage is missing in the top 5
 Writes the rank of every gold passage to eval/retrieval_ranks.jsonl.
 """
 
@@ -41,6 +45,7 @@ QUESTIONS = ROOT / "eval" / "questions_draft.jsonl"
 OUT = ROOT / "eval" / "retrieval_ranks.jsonl"
 LEXICAL_WEIGHT = 0.2  # chosen on dev from 0.1, 0.2, 0.3, 0.5 and 1
 RERANKED = 10  # candidates per question; 20 is not better on dev and takes twice as long
+MAX_NEEDLESS = 0.05  # share of answerable dev questions the strict threshold may refuse
 K1, B = 1.5, 0.75  # usual BM25 defaults
 
 
@@ -147,6 +152,31 @@ def report(name: str, scope: str, questions: list[dict], ranks: list[dict], top_
         print(f"{name:8} {scope:10} {label:15} {chosen.sum():4} " + " ".join(f"{v:6.2f}" for v in rows) + separation)
 
 
+def refusal_rates(top: np.ndarray, complete: np.ndarray, answerable: np.ndarray, threshold: float) -> list[float]:
+    """[needless, wrong, incomplete], see above."""
+    answered = top >= threshold
+    return [float(np.mean(~answered[answerable])), float(np.mean(answered[~answerable])),
+            float(np.mean((answered & ~complete)[answerable]))]
+
+
+def thresholds(top: np.ndarray, answerable: np.ndarray) -> dict[str, float]:
+    """balanced: fewest needless plus wrong answers; lenient: at most MAX_NEEDLESS refusals."""
+    none_missing = np.ones_like(answerable)
+    rates = {t: refusal_rates(top, none_missing, answerable, t)[:2] for t in np.unique(top)}
+    return {"balanced": min(rates, key=lambda t: sum(rates[t])),
+            "lenient": max(t for t, (needless, _) in rates.items() if needless <= MAX_NEEDLESS)}
+
+
+def report_refusal(name: str, scope: str, questions: list[dict], ranks: list[dict], top: np.ndarray) -> None:
+    answerable = np.array([bool(q["gold"]) for q in questions])
+    complete = np.array([bool(r) and recall(q, r, 5) == 1 for q, r in zip(questions, ranks)])
+    split = {value: np.array([q["split"] == value for q in questions]) for value in ("dev", "test")}
+    for label, threshold in thresholds(top[split["dev"]], answerable[split["dev"]]).items():
+        rates = [refusal_rates(top[m], complete[m], answerable[m], threshold) for m in split.values()]
+        cells = "   ".join(" ".join(f"{v:9.2f}" for v in row) for row in rates)
+        print(f"{name:8} {scope:10} {label:9} {threshold:9.3f}   {cells}")
+
+
 def self_check() -> None:
     assert bm25_scores(["prag"], ["master in prag", "master in passau"]).argmax() == 0
     both = {"gold": ["a", "b"]}
@@ -156,6 +186,9 @@ def self_check() -> None:
     masks = gold_masks({"id": "q", "gold": ["d#a"], "evidence": {"d#a": ["x", "y"]}}, chunks)
     assert gold_ranks(np.array([0.1, 0.5, 0.9]), masks) == {"d#a": 3}
     assert metrics(both, {"a": 1, "b": 9}) == [True, True, 0.5, False, True, 1.0]
+    top, answerable = np.array([0.9, 0.8, 0.7, 0.2]), np.array([True, True, False, False])
+    assert thresholds(top, answerable) == {"balanced": 0.8, "lenient": 0.8}
+    assert refusal_rates(top, np.array([True, False, False, False]), answerable, 0.6) == [0.0, 0.5, 0.5]
     assert auroc(np.array([2.0, 1.0]), np.array([1.0])) == 0.75
 
 
@@ -180,6 +213,10 @@ def main() -> None:
     print(f"\n{'system':8} {'chunks':10} {'questions':15} {'n':>4}  Hit@1  Hit@5  Rec@5  All@5 All@10    MRR AUROC")
     for run, scores in runs.items():
         report(*run, questions, ranks[run], scores.max(axis=1))
+    print(f"\n{'':41}{'dev':>9} {'':22}{'test':>9}\n{'system':8} {'chunks':10} {'threshold':20}"
+          + "  ".join([" needless     wrong incomplete"] * 2))
+    for run, scores in runs.items():
+        report_refusal(*run, questions, ranks[run], scores.max(axis=1))
     OUT.write_text("".join(
         json.dumps({"model": name, "scope": scope, "id": q["id"], "ranks": r}, ensure_ascii=False) + "\n"
         for (name, scope), rows in ranks.items() for q, r in zip(questions, rows)), encoding="utf-8")
