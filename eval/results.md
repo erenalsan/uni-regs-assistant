@@ -10,3 +10,5 @@ themselves and the test split was already seen in the first comparison, so treat
 | 1 eval fixed | e5-base | all | 0.44 | 0.81 | 0.76 | 0.60 | 0.79 | 0.71 | 0.20 |
 | 1 eval fixed | bge-m3 | all | 0.55 | 0.89 | 0.83 | 0.71 | 0.89 | 0.86 | 0.20 |
 | 1 eval fixed | bge-m3 | programme | 0.72 | 0.96 | 0.90 | 0.82 | 0.91 | 0.94 | 0.20 |
+| 2 tables, preamble | bge-m3 | all | 0.57 | 0.90 | 0.83 | 0.72 | 0.89 | 0.86 | 0.20 |
+| 2 tables, preamble | bge-m3 | programme | 0.72 | 0.96 | 0.92 | 0.82 | 0.91 | 0.94 | 0.20 |

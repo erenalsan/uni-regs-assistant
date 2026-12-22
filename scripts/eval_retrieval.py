@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
 QUESTIONS = ROOT / "eval" / "questions_draft.jsonl"
 OUT = ROOT / "eval" / "retrieval_ranks.jsonl"
-CACHE = ROOT / "data" / "processed" / "embeddings"  # keyed by model and texts, so changed texts are re-encoded
+CACHE = ROOT / "data" / "processed" / "embeddings"  # one file per model, keyed by text
 
 # name -> (model id, query prefix, passage prefix); e5 was trained with these prefixes
 DENSE_MODELS = {
@@ -63,18 +63,23 @@ def load_model(model_id: str):
     return SentenceTransformer(model_id, device="cpu")
 
 
+def text_key(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 def encode(model_id: str, texts: list[str]) -> np.ndarray:
-    key = hashlib.sha256(json.dumps([model_id, texts]).encode()).hexdigest()[:16]
-    path = CACHE / f"{key}.npy"
-    if path.exists():
-        return np.load(path)
-    model = load_model(model_id)
-    cut = sum(len(model.tokenizer(t)["input_ids"]) > model.max_seq_length for t in texts)
-    print(f"{model_id}: {cut}/{len(texts)} texts longer than {model.max_seq_length} tokens, cut off")
-    vectors = model.encode(texts, normalize_embeddings=True, batch_size=8)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    np.save(path, vectors)
-    return vectors
+    """Normalized embeddings; every text is encoded once and then read from the cache."""
+    path = CACHE / f"{model_id.replace('/', '_')}.npz"
+    known = dict(np.load(path)) if path.exists() else {}
+    new = [t for t in dict.fromkeys(texts) if text_key(t) not in known]
+    if new:
+        model = load_model(model_id)
+        cut = sum(len(model.tokenizer(t)["input_ids"]) > model.max_seq_length for t in new)
+        print(f"{model_id}: encoding {len(new)} texts, {cut} longer than {model.max_seq_length} tokens and cut off")
+        known |= zip(map(text_key, new), model.encode(new, normalize_embeddings=True, batch_size=8))
+        CACHE.mkdir(parents=True, exist_ok=True)
+        np.savez(path, **known)
+    return np.array([known[text_key(t)] for t in texts])
 
 
 def dense_scores(name: str, questions: list[str], passages: list[str]) -> np.ndarray:
