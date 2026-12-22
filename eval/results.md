@@ -41,3 +41,24 @@ changed it and the transition rule that says whom it applies to.
 
 Links cost about 40 % more text. The full texts of the older versions (B.Sc. Informatik and Internet Computing before
 summer semester 2025) are not in the corpus; for those students only the transition rule can be found.
+
+## Step 5: hybrid search, translation, reranker
+
+Everything on top of bge-m3 dense with links. "guessed" searches the documents of the programme or level that the
+question names (`scripts/programme.py`), or all documents if it names none; no programme was guessed wrongly on the 164
+answerable questions, but for 82 of them the question names neither.
+
+| System | Chunks searched | dev Hit@1 | dev All@5 | dev MRR | test Hit@1 | test All@5 | test MRR |
+|---|---|---|---|---|---|---|---|
+| bge-m3 | all | 0.56 | 0.81 | 0.71 | 0.51 | 0.84 | 0.67 |
+| bge-m3 | guessed | 0.56 | 0.81 | 0.71 | 0.51 | 0.84 | 0.67 |
+| + lexical weights | guessed | 0.57 | 0.83 | 0.72 | 0.55 | 0.86 | 0.70 |
+| + question in German | guessed | 0.55 | 0.83 | 0.71 | 0.45 | 0.86 | 0.64 |
+| + reranker, top 10 | guessed | 0.62 | 0.87 | 0.76 | 0.45 | 0.90 | 0.65 |
+| bge-m3 | programme (known) | 0.69 | 0.88 | 0.79 | 0.73 | 0.86 | 0.80 |
+
+Kept: the reranker on the top 10. Reranking 20 gives the same dev result for twice the time (about 16 s instead of 8 s
+per question on a Ryzen 5 5500U). It finds more complete answers, but on test it put the right passage first less often.
+Not kept: lexical weights and translation, at most 0.02 on dev. Rank fusion with BM25 made it clearly worse
+(dev All@5 0.63 over all documents). int8 made the reranker only 1.6 times faster and changed its scores.
+Knowing the programme helps about as much as the reranker, so the assistant should let the user choose it once.

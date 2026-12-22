@@ -2,10 +2,14 @@
 
 Usage (from the project root, with .venv active):
     pip install torch --index-url https://download.pytorch.org/whl/cpu
-    pip install sentence-transformers
-    python scripts/eval_retrieval.py
+    pip install transformers sentencepiece sacremoses
+    python scripts/eval_retrieval.py            # about a minute
+    python scripts/eval_retrieval.py --rerank   # plus the reranker, about 8 s per question that is not cached yet
 
-Metrics, over all chunks ("all") and over only the chunks of the asker's programme ("programme", assumes it is known):
+Chunks searched: "all"; "guessed" = those of the programme or level that the question names (programme.py), all if it
+names none; "programme" = those of the asker's programme, which a real assistant only knows if it asks.
+
+Metrics:
     Hit@k   at least one needed passage in the top k
     Rec@k   share of the needed passages in the top k
     All@k   every needed passage in the top k, i.e. the question can be answered completely
@@ -18,26 +22,25 @@ found at the rank of a chunk that links to it.
 Writes the rank of every gold passage to eval/retrieval_ranks.jsonl.
 """
 
-import hashlib
 import json
 import re
+import sys
 from collections import Counter
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+
+import bge_m3
+from programme import in_scope
+from rerank import rerank_scores
+from translate import to_german
 
 ROOT = Path(__file__).resolve().parent.parent
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
 QUESTIONS = ROOT / "eval" / "questions_draft.jsonl"
 OUT = ROOT / "eval" / "retrieval_ranks.jsonl"
-CACHE = ROOT / "data" / "processed" / "embeddings"  # one file per model, keyed by text
-
-# name -> (model id, query prefix, passage prefix); e5 was trained with these prefixes
-DENSE_MODELS = {
-    "e5-base": ("intfloat/multilingual-e5-base", "query: ", "passage: "),
-    "bge-m3": ("BAAI/bge-m3", "", ""),
-}
+LEXICAL_WEIGHT = 0.2  # chosen on dev from 0.1, 0.2, 0.3, 0.5 and 1
+RERANKED = 10  # candidates per question; 20 is not better on dev and takes twice as long
 K1, B = 1.5, 0.75  # usual BM25 defaults
 
 
@@ -59,37 +62,26 @@ def bm25_scores(questions: list[str], passages: list[str]) -> np.ndarray:
     return scores
 
 
-@lru_cache(maxsize=1)
-def load_model(model_id: str):
-    from sentence_transformers import SentenceTransformer
-
-    return SentenceTransformer(model_id, device="cpu")
-
-
-def text_key(text: str) -> str:
-    return hashlib.sha256(text.encode()).hexdigest()
+def reranked(scores: np.ndarray, questions: list[str], passages: list[str]) -> np.ndarray:
+    """The best candidates of every question get 1 + their reranker score, so that they stay ahead of the others."""
+    result = scores - scores[np.isfinite(scores)].max()  # at most 0
+    rows = np.repeat(np.arange(len(questions)), RERANKED)
+    columns = np.argsort(-scores, axis=1)[:, :RERANKED].ravel()
+    result[rows, columns] = 1 + np.array(rerank_scores([(questions[r], passages[c]) for r, c in zip(rows, columns)]))
+    return result
 
 
-def encode(model_id: str, texts: list[str]) -> np.ndarray:
-    """Normalized embeddings; every text is encoded once and then read from the cache."""
-    path = CACHE / f"{model_id.replace('/', '_')}.npz"
-    known = dict(np.load(path)) if path.exists() else {}
-    new = [t for t in dict.fromkeys(texts) if text_key(t) not in known]
-    if new:
-        model = load_model(model_id)
-        cut = sum(len(model.tokenizer(t)["input_ids"]) > model.max_seq_length for t in new)
-        print(f"{model_id}: encoding {len(new)} texts, {cut} longer than {model.max_seq_length} tokens and cut off")
-        known |= zip(map(text_key, new), model.encode(new, normalize_embeddings=True, batch_size=8))
-        CACHE.mkdir(parents=True, exist_ok=True)
-        np.savez(path, **known)
-    return np.array([known[text_key(t)] for t in texts])
-
-
-def dense_scores(name: str, questions: list[str], passages: list[str]) -> np.ndarray:
-    model_id, query_prefix, passage_prefix = DENSE_MODELS[name]
-    question_vectors = encode(model_id, [query_prefix + q for q in questions])
-    passage_vectors = encode(model_id, [passage_prefix + p for p in passages])
-    return question_vectors @ passage_vectors.T
+def system_scores(questions: list[str], passages: list[str]) -> dict[str, np.ndarray]:
+    """One matrix (questions x passages) per system; every system after bge-m3 adds one part to it."""
+    german = to_german(questions)
+    dense, lexical = bge_m3.scores(questions, passages)
+    german_dense, _ = bge_m3.scores(german, passages)
+    return {
+        "bm25": bm25_scores(questions, passages),
+        "bge-m3": dense,
+        "+lexical": dense + LEXICAL_WEIGHT * lexical,
+        "+german": (dense + german_dense) / 2,
+    }
 
 
 def scope_mask(questions: list[dict], chunks: list[dict]) -> np.ndarray:
@@ -177,16 +169,20 @@ def main() -> None:
         assert all(mask[row][m].any() for quotes in masks[row].values() for m in quotes), f"{q['id']}: gold out of scope"
 
     texts = [q["question"] for q in questions], [f"{c['text']}\n{c['context']}".strip() for c in chunks]
-    all_scores = {"bm25": bm25_scores(*texts)} | {name: dense_scores(name, *texts) for name in DENSE_MODELS}
+    scopes = {"all": np.ones_like(mask), "guessed": np.array([[in_scope(q, c) for c in chunks] for q in texts[0]]),
+              "programme": mask}
+    runs = {(name, scope): np.where(allowed, scores, -np.inf)
+            for name, scores in system_scores(*texts).items() for scope, allowed in scopes.items()}
+    if "--rerank" in sys.argv:
+        runs["+rerank", "guessed"] = reranked(runs["bge-m3", "guessed"], *texts)
 
-    print(f"\n{'model':8} {'chunks':10} {'questions':15} {'n':>4}  Hit@1  Hit@5  Rec@5  All@5 All@10    MRR AUROC")
-    with OUT.open("w", encoding="utf-8") as f:
-        for name, scores in all_scores.items():
-            for scope, scoped in (("all", scores), ("programme", np.where(mask, scores, -np.inf))):
-                ranks = [gold_ranks(row, m) for row, m in zip(scoped, masks)]
-                report(name, scope, questions, ranks, scoped.max(axis=1))
-                for q, r in zip(questions, ranks):
-                    f.write(json.dumps({"model": name, "scope": scope, "id": q["id"], "ranks": r}, ensure_ascii=False) + "\n")
+    ranks = {run: [gold_ranks(row, m) for row, m in zip(scores, masks)] for run, scores in runs.items()}
+    print(f"\n{'system':8} {'chunks':10} {'questions':15} {'n':>4}  Hit@1  Hit@5  Rec@5  All@5 All@10    MRR AUROC")
+    for run, scores in runs.items():
+        report(*run, questions, ranks[run], scores.max(axis=1))
+    OUT.write_text("".join(
+        json.dumps({"model": name, "scope": scope, "id": q["id"], "ranks": r}, ensure_ascii=False) + "\n"
+        for (name, scope), rows in ranks.items() for q, r in zip(questions, rows)), encoding="utf-8")
 
 
 if __name__ == "__main__":
