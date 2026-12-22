@@ -6,6 +6,24 @@ import re
 BORDER_RE = re.compile(r"\n|(?<=\s)(?=\[\d+\] |[a-z]{1,2}\) |• )")
 # the line under the column names of a Markdown table
 SEPARATOR_RE = re.compile(r"^\|(?: --- \|)+$")
+MONTHS = r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
+
+
+def split_numbered_items(text: str) -> list[str]:
+    """Split sequential numbered list items ("1. ... 2. ... 3. ...") so items stay intact."""
+    starts, position = [], 0
+    while True:
+        number = len(starts) + 1
+        pattern = re.compile(rf"(?:^|(?<=[:.;\n])\s+){number}\. (?!{MONTHS}\b)")
+        match = pattern.search(text, position)
+        if not match:
+            break
+        starts.append(match.start())
+        position = match.end()
+    if len(starts) < 2:
+        return [text]
+    parts = [text[start:end].strip() for start, end in zip([0, *starts], [*starts, len(text)])]
+    return [part for part in parts if part]
 
 
 def split_words(text: str, limit: int) -> list[str]:
@@ -25,10 +43,14 @@ def pack(units: list[str], limit: int) -> list[str]:
 
 
 def split_prose(text: str, limit: int) -> list[str]:
-    """Split running text at its borders; only a unit that is too long by itself is cut inside."""
+    """Split running text at its borders, keeping numbered list items whole when they fit."""
     units = []
-    for unit in filter(None, map(str.strip, BORDER_RE.split(text))):
-        units += [unit] if len(unit) <= limit else split_words(unit, limit)
+    for segment in split_numbered_items(text):
+        if len(segment) <= limit:
+            units.append(segment)
+            continue
+        for unit in filter(None, map(str.strip, BORDER_RE.split(segment))):
+            units += [unit] if len(unit) <= limit else split_words(unit, limit)
     return pack(units, limit)
 
 
@@ -85,3 +107,16 @@ def split_passage(text: str, limit: int) -> list[str]:
             pieces += split_prose(prose, limit)
         pieces += table
     return pieces
+
+
+def self_check() -> None:
+    """Check that numbered list items stay together and German dates are not split."""
+    text = "Nachweis durch: 1. Abschluss mit 2,7. 2. [1] Englisch B2. [3] Deutsch A1. 3. [1] Deutsch C1."
+    parts = split_prose(text, 50)
+    assert any("Englisch B2" in p and "Deutsch A1" in p for p in parts), parts
+    date_text = "Gilt ab dem 1. Oktober 2025 und endet am 2. November 2026."
+    assert split_numbered_items(date_text) == [date_text]
+
+
+if __name__ == "__main__":
+    self_check()

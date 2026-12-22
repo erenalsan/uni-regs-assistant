@@ -80,3 +80,29 @@ passage is missing in the top 5. Chunks searched: guessed.
 AUROC on all questions: 0.89 without, 0.95 with the reranker. The score alone is not enough. The lenient threshold plus a
 language model that may say "not covered" is the better candidate; that still has to be measured. Test has only 19
 unanswerable questions, so one question is 0.05. `scripts/eval_retrieval.py` prints reranker scores plus 1.
+
+## Step 7: fixes to the passages
+
+- An amendment with a single short item is linked together with its transition rule, and only the repeal of a whole
+  regulation counts as a repeal.
+- The items of a numbered list stay whole when they fit, so § 4 Abs. 1 of the general master's regulations keeps the
+  English B2 and the German A1 requirement together.
+- The signature blocks (Ausfertigung) are gone: 486 instead of 504 passages.
+- "Abs. X und Y" and "Abs. X bis Y" are resolved.
+
+| System | Chunks searched | dev Hit@1 | dev Hit@5 | dev All@5 | dev MRR | test Hit@1 | test Hit@5 | test All@5 | test MRR |
+|---|---|---|---|---|---|---|---|---|---|
+| bge-m3 | guessed | 0.58 | 0.89 | 0.81 | 0.72 | 0.51 | 0.86 | 0.86 | 0.68 |
+| + reranker, top 10 | guessed | 0.62 | 0.92 | 0.86 | 0.75 | 0.47 | 0.92 | 0.92 | 0.67 |
+| + lexical weights and reranker | guessed | 0.62 | 0.91 | 0.86 | 0.75 | 0.47 | 0.92 | 0.92 | 0.67 |
+
+The passages read better, but retrieval is the same as in step 5 within one or two questions (reranker dev All@5 0.87
+before, test 0.90). Amendment questions stay at All@5 0.86 with the reranker. Lexical weights before the reranker do not
+help, so they stay out.
+
+| Threshold with reranker | dev needless | dev wrong | dev incomplete | test needless | test wrong | test incomplete |
+|---|---|---|---|---|---|---|
+| balanced, 0.558 | 0.19 | 0.02 | 0.11 | 0.27 | 0.05 | 0.04 |
+| lenient, 0.068 | 0.04 | 0.34 | 0.12 | 0.04 | 0.21 | 0.08 |
+
+The balanced threshold moved from 0.225 to 0.558 for about the same number of errors on dev: it is not stable.

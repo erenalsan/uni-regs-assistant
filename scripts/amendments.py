@@ -80,8 +80,8 @@ def link_rules(rules: list[dict], targets: list[dict]) -> None:
 def connect_items(items: list[dict], transitions: list[dict], rules: list[dict], sections: dict[str, str]) -> None:
     """Tell every item to whom it applies, and link the rules it changes to it and to the transition rule."""
     transition = "\n".join(map(body, transitions))
-    repealed = any("wird aufgehoben" in body(item) for item in items)
-    # shortcut: "wird aufgehoben" only occurs where a whole document is repealed; check again for new amendments
+    # up to a colon: "Die Prüfungsordnung wird wie folgt geändert: ... § 4 wird aufgehoben" repeals one rule only
+    repealed = any(re.search(r"(?:studien|prüfungs)ordnung\b[^:]*wird aufgehoben", body(i), re.I) for i in items)
     for item in items:
         number = item_number(item)
         limits = cohort_rules(transition, number)
@@ -92,10 +92,11 @@ def connect_items(items: list[dict], transitions: list[dict], rules: list[dict],
         cohort = [t for t in transitions if limits and COHORT_RE.search(body(t))]
         item["links"] = [t["id"] for t in cohort]
         if limits and item["version_date"] >= LINK_SINCE:
-            # a limit that names the item is about this change; a general one needs only the transition rule
+            # a limit that names the item is about this change; a single short item is linked with its transition rule
             is_named = number is not None and any(number in item_numbers(s) for s in limits)
+            single_short = len(items) == 1 and len(body(item)) < MAX_RULE
             changed = [rule for rule in rules if repealed or changes(item, items, rule)]
-            link_rules(changed, [item, *cohort] if is_named else cohort)
+            link_rules(changed, [item, *cohort] if (is_named or single_short) else cohort)
 
 
 def connect_transitions(items: list[dict], transitions: list[dict]) -> None:
@@ -103,7 +104,10 @@ def connect_transitions(items: list[dict], transitions: list[dict]) -> None:
     first_chunks = {item["ref"]: item for item in reversed(items)}  # of an item split into several chunks
     for chunk in transitions:
         numbers = item_numbers(body(chunk))
-        named = [i for i in items if item_number(i) in numbers and i is first_chunks[i["ref"]]]
+        if not numbers and len(items) == 1:
+            named = items
+        else:
+            named = [i for i in items if item_number(i) in numbers and i is first_chunks[i["ref"]]]
         chunk["context"] = "\n".join(f"{i['ref']}: {shorten(body(i), 160)}" for i in named)
         chunk["links"] = [i["id"] for i in named if len(body(i)) < MAX_RULE]
 
@@ -121,3 +125,35 @@ def connect(chunks: list[dict], docs: dict[str, dict]) -> None:
         sections = {s["section"]: s["text"] for s in docs[base]["sections"]}
         connect_items(items, transitions, rules, sections)
         connect_transitions(items, transitions)
+
+
+def self_check() -> None:
+    """Check single-item amendment linking and narrow repeal matching."""
+    item = {
+        "id": "a#§ 1", "doc": "a", "section": "§ 1", "ref": "§ 1", "amends": "§ 4",
+        "version_date": "2026-02-24", "text": "Header\nIn § 4 Abs. 1 wird etwas geändert.", "context": "", "links": [],
+    }
+    trans = {
+        "id": "a#§ 2", "doc": "a", "section": "§ 2", "ref": "§ 2", "amends": None,
+        "version_date": "2026-02-24",
+        "text": "Header\n[1] Tritt am 1. März 2026 in Kraft. [2] Gilt erstmalig für WS 2026/27.",
+        "context": "", "links": [],
+    }
+    rule1 = {"id": "b#§ 4 Abs. 1", "doc": "b", "section": "§ 4", "ref": "§ 4 Abs. 1", "text": "H\n(1) Alt.", "links": []}
+    rule2 = {"id": "b#§ 5", "doc": "b", "section": "§ 5", "ref": "§ 5", "text": "H\nAndere Regel.", "links": []}
+    connect_items([item], [trans], [rule1, rule2], {"§ 4": "(1) Alt."})
+    connect_transitions([item], [trans])
+    assert rule1["links"] == ["a#§ 1", "a#§ 2"]
+    assert rule2["links"] == []
+    assert trans["links"] == ["a#§ 1"]
+    assert "§ 1:" in trans["context"]
+
+    text = "Header\nDie Prüfungsordnung wird geändert: § 4 Abs. 3 wird aufgehoben."
+    para_repeal = {**item, "id": "c#§ 1", "text": text}
+    rule3 = {"id": "b#§ 5", "doc": "b", "section": "§ 5", "ref": "§ 5", "text": "H\nAndere Regel.", "links": []}
+    connect_items([para_repeal], [trans], [rule3], {"§ 4": "(3) Weg."})
+    assert rule3["links"] == []
+
+
+if __name__ == "__main__":
+    self_check()

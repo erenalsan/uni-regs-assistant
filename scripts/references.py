@@ -2,10 +2,11 @@
 
 import re
 
-# "§ 4 Abs. 1 Satz 1 Nr. 2 Satz 3"; everything but the paragraph (Abs.) is optional
+# "§ 4 Abs. 1 Satz 1 Nr. 2 Satz 3" or "Abs. 1 und 3" / "Abs. 4 bis 6"
 REFERENCE_RE = re.compile(
-    r"(?:§ ?(?P<section>\d+[a-z]?) )?Abs\. ?(?P<paragraph>\d+)(?: S(?:atz|ätzen?) (?P<sentence>\d+))?"
-    r"(?: Nrn?\. (?P<item>\d+))?(?: Satz (?P<item_sentence>\d+))?"
+    r"(?:§ ?(?P<section>\d+[a-z]?) )?Abs\. ?(?P<paragraph>\d+)"
+    r"(?: (?P<join>und|bis) (?P<paragraph_end>\d+)"
+    r"|(?: S(?:atz|ätzen?) (?P<sentence>\d+))?(?: Nrn?\. (?P<item>\d+))?(?: Satz (?P<item_sentence>\d+))?)"
 )
 # What follows a reference to another law, or to the general regulations (AStuPO)
 OTHER_LAW_RE = re.compile(r"[^.;,]{0,30}\b(?:Bay\w+|HSchPrüferV|MuSchG|BEEG|Immatrikulationssatzung)")
@@ -51,6 +52,17 @@ def named_section(text: str, previous: tuple[int, str | None] | None, match: re.
     return section if re.fullmatch(r",? ?(?:und|oder|sowie|bis)? ?", text[end:match.start()]) else None
 
 
+def paragraph_numbers(match: re.Match) -> list[str]:
+    """Paragraph numbers named by a reference match: "Abs. 1 und 3" -> ["1", "3"], "Abs. 4 bis 6" -> ["4", "5", "6"]."""
+    start = int(match["paragraph"])
+    if not match["join"]:
+        return [str(start)]
+    end = int(match["paragraph_end"])
+    if match["join"] == "und":
+        return [str(start), str(end)]
+    return [str(number) for number in range(start, min(end, start + MAX_QUOTES - 1) + 1)]
+
+
 def cited_quotes(text: str, section: str, own: dict[str, str], general: dict[str, str]) -> str:
     """Quotes for the references in text. own and general map "§ 4" to the section text of the document itself
     and of the AStuPO; references to other laws are skipped."""
@@ -64,7 +76,27 @@ def cited_quotes(text: str, section: str, own: dict[str, str], general: dict[str
             continue
         sections = general if GENERAL_RULES_RE.match(text, match.end()) else own
         target = f"§ {named}" if named else section
-        paragraph = paragraphs(sections.get(target, "")).get(match["paragraph"])
-        if paragraph and paragraph[:60] not in text:  # no need to quote what the text itself contains
-            quotes.setdefault(quote(paragraph, match), match.group(0))
+        para_map = paragraphs(sections.get(target, ""))
+        for para_no in paragraph_numbers(match):
+            paragraph = para_map.get(para_no)
+            if paragraph and paragraph[:60] not in text:  # no need to quote what the text itself contains
+                label = match.group(0) if not match["join"] else f"{target} Abs. {para_no}"
+                quotes.setdefault(quote(paragraph, match), label)
     return "\n".join(f"{name}: {cited}" for cited, name in list(quotes.items())[:MAX_QUOTES])
+
+
+def self_check() -> None:
+    """Check multi-paragraph, shared-section and external-law reference resolution."""
+    own = {
+        "§ 4": "(1) Eins.\n(2) Zwei.\n(3) Drei.\n(4) Vier.\n(5) Fünf.\n(6) Sechs.",
+        "§ 5": "(2) Fünf-Zwei.\n(4) Fünf-Vier.",
+    }
+    assert cited_quotes("Siehe Abs. 1 und 3.", "§ 4", own, {}) == "§ 4 Abs. 1: Eins.\n§ 4 Abs. 3: Drei."
+    quotes = cited_quotes("Siehe Abs. 4 bis 6.", "§ 4", own, {})
+    assert quotes == "§ 4 Abs. 4: Vier.\n§ 4 Abs. 5: Fünf.\n§ 4 Abs. 6: Sechs."
+    assert cited_quotes("Siehe § 5 Abs. 2 und Abs. 4.", "§ 4", own, {}) == "§ 5 Abs. 2: Fünf-Zwei.\nAbs. 4: Fünf-Vier."
+    assert cited_quotes("Gemäß Art. 5 Abs. 2 BayHIG.", "§ 4", own, {}) == ""
+
+
+if __name__ == "__main__":
+    self_check()

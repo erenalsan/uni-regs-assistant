@@ -52,7 +52,7 @@ def passages(section: dict) -> list[tuple[str, str]]:
     name, text = section["section"], section["text"]
     signature = text.find(" Ausgefertigt aufgrund")  # who signed and announced it: not part of the rule
     if signature > 0:
-        return [(f"{name} Ausfertigung", text[signature:].strip()), (name, text[:signature])]
+        text = text[:signature].rstrip()
     if len(text) <= MAX_SECTION:
         return [(name, text)]
 

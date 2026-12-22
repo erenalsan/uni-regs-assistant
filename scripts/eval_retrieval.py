@@ -231,6 +231,7 @@ def score_runs(
             runs[name, scope] = np.where(allowed, scores, -np.inf)
     if "--rerank" in sys.argv:
         runs["+rerank", "guessed"] = reranked(runs["bge-m3", "guessed"], *texts)
+        runs["+lex+rer", "guessed"] = reranked(runs["+lexical", "guessed"], *texts)
     return runs
 
 
