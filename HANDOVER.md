@@ -6,16 +6,16 @@ Linux'tan Windows'a geçerken kaldığımız yer. Windows'ta yeni bir Claude otu
 ## Proje
 
 Uni Passau FIM yönetmelikleri (AStuPO/FStuPO) üzerinde soru cevaplayan RAG asistanı. Belgeler Almanca, sorular Almanca
-ve İngilizce. Her şey laptopta çalışacak: Ryzen 5 5500U, harici ekran kartı yok, 34 GB RAM. Colab Pro var.
+ve İngilizce. Geliştirme ve demo Colab'da; laptop: Ryzen 5 5500U, harici ekran kartı yok, 34 GB RAM. Colab Pro var.
 
 ## Durum
 
 - Bütün iş `eval-questions` dalında ve pushlandı. `main` eski, dokunulmadı.
 - Arama hazır ve ölçüldü: bge-m3, sorudan program tahmini, ilk 10 adaya reranker, bağlı değişiklik maddeleri.
-- Dört dil modeli 224 soruda karşılaştırıldı. Kalitede en iyisi **Gemma 4 26B**, ama
-  laptopta yavaş kaldı; hız kuralına göre seçim **Gemma 4 E4B**.
+- Dört dil modeli 224 soruda karşılaştırıldı. Karar (23.12.2026): ana model **Gemma 4 26B**,
+  Colab L4'te çalışır. Laptopta yavaş kaldı; yerelde çalıştırmak isteyen için seçenek **Gemma 4 E4B**.
 - `src/` boş, uygulama kodu daha yazılmadı.
-- Bütün sayılar, kararlar ve sınırlar: `eval/results.md` (son bölüm Step 9).
+- Bütün sayılar, kararlar ve sınırlar: `eval/results.md` (son bölüm Step 10).
 
 ## Hız ölçümü (Windows, 22.12.2026'da yapıldı)
 
@@ -91,7 +91,7 @@ llama.cpp 0.9.0-dev (build 12121), Vulkan0: AMD Radeon(TM) Graphics (tümleşik)
 
 ## Sonraki adımlar
 
-1. Modeli kesinleştir (kural E4B diyor). Sürenin çoğu prompt'u okumak; kısa prompt ya da yalnızca CPU denenmedi.
+1. Prompt en fazla 6 parça, tekrar eden alıntılar silinmiş (Step 10). `export_prompts.py`'ye daha eklenmedi.
 2. `src/`: arama + cevap üretme, sonra terminal ya da web arayüzü. Kararlar:
    - Dil modeline OpenAI uyumlu `/v1/chat/completions` ile bağlanılır; hem llama-server hem Ollama bunu sunar. Adres
      `LLM_URL`, model adı `LLM_MODEL` ortam değişkeninden okunur. llama-server'da modeli sunucuyu başlatırken seçersin.

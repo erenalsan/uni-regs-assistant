@@ -171,3 +171,50 @@ Reading the prompt takes most of the time, so shorter prompts would help more th
 Limits: five questions, one run each. Three of the five answers are refusals, which are short, so the writing time of
 real answers is underestimated. The 8 s for the reranker were not measured again on Windows. Running on the CPU only was
 not tried.
+
+## Step 10: shorter prompts and the final model
+
+Reading the prompt takes most of the time (step 9). A prompt has the 5 best passages plus all passages they link to: 6.7
+on average, up to 14. Two shorter variants, on the dev questions:
+
+- six: at most 6 passages; a quote is dropped if the passage it quotes is in the prompt anyway
+- five: at most 5 passages, no quotes
+
+Correctness is graded by Gemini as in step 8, blind and in shuffled order, on the 113 answerable dev questions. The judge
+script and the prompts are new, so the numbers cannot be compared with step 8. Seconds: median of the five questions of
+step 9 with E4B on the laptop, without the reranker.
+
+| E4B, dev | correct | partly | wrong | refused | median s | longest s |
+|---|---|---|---|---|---|---|
+| no limit | 0.60 | 0.25 | 0.12 | 0.04 | 55 | 166 |
+| six | 0.63 | 0.24 | 0.09 | 0.04 | 27 | 49 |
+| five | 0.63 | 0.21 | 0.07 | 0.09 | 23 | 30 |
+
+Chosen: six. No loss of correctness was found (8 questions better, 5 worse, p = 0.58); five refuses twice as many
+answerable questions.
+
+A second run compared both Gemma models on the six prompts, with and without one more rule: "State every condition,
+deadline and exception from the passages that matters for the question."
+
+| Six passages, dev | correct | partly | wrong | refused |
+|---|---|---|---|---|
+| E4B | 0.61 | 0.26 | 0.09 | 0.04 |
+| E4B + rule | 0.59 | 0.26 | 0.10 | 0.05 |
+| 26B | 0.73 | 0.17 | 0.04 | 0.06 |
+| 26B + rule | 0.76 | 0.09 | 0.10 | 0.05 |
+
+26B is better than E4B (19 questions against 6, p = 0.015). The rule stays out: with 26B it fills gaps, but wrong answers
+rise from 5 to 11 (p = 0.07).
+
+Chosen: Gemma 4 26B on a Colab L4. The 60 second rule of step 9 was for the laptop, where 26B stays too slow; E4B with the
+six prompts is the option for running everything locally.
+
+Limits: one strict judge from the same family as the models. E4B was run twice on the six prompts and its verdict changed
+on 5 of the 113 questions, so differences of a few questions mean nothing. About 38 of the "no limit" answers were
+produced on the CPU of Colab instead of the GPU. The variants were chosen on dev and not checked on test.
+
+Not tried yet: dropping linked amendments first when cutting to 6 passages. All needed passages are then in 100 instead of
+98 of the 113 prompts, but answers for students who started earlier may suffer. Prompts: `eval/variants/colab_58.jsonl`.
+
+Files in `eval/variants/`: `colab_<n>.jsonl` are the prompts, `answers_<n>_<model>.jsonl` the answers and
+`verdicts_<n>.jsonl` the verdicts, where <n> is the number of prompts of the run.
