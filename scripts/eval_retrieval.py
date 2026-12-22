@@ -13,6 +13,8 @@ Metrics, over all chunks ("all") and over only the chunks of the asker's program
     AUROC   chance that an answerable question has a higher top score than an unanswerable one (0.5 = no signal)
 Gold ids name a passage ("<doc>#<§ Abs.>"), not a chunk, so they stay valid when chunking changes. If a passage is
 split into several chunks, "evidence" gives the quotes that answer the question; every quote has to be found.
+Chunks are delivered together with their "links" (amendments and whom they apply to), so a passage also counts as
+found at the rank of a chunk that links to it.
 Writes the rank of every gold passage to eval/retrieval_ranks.jsonl.
 """
 
@@ -108,7 +110,13 @@ def gold_masks(question: dict, chunks: list[dict]) -> dict[str, list[np.ndarray]
         masks[gold] = [of_passage & np.array([quote in c["text"] for c in chunks]) for quote in quotes or [""]]
         if not all(mask.any() for mask in masks[gold]):
             raise ValueError(f"{question['id']}: evidence not found in {gold}")
-    return masks
+    return {gold: [with_linking(mask, chunks) for mask in quotes] for gold, quotes in masks.items()}
+
+
+def with_linking(mask: np.ndarray, chunks: list[dict]) -> np.ndarray:
+    """The chunks of the mask and those that link to one of them."""
+    wanted = {c["id"] for c, keep in zip(chunks, mask) if keep}
+    return mask | np.array([not wanted.isdisjoint(c.get("links", [])) for c in chunks])
 
 
 def gold_ranks(scores: np.ndarray, masks: dict[str, list[np.ndarray]]) -> dict[str, int]:
@@ -152,7 +160,7 @@ def self_check() -> None:
     both = {"gold": ["a", "b"]}
     assert recall(both, {"a": 1, "b": 9}, 5) == 0.5
     assert recall(both | {"gold_alt": ["c"]}, {"a": 7, "b": 9, "c": 2}, 5) == 1.0
-    chunks = [{"doc": "d", "ref": ref, "text": text} for ref, text in (("a", "x"), ("b", "x"), ("a", "y"))]
+    chunks = [{"id": ref + text, "doc": "d", "ref": ref, "text": text} for ref, text in (("a", "x"), ("b", "x"), ("a", "y"))]
     masks = gold_masks({"id": "q", "gold": ["d#a"], "evidence": {"d#a": ["x", "y"]}}, chunks)
     assert gold_ranks(np.array([0.1, 0.5, 0.9]), masks) == {"d#a": 3}
     assert metrics(both, {"a": 1, "b": 9}) == [True, True, 0.5, False, True, 1.0]

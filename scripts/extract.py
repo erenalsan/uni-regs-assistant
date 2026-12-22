@@ -143,15 +143,16 @@ def page_number_lines(pages: list[list[str]], threshold: int) -> list[int | None
 
 def drop_headers_footers(pages: list[list[str]]) -> list[list[str]]:
     """Remove lines that repeat on many pages (running headers, footers) and page numbers."""
-    if len(pages) < 3:
+    if len(pages) < 2:
         return pages
 
     def norm(line: str) -> str:
         return re.sub(r"\d+", "#", line.lstrip(BOLD)).strip()
 
     counts = Counter(key for page in pages for key in {norm(page[i]) for i in edges(page) if bare_number(page[i]) is None})
-    threshold = max(3, len(pages) // 2)
-    repeated = {key for key, n in counts.items() if n >= threshold}
+    threshold = min(len(pages), max(3, len(pages) // 2))
+    # "3." is a list number at a page break, not a header
+    repeated = {key for key, n in counts.items() if n >= threshold and re.search(r"[^\W\d_]", key)}
     cleaned = []
     for page, number_line in zip(pages, page_number_lines(pages, threshold)):
         edge = edges(page)
@@ -250,23 +251,39 @@ def split_sections(text: str) -> tuple[str, list[dict]]:
     return preamble, sections
 
 
+def mark_amendment_headings(lines: list[str]) -> list[str]:
+    """Amendments have only "§ 1" (the changes) and "§ 2" (when they apply), not always in bold."""
+    return [BOLD + ln if re.fullmatch(r"§ [12]", ln) else ln for ln in lines]
+
+
+def amended_section(item: str) -> str | None:
+    """The § an item changes; for "Nach § 6 wird folgender neuer § 7 eingefügt" the new one."""
+    match = re.search(r"folgender (?:neuer )?§\s*(\d+[a-z]?) eingefügt", item) or re.search(r"§\s*(\d+[a-z]?)", item)
+    return f"§ {match.group(1)}" if match else None
+
+
+def numbered_items(text: str) -> list[str]:
+    """Split "... 1. § 4 wird ... 2. In § 8 ..." at 1., 2., 3., ...; other numbers in the text are quoted lists."""
+    starts, position = [], 0
+    while match := re.compile(rf"(?:^|(?<=\s)){len(starts) + 1}\. (?=§|In |Im |Nach |Die |Der |Es )").search(text, position):
+        starts.append(match.start())
+        position = match.end()
+    return [text[a:b].strip() for a, b in zip([0, *starts], [*starts, len(text)])]
+
+
 def split_amendment_items(sections: list[dict]) -> list[dict]:
     """Split an amendment's "§ 1" change list into numbered items, each tagged with the § it amends."""
     out = []
     for sec in sections:
-        chunks = re.split(r"\n(?=\d{1,2}\. )", sec["text"])
-        if len(chunks) < 2:
-            out.append(sec)
-            continue
-        intro, items = chunks[0], chunks[1:]
-        out.append({**sec, "text": intro})
+        intro, *items = numbered_items(sec["text"]) if sec["section"] == "§ 1" else [sec["text"]]
+        amends = amended_section(intro) if sec["section"] == "§ 1" and not items else None
+        out.append({**sec, "amends": amends, "text": intro})
         for item in items:
             no = ITEM_RE.match(item).group(1)
-            target = re.search(r"§\s*(\d+[a-z]?)", item)
             out.append({
                 "section": f"{sec['section']} Nr. {no}",
                 "title": sec["title"],
-                "amends": f"§ {target.group(1)}" if target else None,
+                "amends": amended_section(item),
                 "text": item,
             })
     return out
@@ -289,7 +306,10 @@ def main() -> None:
             continue
 
         pages = drop_headers_footers(page_lines(pdf))
-        text = clean(join_lines([ln for page in pages for ln in page]))
+        lines = [ln for page in pages for ln in page]
+        if row["doc_type"] == "amendment":
+            lines = mark_amendment_headings(lines)
+        text = clean(join_lines(lines))
         preamble, sections = split_sections(text)
         if row["doc_type"] == "amendment":
             sections = split_amendment_items(sections)

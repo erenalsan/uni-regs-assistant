@@ -954,14 +954,8 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 2</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 16.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-Juli 2025 und der Genehmigung durch den Präsidenten der Universität Passau vom 04. August 2025 (Aktenzeichen V/S.I-10.3950/2025). Passau, den 04. August 2025 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 04. August 2025 in der Hochschule niedergelegt; die Niederlegung wurde am 04. August 2025 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 04. August 2025.
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen.
 
 </details>
 
@@ -975,20 +969,14 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 2</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 16.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-Juli 2025 und der Genehmigung durch den Präsidenten der Universität Passau vom 04. August 2025 (Aktenzeichen V/S.I-10.3950/2025). Passau, den 04. August 2025 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 04. August 2025 in der Hochschule niedergelegt; die Niederlegung wurde am 04. August 2025 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 04. August 2025.
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen.
 
 </details>
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 10 (ändert § 20 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 10 (ändert § 20 Zulassungsvoraussetzungen und Zulassungsverfahren für die Masterarbeit)
 10. In § 20 Abs. 1 Satz 1 Nr. 2 wird die Zahl „40“ durch die Zahl „70“ ersetzt.
 
 </details>
@@ -1003,20 +991,14 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 2</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 16.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-Juli 2025 und der Genehmigung durch den Präsidenten der Universität Passau vom 04. August 2025 (Aktenzeichen V/S.I-10.3950/2025). Passau, den 04. August 2025 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 04. August 2025 in der Hochschule niedergelegt; die Niederlegung wurde am 04. August 2025 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 04. August 2025.
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen.
 
 </details>
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 10 (ändert § 20 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 10 (ändert § 20 Zulassungsvoraussetzungen und Zulassungsverfahren für die Masterarbeit)
 10. In § 20 Abs. 1 Satz 1 Nr. 2 wird die Zahl „40“ durch die Zahl „70“ ersetzt.
 
 </details>
@@ -1031,14 +1013,8 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 2</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 16.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-Juli 2025 und der Genehmigung durch den Präsidenten der Universität Passau vom 04. August 2025 (Aktenzeichen V/S.I-10.3950/2025). Passau, den 04. August 2025 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 04. August 2025 in der Hochschule niedergelegt; die Niederlegung wurde am 04. August 2025 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 04. August 2025.
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen.
 
 </details>
 
@@ -1052,20 +1028,14 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 2</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-[2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 16.
-
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 2
-Juli 2025 und der Genehmigung durch den Präsidenten der Universität Passau vom 04. August 2025 (Aktenzeichen V/S.I-10.3950/2025). Passau, den 04. August 2025 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 04. August 2025 in der Hochschule niedergelegt; die Niederlegung wurde am 04. August 2025 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 04. August 2025.
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Abweichend von Satz 1 findet: 1. § 1 Nr. 4 auf Studierende keine Anwendung, die die gemäß § 9 Abs. 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 (AStuPO) in der Fassung der Änderungssatzung vom 12. September 2019 erforderlichen Voraussetzungen bis zum in Satz 1 genannten Zeitpunkt bereits erfüllt haben. 2. § 1 Nr. 10 erstmalig auf Studierende Anwendung, die ihr Studium zum Wintersemester 2025/2026 aufnehmen. Auf Studierende, die ihr Studium vor dem in Satz 1 genannten Zeitpunkt aufgenommen haben, findet § 20 Abs. 1 Satz 1 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Master of Science vom 27. April 2016 in der Fassung der Änderungssatzung vom 12. September 2019 weiterhin Anwendung. 3. § 1 Nrn. 7 und 8 erstmalig für Prüfungsleistungen Anwendung, deren Bearbeitungszeit nach dem in Satz 1 bestimmten Zeitpunkt beginnt. 4. § 1 Nr. 11 erstmalig auf Studierende Anwendung, die den Antrag auf Zulassung zur Masterarbeit gemäß § 20 Abs. 2 AStuPO nach dem in Satz 1 genannten Zeitpunkt einreichen.
 
 </details>
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 4 (ändert § 9 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 4 (ändert § 9 Masterprüfung, Prüfungsfristen, Nichtbestehen und Wiederholung)
 4. § 9 wird wie folgt geändert: a) Abs. 3 wird wie folgt geändert: aa) In Satz 1 werden das Wort „ersten“ durch das Wort „zweiten“ und die Zahl „20“ durch die Zahl „30“ ersetzt. bb) In Satz 2 werden das Wort „zweiten“ durch das Wort „dritten“ und die Zahl „30“ durch die Zahl „40“ ersetzt. cc) In Satz 3 werden die Zahl „20“ durch die Zahl „30“ und die Zahl „30“ durch die Zahl „40“ ersetzt. dd) In Satz 4 werden das Wort „Erüllt“ durch das Wort „Erfüllt“, das Zitat „Satz 2“ durch das Zitat „Sätzen 2 und 3“ und das Wort „zweiten“ durch das Wort „dritten“ ersetzt. b) In Abs. 7 Satz 5 wird das Zitat „§ 21 Abs. 9 Satz 1“ durch das Zitat „§ 21 Abs. 8 Satz 1“ ersetzt.
 
 </details>
@@ -1268,13 +1238,13 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11 (alternative)</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 Masterarbeit)
 11. § 21 wird wie folgt geändert: a) Abs. 2 wird wie folgt geändert: aa) In Satz 1 wird der Passus „auf Vorschlag des Betreuers (Erstprüfer) oder der Betreuerin (Erstprüferin) ist außerdem ein Zweitprüfer oder eine Zweitprüferin zu bestellen“ durch den Passus „auf Antrag des Kandidaten oder der Kandidatin können andere gemäß § 11 Abs. 2 prüfungsberechtigte Personen als Betreuer oder Betreuerin bestellt werden“ ersetzt. bb) Es werden folgende neue Sätze 2 und 3 eingefügt: „ [2] Abweichend von Satz 1 kann die Masterarbeit auf begründeten Antrag des Kandidaten oder der Kandidatin mit Zustimmung des oder der Vorsitzenden des Prüfungsausschusses in einem anderen Fach und/oder unter Beteiligung einer anderen Fakultät der Universität Passau angefertigt werden, wenn sie dort zusätzlich von einem prüfungsberechtigten Vertreter oder einer prüfungsberechtigten Vertreterin dieses Faches betreut werden kann, ohne dass er oder sie die Masterarbeit als Prüfer oder Prüferin bewertet.
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 Masterarbeit)
 [3] Der Prüfungsausschuss kann abweichend von Satz 1 auf Grundlage von Kooperationsvereinbarungen auch prüfungsberechtigte Personen inländischer oder ausländischer staatlicher oder staatlich anerkannter Hochschulen als Betreuer oder Betreuerin bestellen.“. cc) Die bisherigen Sätze 2 bis 4 werden zu den Sätzen 4 bis 6. b) Der bisherige Abs. 3 wird gestrichen. c) Die bisherigen Abs. 4 bis 10 werden zu den Abs. 3 bis 9. d) Im neuen Abs. 3 Satz 4 wird das Zitat „Abs. 2 Satz 4“ durch das Zitat „Abs. 2 Satz 6“ ersetzt. e) Der neue Abs. 7 wird wie folgt geändert: aa) In Satz 1 werden nach den Wörtern „der Betreuerin“ das Komma und der Passus „der oder die das Thema ausgegeben hat, als Erstprüfer bzw. Erstprüferin und vom Zweitprüfer oder von der Zweitprüferin“ gestrichen. bb) Es wird folgender neuer Satz 2 eingefügt: „ [2] Wird die Masterarbeit mit „nicht ausreichend“ bewertet, bestellt der oder die Vorsitzende des Prüfungsausschusses einen weiteren prüfungsberechtigten Hochschullehrer oder eine weitere prüfungsberechtigte Hochschullehrerin der Fakultät für Informatik oder Mathematik als Zweitprüfer oder Zweitprüferin.“. cc) Die bisherigen Sätze 2 bis 5 werden zu den Sätzen 3 bis 6.
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 11 (ändert § 21 Masterarbeit)
 dd) Im neuen Satz 3 wird nach den Wörtern „Prüfer oder Prüferinnen“ der Passus „nach Satz 2“ eingefügt.
 
 </details>
@@ -1592,7 +1562,7 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master progra
 
 <details><summary>2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3 (alternative)</summary>
 
-Änderungssatzung 2025-08-04 zur AStuPO master, FIM (all master programmes) – § 1 Nr. 3 (ändert § 8 der AStuPO master)
+Änderungssatzung 2025-08-04 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 1 Nr. 3 (ändert § 8 Anrechnung von Studienzeiten, Studien- und Prüfungsleistungen)
 3. § 8 wird wie folgt geändert: a) Abs. 1 Satz 2 erhält folgende Fassung: „ [2] Gleiches gilt für Studienzeiten, Studien- und Prüfungsleistungen, die an einer staatlich oder staatlich anerkannten Hochschule im Rahmen von Modul- und Zusatzstudien, an der Virtuellen Hochschule Bayern oder im Rahmen eines Früh- oder Jungstudiums erbracht worden sind.“. b) In Abs. 3 Satz 1 wird das Zitat „Art. 56 Abs. 6 Nr. 3 BayHSchG“ durch das Zitat „Art. 78 BayHIG“ ersetzt. c) Abs. 5 wird wie folgt geändert: aa) In Satz 3 wird das Wort „Einvernehmen“ durch das Wort „Benehmen“ ersetzt. bb) In Satz 4 wird das Zitat „Art. 63 Abs. 3 Satz 1 BayHSchG“ durch das Zitat „Art. 86 Abs. 3 Sätze 5 und 6 BayHIG“ ersetzt. cc) Es wird folgender Satz 5 angefügt: „ [5] Sofern durch Anerkennungen aus einem oder mehreren Semestern ECTS-Leistungspunkte erworben werden, erfolgt eine Höherstufung je 30 ECTS-Leistungspunkte um ein Fachsemester.“.
 
 </details>
@@ -2178,7 +2148,7 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 <details><summary>FStuPO_Master_AIE#§ 7</summary>
 
 Fachstudien- und Prüfungsordnung (FStuPO) M.Sc. Artificial Intelligence Engineering – § 7 Inkrafttreten
-Diese Satzung tritt mit Wirkung vom 1. Oktober 2021 in Kraft. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 17. März 2021 und der Genehmigung durch den Präsidenten der Universität Passau vom 17. Mai 2021, Az.: IV/S.I-10.3930/2021. Passau, den 17. Mai 2021 UNIVERSITÄT PASSAU Der Präsident Professor Dr. Ulrich Bartosch Die Satzung wurde am 17. Mai 2021 in der Hochschule niedergelegt; die Niederlegung wurde am 17. Mai 2021 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 17. Mai 2021.
+Diese Satzung tritt mit Wirkung vom 1. Oktober 2021 in Kraft.
 
 </details>
 
@@ -2659,10 +2629,7 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 <details><summary>FStuPO_MSc_Mathematics#§ 6</summary>
 
 Fachstudien- und Prüfungsordnung (FStuPO) M.Sc. Mathematics – § 6 Inkrafttreten, Außerkrafttreten und Übergangsbestimmungen
-[1] Diese Satzung tritt am 01. März 2026 in Kraft. [2] Sie gilt erstmals für Studierende, die ihr Studium zum Wintersemester 2026/2027 aufnehmen. [3] Die Fachstudien- und -prüfungsordnung für den Studiengang Computational Mathematics mit dem Abschluss Master of Science an der Universität Passau vom 27. November 2017 (vABlUP S. 40) tritt am 30. September 2026 außer Kraft.
-
-Fachstudien- und Prüfungsordnung (FStuPO) M.Sc. Mathematics – § 6 Inkrafttreten, Außerkrafttreten und Übergangsbestimmungen
-[4] Abweichend von Satz 3 findet auf Studierende, die bereits vor dem in Satz 3 bestimmten Zeitpunkt im Masterstudiengang Computational Mathematics an der Universität Passau immatrikuliert waren, weiterhin die Satzung nach Satz 3 Anwendung. Ausgefertigt aufgrund des Beschlusses des Senats der Universität Passau vom 10. Dezember 2025 und nach Genehmigung durch den Präsidenten der Universität Passau, vertreten durch den Vizepräsidenten Prof. Dr. Jan Hendrik Schumann vom 24. Februar 2026 (Aktenzeichen V/S.I-10.3950/2026). Passau, den 24. Februar 2026 UNIVERSITÄT PASSAU Vizepräsident Professor Dr. Jan Hendrik Schumann Die Satzung wurde am 24. Februar 2026 in der Hochschule niedergelegt; die Niederlegung wurde am 24. Februar 2026 durch Anschlag in der Hochschule bekannt gegeben. Tag der Bekanntmachung ist der 24. Februar 2026.
+[1] Diese Satzung tritt am 01. März 2026 in Kraft. [2] Sie gilt erstmals für Studierende, die ihr Studium zum Wintersemester 2026/2027 aufnehmen. [3] Die Fachstudien- und -prüfungsordnung für den Studiengang Computational Mathematics mit dem Abschluss Master of Science an der Universität Passau vom 27. November 2017 (vABlUP S. 40) tritt am 30. September 2026 außer Kraft. [4] Abweichend von Satz 3 findet auf Studierende, die bereits vor dem in Satz 3 bestimmten Zeitpunkt im Masterstudiengang Computational Mathematics an der Universität Passau immatrikuliert waren, weiterhin die Satzung nach Satz 3 Anwendung.
 
 </details>
 
@@ -2727,16 +2694,23 @@ Allgemeine Studien- und Prüfungsordnung (AStuPO) bachelor, FIM (all bachelor pr
 
 Decision: [ ] keep  [ ] fix  [ ] drop
 
-## q136 · en · programme · B.Sc. Internet Computing
+## q136 · en · amendment · B.Sc. Internet Computing
 
-**Q:** Can I start Internet Computing in the summer semester?
+**Q:** Can I start Internet Computing in the summer semester of 2027?
 
-**A:** Yes, in the winter or the summer semester.
+**A:** No. The FStuPO allowed starting in winter and summer, but it was repealed with effect from 1 October 2025; only students who had already started can finish.
 
-<details><summary>Bachelor_Internet_Computing#§ 2 Abs. 7</summary>
+<details><summary>2025_065_FStuPO_BA_IC_Aufhebung#§ 1</summary>
 
-Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Internet Computing – § 2 Abs. 7 Gegenstand des Studiums und Ziel des Studienabschlusses
-(7) Das Studium im Bachelor-Studiengang Internet Computing kann im Wintersemester und im Sommersemester aufgenommen werden.
+Änderungssatzung 2025-06-18 zu: Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Internet Computing – § 1
+Die Fachstudien- und -prüfungsordnung für den Studiengang Internet Computing mit dem Abschluss Bachelor of Science an der Universität Passau vom 28. September 2018 (vABIUP S. 93) in der Fassung der Zweiten Änderungssatzung vom 11. Dezember 2024 (vABlUP S. 328) wird aufgehoben.
+
+</details>
+
+<details><summary>2025_065_FStuPO_BA_IC_Aufhebung#§ 2 (alternative)</summary>
+
+Änderungssatzung 2025-06-18 zu: Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Internet Computing – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Auf Studierende, die ihr Studium bereits vor Inkrafttreten dieser Satzung aufgenommen haben und ohne Unterbrechung durch Exmatrikulation zu Ende führen, findet die Fachstudien- und -prüfungsordnung für den Studiengang Internet Computing mit dem Abschluss Bachelor of Science an der Universität Passau vom 28. September 2018 (vABIUP S. 93) in der jeweils geltenden Fassung bis zum Abschluss ihres Studiums weiterhin Anwendung.
 
 </details>
 
@@ -3539,5 +3513,139 @@ Decision: [ ] keep  [ ] fix  [ ] drop
 **Q:** Wie hoch ist die Durchfallquote in Theoretischer Informatik?
 
 **A:** Nicht in den Studien- und Prüfungsordnungen geregelt.
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q177 · en · amendment · B.Sc. Informatik
+
+**Q:** I started the B.Sc. Informatik in winter semester 2023/24. Which version of the FStuPO applies to me?
+
+**A:** The original version of 12 October 2018. The version amended in November 2024 only applies to students who started in summer semester 2025 or later.
+
+<details><summary>2024_319_FStuPO_BA_Informatik_1AES#§ 2</summary>
+
+Änderungssatzung 2024-11-11 zu: Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Informatik – § 2
+[1] Diese Satzung tritt am 01. April 2025 in Kraft. [2] Sie findet erstmals Anwendung auf Studierende, die ihr Studium im Sommersemester 2025 aufnehmen. [3] Auf Studierende, die ihr Studium bereits vor diesem Zeitpunkt aufgenommen haben, findet bis zum Abschluss ihres Studiums die Fachstudien- und -prüfungsordnung für den Studiengang Informatik mit dem Abschluss Bachelor of Science an der Universität Passau vom 12. Oktober 2018 (vABlUP S. 101) weiterhin Anwendung, sofern ihr Studium nicht durch Exmatrikulation für mindestens vier zusammenhängende Semester unterbrochen worden ist.
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q178 · de · amendment · B.Sc. Informatik
+
+**Q:** Ab wann gilt die Änderung der FStuPO Bachelor Informatik vom November 2024?
+
+**A:** Sie ist am 1. April 2025 in Kraft getreten und gilt für Studierende, die ab dem Sommersemester 2025 anfangen.
+
+<details><summary>2024_319_FStuPO_BA_Informatik_1AES#§ 2</summary>
+
+Änderungssatzung 2024-11-11 zu: Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Informatik – § 2
+[1] Diese Satzung tritt am 01. April 2025 in Kraft. [2] Sie findet erstmals Anwendung auf Studierende, die ihr Studium im Sommersemester 2025 aufnehmen. [3] Auf Studierende, die ihr Studium bereits vor diesem Zeitpunkt aufgenommen haben, findet bis zum Abschluss ihres Studiums die Fachstudien- und -prüfungsordnung für den Studiengang Informatik mit dem Abschluss Bachelor of Science an der Universität Passau vom 12. Oktober 2018 (vABlUP S. 101) weiterhin Anwendung, sofern ihr Studium nicht durch Exmatrikulation für mindestens vier zusammenhängende Semester unterbrochen worden ist.
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q179 · de · amendment · B.Sc. Internet Computing
+
+**Q:** Ich studiere schon Internet Computing. Kann ich trotz der Aufhebung des Studiengangs fertig studieren?
+
+**A:** Ja. Wer vor dem 1. Oktober 2025 angefangen hat und ohne Unterbrechung durch Exmatrikulation weiterstudiert, kann nach der bisherigen FStuPO abschließen.
+
+<details><summary>2025_065_FStuPO_BA_IC_Aufhebung#§ 2</summary>
+
+Änderungssatzung 2025-06-18 zu: Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Internet Computing – § 2
+[1] Diese Satzung tritt am 01. Oktober 2025 in Kraft. [2] Auf Studierende, die ihr Studium bereits vor Inkrafttreten dieser Satzung aufgenommen haben und ohne Unterbrechung durch Exmatrikulation zu Ende führen, findet die Fachstudien- und -prüfungsordnung für den Studiengang Internet Computing mit dem Abschluss Bachelor of Science an der Universität Passau vom 28. September 2018 (vABIUP S. 93) in der jeweils geltenden Fassung bis zum Abschluss ihres Studiums weiterhin Anwendung.
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q180 · en · amendment · B.Sc. Internet Computing
+
+**Q:** I started Internet Computing in winter semester 2022/23. Which version of the FStuPO applies to me?
+
+**A:** The FStuPO of 28 September 2018 as amended on 18 January 2022; the version of December 2024 applies to students who started in summer semester 2025 or later.
+
+<details><summary>2024_328_FStuPO_BA_IC_2AES#§ 2</summary>
+
+Änderungssatzung 2024-12-11 zu: Fachstudien- und Prüfungsordnung (FStuPO) B.Sc. Internet Computing – § 2
+[1] Diese Satzung tritt am 01. April 2025 in Kraft. [2] Sie findet erstmals Anwendung auf Studierende, die ihr Studium im Sommersemester 2025 aufnehmen. [3] Auf Studierende, die ihr Studium bereits vor diesem Zeitpunkt aufgenommen haben, findet bis zum Abschluss ihres Studiums die Fachstudien- und -prüfungsordnung für den Studiengang Internet Computing mit dem Abschluss Bachelor of Science an der Universität Passau vom 28. September 2018 (vABlUP S. 93) in der Fassung der Änderungssatzung vom 18. Januar 2022 (vABlUP S. 5) weiterhin Anwendung, sofern ihr Studium nicht durch Exmatrikulation für mindestens vier zusammenhängende Semester unterbrochen worden ist.
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q181 · de · amendment · M.Sc. Mathematics
+
+**Q:** Seit wann gilt die dritte Änderung der Master-AStuPO?
+
+**A:** Seit dem 1. März 2026.
+
+<details><summary>2026_097_AStuPO_MA_FIM_3AES#§ 2</summary>
+
+Änderungssatzung 2026-02-24 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) master, FIM (all master programmes) – § 2
+[1] Diese Satzung tritt am 01. März 2026 in Kraft. [2] Sie findet erstmalig Anwendung auf Studierende, die ihr Studium im Studiengang Mathematics mit dem Abschluss Master of Science zum Wintersemester 2026/2027 aufnehmen.
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q182 · en · amendment · M.Sc. Artificial Intelligence Engineering
+
+**Q:** When did the 2024 amendment of the AI Engineering FStuPO come into force?
+
+**A:** On 15 July 2024.
+
+<details><summary>2024_056_FStuPO_MA_AIE_1AES#§ 2</summary>
+
+Änderungssatzung 2024-07-08 zu: Fachstudien- und Prüfungsordnung (FStuPO) M.Sc. Artificial Intelligence Engineering – § 2
+[1] Diese Satzung tritt am 15. Juli 2024 in Kraft. [2] § 1 Nr. 2 dieser Satzung findet erstmalig Anwendung auf die zum Ende des Sommersemesters 2024 zu erbringenden Nachweise gemäß § 9 Abs. 3 Sätze 1 bis 3 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Bachelor of Science der Fakultät für Informatik und Mathematik an der Universität Passau vom 27. April 2016 (vABlUP S. 48) in der Fassung der Änderungssatzung vom 12. September 2019 (vABlUP S. 198).
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q183 · de · amendment · B.Sc. Informatik
+
+**Q:** Seit wann darf ich im Bachelor nicht bestandene Prüfungen auch während einer Beurlaubung wiederholen?
+
+**A:** Seit dem 1. November 2021 (zweite Änderungssatzung der Bachelor-AStuPO).
+
+<details><summary>2022_001_AStuPO_BA_FIM_2AES#§ 1 Nr. 3</summary>
+
+Änderungssatzung 2022-01-18 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) bachelor, FIM (all bachelor programmes) – § 1 Nr. 3 (ändert § 9 Bachelorprüfung, Prüfungsfristen, Nichtbestehen und Wiederholung)
+3. In § 9 Abs. 4 wird folgender Satz 6 angefügt: „ [6] Die Wiederholung nicht bestandener Prüfungsleistungen ist auch während einer Beurlaubung möglich.“.
+
+</details>
+
+<details><summary>2022_001_AStuPO_BA_FIM_2AES#§ 2</summary>
+
+Änderungssatzung 2022-01-18 zu: Allgemeine Studien- und Prüfungsordnung (AStuPO) bachelor, FIM (all bachelor programmes) – § 2
+[1] Diese Änderungssatzung tritt mit Wirkung vom 1. November 2021 in Kraft. [2] Abweichend von Satz 1 finden § 1 Nr. 11 lit. b sowie § 1 Nr. 7 lit. d erstmals auf Prüfungsaufgaben gemäß § 16 Abs. 10 und § 21 der Allgemeinen Studien- und Prüfungsordnung für Studiengänge mit dem Abschluss Bachelor of Science der Fakultät für Informatik und Mathematik in der Fassung, die sie durch diese Änderungssatzung erhält, in Verbindung mit den Vorschriften der jeweils einschlägigen Fachstudien- und Prüfungsordnung Anwendung, deren Bearbeitungszeit nach Inkrafttreten dieser Änderungssatzung zu laufen beginnt.
+
+</details>
+
+Decision: [ ] keep  [ ] fix  [ ] drop
+
+## q184 · en · amendment · M.Sc. Informatik
+
+**Q:** Since when has the double degree with Prague been part of the regulations of the M.Sc. Informatik?
+
+**A:** Since 1 September 2025.
+
+<details><summary>2025_086_FStuPO_MA_Informatik_1AES#§ 1 Nr. 4</summary>
+
+Änderungssatzung 2025-09-01 zu: Fachstudien- und Prüfungsordnung (FStuPO) M.Sc. Informatik – § 1 Nr. 4 (ändert § 7 Double Degree mit der Karls-Universität Prag)
+4. Nach § 6 wird folgender neuer § 7 eingefügt: „§ 7 Double Degree mit der Karls-Universität Prag
+
+</details>
+
+<details><summary>2025_086_FStuPO_MA_Informatik_1AES#§ 2</summary>
+
+Änderungssatzung 2025-09-01 zu: Fachstudien- und Prüfungsordnung (FStuPO) M.Sc. Informatik – § 2
+Diese Satzung tritt am 01. September 2025 in Kraft.
+
+</details>
 
 Decision: [ ] keep  [ ] fix  [ ] drop

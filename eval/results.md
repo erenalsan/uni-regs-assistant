@@ -25,3 +25,19 @@ stricter and holds less text. With an equal text budget (complete answers, bge-m
 
 Quoting the referenced passages in the embedded text: dev All@5 0.77 -> 0.79, test 0.88 -> 0.84. Kept for the dev gain,
 but the difference is only a few questions.
+
+## Step 4: amendments
+
+12 more amendments (20 documents) and 8 more amendment questions, so these numbers are not comparable with the rows
+above (184 questions, 14 of type `amendment`, bge-m3 dense). "Links" delivers a rule together with the amendment that
+changed it and the transition rule that says whom it applies to.
+
+| System | Chunks searched | dev Hit@1 | dev Hit@5 | dev All@5 | dev MRR | test All@5 | amendment All@5 | chars in top 5 |
+|---|---|---|---|---|---|---|---|---|
+| no links | all | 0.53 | 0.87 | 0.78 | 0.68 | 0.82 | 0.50 | 5156 |
+| links | all | 0.56 | 0.89 | 0.81 | 0.71 | 0.84 | 0.79 | 7295 |
+| no links | programme | 0.66 | 0.91 | 0.86 | 0.77 | 0.84 | 0.50 | 5121 |
+| links | programme | 0.69 | 0.93 | 0.88 | 0.79 | 0.86 | 0.79 | 7162 |
+
+Links cost about 40 % more text. The full texts of the older versions (B.Sc. Informatik and Internet Computing before
+summer semester 2025) are not in the corpus; for those students only the transition rule can be found.
