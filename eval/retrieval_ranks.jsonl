@@ -1,0 +1,936 @@
+{"model": "bm25", "scope": "all", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 75}}
+{"model": "bm25", "scope": "all", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 4}}
+{"model": "bm25", "scope": "all", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 11}}
+{"model": "bm25", "scope": "all", "id": "q004", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 189}}
+{"model": "bm25", "scope": "all", "id": "q005", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 8}}
+{"model": "bm25", "scope": "all", "id": "q006", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 28, "AStuPO_MSc_FIM#§ 4 Abs. 4": 97}}
+{"model": "bm25", "scope": "all", "id": "q007", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 4": 33}}
+{"model": "bm25", "scope": "all", "id": "q008", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 3": 197}}
+{"model": "bm25", "scope": "all", "id": "q009", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 191}}
+{"model": "bm25", "scope": "all", "id": "q010", "ranks": {"FStuPO_Master_AIE#§ 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q011", "ranks": {"Master_Informatik#§ 3": 9}}
+{"model": "bm25", "scope": "all", "id": "q012", "ranks": {"FStuPO_MSc_Mathematics#§ 3": 3}}
+{"model": "bm25", "scope": "all", "id": "q013", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 2": 2}}
+{"model": "bm25", "scope": "all", "id": "q014", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 7": 13}}
+{"model": "bm25", "scope": "all", "id": "q015", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 28}}
+{"model": "bm25", "scope": "all", "id": "q016", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q017", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 263}}
+{"model": "bm25", "scope": "all", "id": "q018", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 3}}
+{"model": "bm25", "scope": "all", "id": "q019", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 6": 263, "AStuPO_MSc_FIM#§ 9 Abs. 8": 263}}
+{"model": "bm25", "scope": "all", "id": "q020", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 96}}
+{"model": "bm25", "scope": "all", "id": "q021", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "bm25", "scope": "all", "id": "q022", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 118}}
+{"model": "bm25", "scope": "all", "id": "q023", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 9": 263}}
+{"model": "bm25", "scope": "all", "id": "q024", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 8": 1}}
+{"model": "bm25", "scope": "all", "id": "q025", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 2": 263}}
+{"model": "bm25", "scope": "all", "id": "q026", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 4": 2}}
+{"model": "bm25", "scope": "all", "id": "q027", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 5": 263}}
+{"model": "bm25", "scope": "all", "id": "q028", "ranks": {"AStuPO_MSc_FIM#§ 11": 263}}
+{"model": "bm25", "scope": "all", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 2}}
+{"model": "bm25", "scope": "all", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 263, "AStuPO_MSc_FIM#§ 13 Abs. 2": 263}}
+{"model": "bm25", "scope": "all", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 101}}
+{"model": "bm25", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 4, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 52}}
+{"model": "bm25", "scope": "all", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 263}}
+{"model": "bm25", "scope": "all", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 12}}
+{"model": "bm25", "scope": "all", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
+{"model": "bm25", "scope": "all", "id": "q036", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 2": 263}}
+{"model": "bm25", "scope": "all", "id": "q037", "ranks": {"AStuPO_MSc_FIM#§ 14": 2}}
+{"model": "bm25", "scope": "all", "id": "q038", "ranks": {"AStuPO_MSc_FIM#§ 15": 263}}
+{"model": "bm25", "scope": "all", "id": "q039", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 263, "FStuPO_Master_AIE#§ 5 Abs. 1": 33}}
+{"model": "bm25", "scope": "all", "id": "q040", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 15}}
+{"model": "bm25", "scope": "all", "id": "q041", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 263}}
+{"model": "bm25", "scope": "all", "id": "q042", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 6": 263, "FStuPO_Master_AIE#§ 5 Abs. 1": 263}}
+{"model": "bm25", "scope": "all", "id": "q043", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 2": 91}}
+{"model": "bm25", "scope": "all", "id": "q044", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 4": 263}}
+{"model": "bm25", "scope": "all", "id": "q045", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 5": 2}}
+{"model": "bm25", "scope": "all", "id": "q046", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 263}}
+{"model": "bm25", "scope": "all", "id": "q047", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 2}}
+{"model": "bm25", "scope": "all", "id": "q048", "ranks": {"AStuPO_MSc_FIM#§ 18": 114}}
+{"model": "bm25", "scope": "all", "id": "q049", "ranks": {"AStuPO_MSc_FIM#§ 19": 103}}
+{"model": "bm25", "scope": "all", "id": "q050", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 1": 40, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 3}}
+{"model": "bm25", "scope": "all", "id": "q051", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 12, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 45}}
+{"model": "bm25", "scope": "all", "id": "q052", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 8, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 10}}
+{"model": "bm25", "scope": "all", "id": "q053", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q054", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 6, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4": 4}}
+{"model": "bm25", "scope": "all", "id": "q055", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 2": 114}}
+{"model": "bm25", "scope": "all", "id": "q056", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 4": 1}}
+{"model": "bm25", "scope": "all", "id": "q057", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 103}}
+{"model": "bm25", "scope": "all", "id": "q058", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "bm25", "scope": "all", "id": "q059", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 4": 44, "AStuPO_MSc_FIM#§ 21 Abs. 6": 68}}
+{"model": "bm25", "scope": "all", "id": "q060", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 102}}
+{"model": "bm25", "scope": "all", "id": "q061", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "bm25", "scope": "all", "id": "q062", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 94}}
+{"model": "bm25", "scope": "all", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 127}}
+{"model": "bm25", "scope": "all", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 109}}
+{"model": "bm25", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 8, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 85}}
+{"model": "bm25", "scope": "all", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 116}}
+{"model": "bm25", "scope": "all", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 4, "AStuPO_MSc_FIM#§ 5": 3}}
+{"model": "bm25", "scope": "all", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 99}}
+{"model": "bm25", "scope": "all", "id": "q070", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 1": 263}}
+{"model": "bm25", "scope": "all", "id": "q071", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 2": 8}}
+{"model": "bm25", "scope": "all", "id": "q072", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 107}}
+{"model": "bm25", "scope": "all", "id": "q073", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 4}}
+{"model": "bm25", "scope": "all", "id": "q074", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 5}}
+{"model": "bm25", "scope": "all", "id": "q075", "ranks": {"AStuPO_MSc_FIM#§ 23": 263}}
+{"model": "bm25", "scope": "all", "id": "q076", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 1": 263}}
+{"model": "bm25", "scope": "all", "id": "q077", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 2": 2}}
+{"model": "bm25", "scope": "all", "id": "q078", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 4": 2}}
+{"model": "bm25", "scope": "all", "id": "q079", "ranks": {"AStuPO_MSc_FIM#§ 26": 6}}
+{"model": "bm25", "scope": "all", "id": "q080", "ranks": {"AStuPO_MSc_FIM#§ 27": 263}}
+{"model": "bm25", "scope": "all", "id": "q081", "ranks": {"AStuPO_MSc_FIM#§ 27": 7}}
+{"model": "bm25", "scope": "all", "id": "q082", "ranks": {"AStuPO_MSc_FIM#§ 28": 263}}
+{"model": "bm25", "scope": "all", "id": "q083", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 1": 263}}
+{"model": "bm25", "scope": "all", "id": "q084", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 1}}
+{"model": "bm25", "scope": "all", "id": "q085", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 3": 263}}
+{"model": "bm25", "scope": "all", "id": "q086", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 35, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3": 20}}
+{"model": "bm25", "scope": "all", "id": "q087", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 4": 4}}
+{"model": "bm25", "scope": "all", "id": "q088", "ranks": {"AStuPO_MSc_FIM#§ 7": 35}}
+{"model": "bm25", "scope": "all", "id": "q089", "ranks": {"AStuPO_MSc_FIM#§ 3": 28}}
+{"model": "bm25", "scope": "all", "id": "q090", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 1": 13}}
+{"model": "bm25", "scope": "all", "id": "q091", "ranks": {"FStuPO_Master_AIE#§ 2 Abs. 3": 10}}
+{"model": "bm25", "scope": "all", "id": "q092", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 2}}
+{"model": "bm25", "scope": "all", "id": "q093", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q094", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 263}}
+{"model": "bm25", "scope": "all", "id": "q095", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q096", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 3}}
+{"model": "bm25", "scope": "all", "id": "q097", "ranks": {"FStuPO_Master_AIE#§ 6": 5}}
+{"model": "bm25", "scope": "all", "id": "q098", "ranks": {"FStuPO_Master_AIE#§ 6": 4}}
+{"model": "bm25", "scope": "all", "id": "q099", "ranks": {"FStuPO_Master_AIE#§ 6": 8}}
+{"model": "bm25", "scope": "all", "id": "q100", "ranks": {"FStuPO_Master_AIE#§ 6": 10}}
+{"model": "bm25", "scope": "all", "id": "q101", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 31}}
+{"model": "bm25", "scope": "all", "id": "q102", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 17}}
+{"model": "bm25", "scope": "all", "id": "q103", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 16}}
+{"model": "bm25", "scope": "all", "id": "q104", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q105", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 9}}
+{"model": "bm25", "scope": "all", "id": "q106", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 3}}
+{"model": "bm25", "scope": "all", "id": "q107", "ranks": {"FStuPO_Master_AIE#§ 7": 17}}
+{"model": "bm25", "scope": "all", "id": "q108", "ranks": {"FStuPO_Master_AIE#§ 1": 5}}
+{"model": "bm25", "scope": "all", "id": "q109", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 1": 13}}
+{"model": "bm25", "scope": "all", "id": "q110", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q111", "ranks": {"Master_Informatik#§ 2 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q112", "ranks": {"Master_Informatik#§ 4 Abs. 3": 43}}
+{"model": "bm25", "scope": "all", "id": "q113", "ranks": {"Master_Informatik#§ 6": 28}}
+{"model": "bm25", "scope": "all", "id": "q114", "ranks": {"Master_Informatik#§ 4 Abs. 1": 23}}
+{"model": "bm25", "scope": "all", "id": "q115", "ranks": {"Master_Informatik#§ 4 Abs. 2": 18}}
+{"model": "bm25", "scope": "all", "id": "q116", "ranks": {"Master_Informatik#§ 7 Abs. 1": 2}}
+{"model": "bm25", "scope": "all", "id": "q117", "ranks": {"Master_Informatik#§ 7 Abs. 2": 6}}
+{"model": "bm25", "scope": "all", "id": "q118", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q119", "ranks": {"Master_Informatik#§ 7 Abs. 5": 2}}
+{"model": "bm25", "scope": "all", "id": "q120", "ranks": {"Master_Informatik#§ 7 Abs. 7": 3}}
+{"model": "bm25", "scope": "all", "id": "q121", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q122", "ranks": {"Master_Informatik#§ 7 Abs. 6": 4}}
+{"model": "bm25", "scope": "all", "id": "q123", "ranks": {"Master_Informatik#§ 5": 20}}
+{"model": "bm25", "scope": "all", "id": "q124", "ranks": {"FStuPO_MSc_Mathematics#§ 2 Abs. 3": 3}}
+{"model": "bm25", "scope": "all", "id": "q125", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 60}}
+{"model": "bm25", "scope": "all", "id": "q126", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q127", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 4": 4, "FStuPO_MSc_Mathematics#§ 5": 7}}
+{"model": "bm25", "scope": "all", "id": "q128", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 5": 1}}
+{"model": "bm25", "scope": "all", "id": "q129", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 7": 1}}
+{"model": "bm25", "scope": "all", "id": "q130", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bm25", "scope": "all", "id": "q131", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q132", "ranks": {"FStuPO_MSc_Mathematics#§ 6": 1}}
+{"model": "bm25", "scope": "all", "id": "q133", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bm25", "scope": "all", "id": "q134", "ranks": {"AStuPO_Bachelor_FIM#§ 5": 56}}
+{"model": "bm25", "scope": "all", "id": "q135", "ranks": {"Bachelor_Informatik#§ 2 Abs. 3": 1, "AStuPO_Bachelor_FIM#§ 5": 63}}
+{"model": "bm25", "scope": "all", "id": "q136", "ranks": {"Bachelor_Internet_Computing#§ 2 Abs. 7": 5}}
+{"model": "bm25", "scope": "all", "id": "q137", "ranks": {"Bachelor_Informatik#§ 3": 2}}
+{"model": "bm25", "scope": "all", "id": "q138", "ranks": {"AStuPO_Bachelor_FIM#§ 20 Abs. 1": 22}}
+{"model": "bm25", "scope": "all", "id": "q139", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 6": 1}}
+{"model": "bm25", "scope": "all", "id": "q140", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 10": 6, "AStuPO_Bachelor_FIM#§ 5": 3, "Bachelor_Internet_Computing#§ 4": 34}}
+{"model": "bm25", "scope": "all", "id": "q141", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 3": 32}}
+{"model": "bm25", "scope": "all", "id": "q142", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 7": 23}}
+{"model": "bm25", "scope": "all", "id": "q143", "ranks": {"AStuPO_Bachelor_FIM#§ 16 Abs. 3": 63}}
+{"model": "bm25", "scope": "all", "id": "q144", "ranks": {"AStuPO_Bachelor_FIM#§ 22 Abs. 4": 5}}
+{"model": "bm25", "scope": "all", "id": "q145", "ranks": {"AStuPO_Bachelor_FIM#§ 4 Abs. 2": 11}}
+{"model": "bm25", "scope": "all", "id": "q146", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 4": 263}}
+{"model": "bm25", "scope": "all", "id": "q147", "ranks": {"Bachelor_Informatik#§ 4": 5, "Bachelor_Informatik#§ 5 Abs. 2": 55}}
+{"model": "bm25", "scope": "all", "id": "q148", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bm25", "scope": "all", "id": "q149", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 2}}
+{"model": "bm25", "scope": "all", "id": "q150", "ranks": {"Bachelor_Informatik#§ 5 Abs. 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q151", "ranks": {"Bachelor_Informatik#§ 6": 67}}
+{"model": "bm25", "scope": "all", "id": "q152", "ranks": {"Bachelor_Internet_Computing#§ 2a": 11, "Bachelor_Internet_Computing#§ 4": 7}}
+{"model": "bm25", "scope": "all", "id": "q153", "ranks": {"Bachelor_Internet_Computing#§ 3": 1}}
+{"model": "bm25", "scope": "all", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 1, "Bachelor_Internet_Computing#§ 5 Abs. 4": 6}}
+{"model": "bm25", "scope": "all", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 3}}
+{"model": "bm25", "scope": "all", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bm25", "scope": "programme", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 55}}
+{"model": "bm25", "scope": "programme", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 2}}
+{"model": "bm25", "scope": "programme", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 5}}
+{"model": "bm25", "scope": "programme", "id": "q004", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 86}}
+{"model": "bm25", "scope": "programme", "id": "q005", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 4}}
+{"model": "bm25", "scope": "programme", "id": "q006", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 14, "AStuPO_MSc_FIM#§ 4 Abs. 4": 83}}
+{"model": "bm25", "scope": "programme", "id": "q007", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 4": 13}}
+{"model": "bm25", "scope": "programme", "id": "q008", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 3": 94}}
+{"model": "bm25", "scope": "programme", "id": "q009", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 88}}
+{"model": "bm25", "scope": "programme", "id": "q010", "ranks": {"FStuPO_Master_AIE#§ 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q011", "ranks": {"Master_Informatik#§ 3": 8}}
+{"model": "bm25", "scope": "programme", "id": "q012", "ranks": {"FStuPO_MSc_Mathematics#§ 3": 3}}
+{"model": "bm25", "scope": "programme", "id": "q013", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q014", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 7": 6}}
+{"model": "bm25", "scope": "programme", "id": "q015", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 9}}
+{"model": "bm25", "scope": "programme", "id": "q016", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q017", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 113}}
+{"model": "bm25", "scope": "programme", "id": "q018", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 2}}
+{"model": "bm25", "scope": "programme", "id": "q019", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 6": 113, "AStuPO_MSc_FIM#§ 9 Abs. 8": 113}}
+{"model": "bm25", "scope": "programme", "id": "q020", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 81}}
+{"model": "bm25", "scope": "programme", "id": "q021", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "bm25", "scope": "programme", "id": "q022", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 90}}
+{"model": "bm25", "scope": "programme", "id": "q023", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 9": 113}}
+{"model": "bm25", "scope": "programme", "id": "q024", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 8": 1}}
+{"model": "bm25", "scope": "programme", "id": "q025", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 2": 113}}
+{"model": "bm25", "scope": "programme", "id": "q026", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 4": 1}}
+{"model": "bm25", "scope": "programme", "id": "q027", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 5": 113}}
+{"model": "bm25", "scope": "programme", "id": "q028", "ranks": {"AStuPO_MSc_FIM#§ 11": 119}}
+{"model": "bm25", "scope": "programme", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 1}}
+{"model": "bm25", "scope": "programme", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 113, "AStuPO_MSc_FIM#§ 13 Abs. 2": 113}}
+{"model": "bm25", "scope": "programme", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 48}}
+{"model": "bm25", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 20}}
+{"model": "bm25", "scope": "programme", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 113}}
+{"model": "bm25", "scope": "programme", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
+{"model": "bm25", "scope": "programme", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q036", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 2": 113}}
+{"model": "bm25", "scope": "programme", "id": "q037", "ranks": {"AStuPO_MSc_FIM#§ 14": 1}}
+{"model": "bm25", "scope": "programme", "id": "q038", "ranks": {"AStuPO_MSc_FIM#§ 15": 119}}
+{"model": "bm25", "scope": "programme", "id": "q039", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 113, "FStuPO_Master_AIE#§ 5 Abs. 1": 11}}
+{"model": "bm25", "scope": "programme", "id": "q040", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 6}}
+{"model": "bm25", "scope": "programme", "id": "q041", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 116}}
+{"model": "bm25", "scope": "programme", "id": "q042", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 6": 113, "FStuPO_Master_AIE#§ 5 Abs. 1": 113}}
+{"model": "bm25", "scope": "programme", "id": "q043", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 2": 41}}
+{"model": "bm25", "scope": "programme", "id": "q044", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 4": 113}}
+{"model": "bm25", "scope": "programme", "id": "q045", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 5": 1}}
+{"model": "bm25", "scope": "programme", "id": "q046", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 119}}
+{"model": "bm25", "scope": "programme", "id": "q047", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q048", "ranks": {"AStuPO_MSc_FIM#§ 18": 49}}
+{"model": "bm25", "scope": "programme", "id": "q049", "ranks": {"AStuPO_MSc_FIM#§ 19": 45}}
+{"model": "bm25", "scope": "programme", "id": "q050", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 1": 27, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 2}}
+{"model": "bm25", "scope": "programme", "id": "q051", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 30}}
+{"model": "bm25", "scope": "programme", "id": "q052", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 7, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 9}}
+{"model": "bm25", "scope": "programme", "id": "q053", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q054", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 3, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4": 2}}
+{"model": "bm25", "scope": "programme", "id": "q055", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 2": 99}}
+{"model": "bm25", "scope": "programme", "id": "q056", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 4": 1}}
+{"model": "bm25", "scope": "programme", "id": "q057", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 90}}
+{"model": "bm25", "scope": "programme", "id": "q058", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "bm25", "scope": "programme", "id": "q059", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 4": 25, "AStuPO_MSc_FIM#§ 21 Abs. 6": 49}}
+{"model": "bm25", "scope": "programme", "id": "q060", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 89}}
+{"model": "bm25", "scope": "programme", "id": "q061", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "bm25", "scope": "programme", "id": "q062", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 81}}
+{"model": "bm25", "scope": "programme", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 105}}
+{"model": "bm25", "scope": "programme", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 88}}
+{"model": "bm25", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 3, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 6, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 50}}
+{"model": "bm25", "scope": "programme", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 95}}
+{"model": "bm25", "scope": "programme", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 3, "AStuPO_MSc_FIM#§ 5": 2}}
+{"model": "bm25", "scope": "programme", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 81}}
+{"model": "bm25", "scope": "programme", "id": "q070", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 1": 113}}
+{"model": "bm25", "scope": "programme", "id": "q071", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 2": 4}}
+{"model": "bm25", "scope": "programme", "id": "q072", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 90}}
+{"model": "bm25", "scope": "programme", "id": "q073", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 3}}
+{"model": "bm25", "scope": "programme", "id": "q074", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 3}}
+{"model": "bm25", "scope": "programme", "id": "q075", "ranks": {"AStuPO_MSc_FIM#§ 23": 113}}
+{"model": "bm25", "scope": "programme", "id": "q076", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 1": 113}}
+{"model": "bm25", "scope": "programme", "id": "q077", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 2": 2}}
+{"model": "bm25", "scope": "programme", "id": "q078", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 4": 1}}
+{"model": "bm25", "scope": "programme", "id": "q079", "ranks": {"AStuPO_MSc_FIM#§ 26": 2}}
+{"model": "bm25", "scope": "programme", "id": "q080", "ranks": {"AStuPO_MSc_FIM#§ 27": 113}}
+{"model": "bm25", "scope": "programme", "id": "q081", "ranks": {"AStuPO_MSc_FIM#§ 27": 4}}
+{"model": "bm25", "scope": "programme", "id": "q082", "ranks": {"AStuPO_MSc_FIM#§ 28": 113}}
+{"model": "bm25", "scope": "programme", "id": "q083", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 1": 113}}
+{"model": "bm25", "scope": "programme", "id": "q084", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 1}}
+{"model": "bm25", "scope": "programme", "id": "q085", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 3": 119}}
+{"model": "bm25", "scope": "programme", "id": "q086", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 10, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3": 6}}
+{"model": "bm25", "scope": "programme", "id": "q087", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 4": 2}}
+{"model": "bm25", "scope": "programme", "id": "q088", "ranks": {"AStuPO_MSc_FIM#§ 7": 11}}
+{"model": "bm25", "scope": "programme", "id": "q089", "ranks": {"AStuPO_MSc_FIM#§ 3": 12}}
+{"model": "bm25", "scope": "programme", "id": "q090", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 1": 2}}
+{"model": "bm25", "scope": "programme", "id": "q091", "ranks": {"FStuPO_Master_AIE#§ 2 Abs. 3": 6}}
+{"model": "bm25", "scope": "programme", "id": "q092", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 2}}
+{"model": "bm25", "scope": "programme", "id": "q093", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q094", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 113}}
+{"model": "bm25", "scope": "programme", "id": "q095", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q096", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 2}}
+{"model": "bm25", "scope": "programme", "id": "q097", "ranks": {"FStuPO_Master_AIE#§ 6": 2}}
+{"model": "bm25", "scope": "programme", "id": "q098", "ranks": {"FStuPO_Master_AIE#§ 6": 3}}
+{"model": "bm25", "scope": "programme", "id": "q099", "ranks": {"FStuPO_Master_AIE#§ 6": 1}}
+{"model": "bm25", "scope": "programme", "id": "q100", "ranks": {"FStuPO_Master_AIE#§ 6": 5}}
+{"model": "bm25", "scope": "programme", "id": "q101", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 6}}
+{"model": "bm25", "scope": "programme", "id": "q102", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 9}}
+{"model": "bm25", "scope": "programme", "id": "q103", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 10}}
+{"model": "bm25", "scope": "programme", "id": "q104", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q105", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 3}}
+{"model": "bm25", "scope": "programme", "id": "q106", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "bm25", "scope": "programme", "id": "q107", "ranks": {"FStuPO_Master_AIE#§ 7": 11}}
+{"model": "bm25", "scope": "programme", "id": "q108", "ranks": {"FStuPO_Master_AIE#§ 1": 4}}
+{"model": "bm25", "scope": "programme", "id": "q109", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 1": 5}}
+{"model": "bm25", "scope": "programme", "id": "q110", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q111", "ranks": {"Master_Informatik#§ 2 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q112", "ranks": {"Master_Informatik#§ 4 Abs. 3": 19}}
+{"model": "bm25", "scope": "programme", "id": "q113", "ranks": {"Master_Informatik#§ 6": 15}}
+{"model": "bm25", "scope": "programme", "id": "q114", "ranks": {"Master_Informatik#§ 4 Abs. 1": 11}}
+{"model": "bm25", "scope": "programme", "id": "q115", "ranks": {"Master_Informatik#§ 4 Abs. 2": 13}}
+{"model": "bm25", "scope": "programme", "id": "q116", "ranks": {"Master_Informatik#§ 7 Abs. 1": 2}}
+{"model": "bm25", "scope": "programme", "id": "q117", "ranks": {"Master_Informatik#§ 7 Abs. 2": 6}}
+{"model": "bm25", "scope": "programme", "id": "q118", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q119", "ranks": {"Master_Informatik#§ 7 Abs. 5": 2}}
+{"model": "bm25", "scope": "programme", "id": "q120", "ranks": {"Master_Informatik#§ 7 Abs. 7": 3}}
+{"model": "bm25", "scope": "programme", "id": "q121", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q122", "ranks": {"Master_Informatik#§ 7 Abs. 6": 4}}
+{"model": "bm25", "scope": "programme", "id": "q123", "ranks": {"Master_Informatik#§ 5": 8}}
+{"model": "bm25", "scope": "programme", "id": "q124", "ranks": {"FStuPO_MSc_Mathematics#§ 2 Abs. 3": 3}}
+{"model": "bm25", "scope": "programme", "id": "q125", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 36}}
+{"model": "bm25", "scope": "programme", "id": "q126", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q127", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 4": 1, "FStuPO_MSc_Mathematics#§ 5": 2}}
+{"model": "bm25", "scope": "programme", "id": "q128", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 5": 1}}
+{"model": "bm25", "scope": "programme", "id": "q129", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 7": 1}}
+{"model": "bm25", "scope": "programme", "id": "q130", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bm25", "scope": "programme", "id": "q131", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q132", "ranks": {"FStuPO_MSc_Mathematics#§ 6": 1}}
+{"model": "bm25", "scope": "programme", "id": "q133", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bm25", "scope": "programme", "id": "q134", "ranks": {"AStuPO_Bachelor_FIM#§ 5": 38}}
+{"model": "bm25", "scope": "programme", "id": "q135", "ranks": {"Bachelor_Informatik#§ 2 Abs. 3": 1, "AStuPO_Bachelor_FIM#§ 5": 39}}
+{"model": "bm25", "scope": "programme", "id": "q136", "ranks": {"Bachelor_Internet_Computing#§ 2 Abs. 7": 5}}
+{"model": "bm25", "scope": "programme", "id": "q137", "ranks": {"Bachelor_Informatik#§ 3": 2}}
+{"model": "bm25", "scope": "programme", "id": "q138", "ranks": {"AStuPO_Bachelor_FIM#§ 20 Abs. 1": 13}}
+{"model": "bm25", "scope": "programme", "id": "q139", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 6": 1}}
+{"model": "bm25", "scope": "programme", "id": "q140", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 10": 5, "AStuPO_Bachelor_FIM#§ 5": 2, "Bachelor_Internet_Computing#§ 4": 19}}
+{"model": "bm25", "scope": "programme", "id": "q141", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 3": 20}}
+{"model": "bm25", "scope": "programme", "id": "q142", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 7": 10}}
+{"model": "bm25", "scope": "programme", "id": "q143", "ranks": {"AStuPO_Bachelor_FIM#§ 16 Abs. 3": 47}}
+{"model": "bm25", "scope": "programme", "id": "q144", "ranks": {"AStuPO_Bachelor_FIM#§ 22 Abs. 4": 3}}
+{"model": "bm25", "scope": "programme", "id": "q145", "ranks": {"AStuPO_Bachelor_FIM#§ 4 Abs. 2": 3}}
+{"model": "bm25", "scope": "programme", "id": "q146", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 4": 100}}
+{"model": "bm25", "scope": "programme", "id": "q147", "ranks": {"Bachelor_Informatik#§ 4": 3, "Bachelor_Informatik#§ 5 Abs. 2": 21}}
+{"model": "bm25", "scope": "programme", "id": "q148", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q149", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bm25", "scope": "programme", "id": "q150", "ranks": {"Bachelor_Informatik#§ 5 Abs. 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q151", "ranks": {"Bachelor_Informatik#§ 6": 20}}
+{"model": "bm25", "scope": "programme", "id": "q152", "ranks": {"Bachelor_Internet_Computing#§ 2a": 11, "Bachelor_Internet_Computing#§ 4": 7}}
+{"model": "bm25", "scope": "programme", "id": "q153", "ranks": {"Bachelor_Internet_Computing#§ 3": 1}}
+{"model": "bm25", "scope": "programme", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 1, "Bachelor_Internet_Computing#§ 5 Abs. 4": 6}}
+{"model": "bm25", "scope": "programme", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 3}}
+{"model": "bm25", "scope": "programme", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "e5-base", "scope": "all", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 3}}
+{"model": "e5-base", "scope": "all", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "e5-base", "scope": "all", "id": "q004", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 21}}
+{"model": "e5-base", "scope": "all", "id": "q005", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 1}}
+{"model": "e5-base", "scope": "all", "id": "q006", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 7, "AStuPO_MSc_FIM#§ 4 Abs. 4": 24}}
+{"model": "e5-base", "scope": "all", "id": "q007", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 4": 1}}
+{"model": "e5-base", "scope": "all", "id": "q008", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 3": 24}}
+{"model": "e5-base", "scope": "all", "id": "q009", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 99}}
+{"model": "e5-base", "scope": "all", "id": "q010", "ranks": {"FStuPO_Master_AIE#§ 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q011", "ranks": {"Master_Informatik#§ 3": 3}}
+{"model": "e5-base", "scope": "all", "id": "q012", "ranks": {"FStuPO_MSc_Mathematics#§ 3": 2}}
+{"model": "e5-base", "scope": "all", "id": "q013", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 2": 2}}
+{"model": "e5-base", "scope": "all", "id": "q014", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q015", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q016", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 2}}
+{"model": "e5-base", "scope": "all", "id": "q017", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "e5-base", "scope": "all", "id": "q018", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q019", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 6": 1, "AStuPO_MSc_FIM#§ 9 Abs. 8": 5}}
+{"model": "e5-base", "scope": "all", "id": "q020", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 11}}
+{"model": "e5-base", "scope": "all", "id": "q021", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q022", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q023", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 9": 17}}
+{"model": "e5-base", "scope": "all", "id": "q024", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 8": 1}}
+{"model": "e5-base", "scope": "all", "id": "q025", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 2": 17}}
+{"model": "e5-base", "scope": "all", "id": "q026", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q027", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 5": 2}}
+{"model": "e5-base", "scope": "all", "id": "q028", "ranks": {"AStuPO_MSc_FIM#§ 11": 1}}
+{"model": "e5-base", "scope": "all", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 2}}
+{"model": "e5-base", "scope": "all", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 2, "AStuPO_MSc_FIM#§ 13 Abs. 2": 22}}
+{"model": "e5-base", "scope": "all", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 8}}
+{"model": "e5-base", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 32}}
+{"model": "e5-base", "scope": "all", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 214}}
+{"model": "e5-base", "scope": "all", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 5}}
+{"model": "e5-base", "scope": "all", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
+{"model": "e5-base", "scope": "all", "id": "q036", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q037", "ranks": {"AStuPO_MSc_FIM#§ 14": 2}}
+{"model": "e5-base", "scope": "all", "id": "q038", "ranks": {"AStuPO_MSc_FIM#§ 15": 18}}
+{"model": "e5-base", "scope": "all", "id": "q039", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 13}}
+{"model": "e5-base", "scope": "all", "id": "q040", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q041", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 20}}
+{"model": "e5-base", "scope": "all", "id": "q042", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 6": 2, "FStuPO_Master_AIE#§ 5 Abs. 1": 11}}
+{"model": "e5-base", "scope": "all", "id": "q043", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 2": 2}}
+{"model": "e5-base", "scope": "all", "id": "q044", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 4": 3}}
+{"model": "e5-base", "scope": "all", "id": "q045", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 5": 2}}
+{"model": "e5-base", "scope": "all", "id": "q046", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 34}}
+{"model": "e5-base", "scope": "all", "id": "q047", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q048", "ranks": {"AStuPO_MSc_FIM#§ 18": 2}}
+{"model": "e5-base", "scope": "all", "id": "q049", "ranks": {"AStuPO_MSc_FIM#§ 19": 4}}
+{"model": "e5-base", "scope": "all", "id": "q050", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 1": 12, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 36}}
+{"model": "e5-base", "scope": "all", "id": "q051", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 35, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 56}}
+{"model": "e5-base", "scope": "all", "id": "q052", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 31}}
+{"model": "e5-base", "scope": "all", "id": "q053", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q054", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 21, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4": 4}}
+{"model": "e5-base", "scope": "all", "id": "q055", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 2": 12}}
+{"model": "e5-base", "scope": "all", "id": "q056", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 4": 1}}
+{"model": "e5-base", "scope": "all", "id": "q057", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 3}}
+{"model": "e5-base", "scope": "all", "id": "q058", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "e5-base", "scope": "all", "id": "q059", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 4": 1, "AStuPO_MSc_FIM#§ 21 Abs. 6": 5}}
+{"model": "e5-base", "scope": "all", "id": "q060", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 2}}
+{"model": "e5-base", "scope": "all", "id": "q061", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q062", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 4}}
+{"model": "e5-base", "scope": "all", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 16}}
+{"model": "e5-base", "scope": "all", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 9, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 112}}
+{"model": "e5-base", "scope": "all", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 2}}
+{"model": "e5-base", "scope": "all", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 5}}
+{"model": "e5-base", "scope": "all", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q070", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 1": 1}}
+{"model": "e5-base", "scope": "all", "id": "q071", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 2": 2}}
+{"model": "e5-base", "scope": "all", "id": "q072", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "e5-base", "scope": "all", "id": "q073", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "e5-base", "scope": "all", "id": "q074", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q075", "ranks": {"AStuPO_MSc_FIM#§ 23": 2}}
+{"model": "e5-base", "scope": "all", "id": "q076", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 1": 1}}
+{"model": "e5-base", "scope": "all", "id": "q077", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 2": 2}}
+{"model": "e5-base", "scope": "all", "id": "q078", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q079", "ranks": {"AStuPO_MSc_FIM#§ 26": 6}}
+{"model": "e5-base", "scope": "all", "id": "q080", "ranks": {"AStuPO_MSc_FIM#§ 27": 2}}
+{"model": "e5-base", "scope": "all", "id": "q081", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "e5-base", "scope": "all", "id": "q082", "ranks": {"AStuPO_MSc_FIM#§ 28": 2}}
+{"model": "e5-base", "scope": "all", "id": "q083", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 1": 4}}
+{"model": "e5-base", "scope": "all", "id": "q084", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 2}}
+{"model": "e5-base", "scope": "all", "id": "q085", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 3": 2}}
+{"model": "e5-base", "scope": "all", "id": "q086", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 4, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3": 5}}
+{"model": "e5-base", "scope": "all", "id": "q087", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q088", "ranks": {"AStuPO_MSc_FIM#§ 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q089", "ranks": {"AStuPO_MSc_FIM#§ 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q090", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 1": 2}}
+{"model": "e5-base", "scope": "all", "id": "q091", "ranks": {"FStuPO_Master_AIE#§ 2 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q092", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 4}}
+{"model": "e5-base", "scope": "all", "id": "q093", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q094", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 4}}
+{"model": "e5-base", "scope": "all", "id": "q095", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q096", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q097", "ranks": {"FStuPO_Master_AIE#§ 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q098", "ranks": {"FStuPO_Master_AIE#§ 6": 8}}
+{"model": "e5-base", "scope": "all", "id": "q099", "ranks": {"FStuPO_Master_AIE#§ 6": 7}}
+{"model": "e5-base", "scope": "all", "id": "q100", "ranks": {"FStuPO_Master_AIE#§ 6": 4}}
+{"model": "e5-base", "scope": "all", "id": "q101", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 5, "FStuPO_Master_AIE#§ 5 Abs. 1": 66}}
+{"model": "e5-base", "scope": "all", "id": "q102", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "e5-base", "scope": "all", "id": "q103", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 6}}
+{"model": "e5-base", "scope": "all", "id": "q104", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q105", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 125}}
+{"model": "e5-base", "scope": "all", "id": "q106", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 2}}
+{"model": "e5-base", "scope": "all", "id": "q107", "ranks": {"FStuPO_Master_AIE#§ 7": 2}}
+{"model": "e5-base", "scope": "all", "id": "q108", "ranks": {"FStuPO_Master_AIE#§ 1": 1}}
+{"model": "e5-base", "scope": "all", "id": "q109", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 1": 29}}
+{"model": "e5-base", "scope": "all", "id": "q110", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q111", "ranks": {"Master_Informatik#§ 2 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q112", "ranks": {"Master_Informatik#§ 4 Abs. 3": 4}}
+{"model": "e5-base", "scope": "all", "id": "q113", "ranks": {"Master_Informatik#§ 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q114", "ranks": {"Master_Informatik#§ 4 Abs. 1": 32}}
+{"model": "e5-base", "scope": "all", "id": "q115", "ranks": {"Master_Informatik#§ 4 Abs. 2": 5}}
+{"model": "e5-base", "scope": "all", "id": "q116", "ranks": {"Master_Informatik#§ 7 Abs. 1": 3}}
+{"model": "e5-base", "scope": "all", "id": "q117", "ranks": {"Master_Informatik#§ 7 Abs. 2": 4}}
+{"model": "e5-base", "scope": "all", "id": "q118", "ranks": {"Master_Informatik#§ 7 Abs. 3": 2}}
+{"model": "e5-base", "scope": "all", "id": "q119", "ranks": {"Master_Informatik#§ 7 Abs. 5": 1}}
+{"model": "e5-base", "scope": "all", "id": "q120", "ranks": {"Master_Informatik#§ 7 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q121", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q122", "ranks": {"Master_Informatik#§ 7 Abs. 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q123", "ranks": {"Master_Informatik#§ 5": 2}}
+{"model": "e5-base", "scope": "all", "id": "q124", "ranks": {"FStuPO_MSc_Mathematics#§ 2 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q125", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 3}}
+{"model": "e5-base", "scope": "all", "id": "q126", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 2": 62}}
+{"model": "e5-base", "scope": "all", "id": "q127", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 4": 1, "FStuPO_MSc_Mathematics#§ 5": 16}}
+{"model": "e5-base", "scope": "all", "id": "q128", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 5": 39}}
+{"model": "e5-base", "scope": "all", "id": "q129", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q130", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "e5-base", "scope": "all", "id": "q131", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q132", "ranks": {"FStuPO_MSc_Mathematics#§ 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q133", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "e5-base", "scope": "all", "id": "q134", "ranks": {"AStuPO_Bachelor_FIM#§ 5": 1}}
+{"model": "e5-base", "scope": "all", "id": "q135", "ranks": {"Bachelor_Informatik#§ 2 Abs. 3": 1, "AStuPO_Bachelor_FIM#§ 5": 8}}
+{"model": "e5-base", "scope": "all", "id": "q136", "ranks": {"Bachelor_Internet_Computing#§ 2 Abs. 7": 1}}
+{"model": "e5-base", "scope": "all", "id": "q137", "ranks": {"Bachelor_Informatik#§ 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q138", "ranks": {"AStuPO_Bachelor_FIM#§ 20 Abs. 1": 6}}
+{"model": "e5-base", "scope": "all", "id": "q139", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 6": 1}}
+{"model": "e5-base", "scope": "all", "id": "q140", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 10": 1, "AStuPO_Bachelor_FIM#§ 5": 2, "Bachelor_Internet_Computing#§ 4": 6}}
+{"model": "e5-base", "scope": "all", "id": "q141", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q142", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 7": 2}}
+{"model": "e5-base", "scope": "all", "id": "q143", "ranks": {"AStuPO_Bachelor_FIM#§ 16 Abs. 3": 47}}
+{"model": "e5-base", "scope": "all", "id": "q144", "ranks": {"AStuPO_Bachelor_FIM#§ 22 Abs. 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q145", "ranks": {"AStuPO_Bachelor_FIM#§ 4 Abs. 2": 1}}
+{"model": "e5-base", "scope": "all", "id": "q146", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 4": 1}}
+{"model": "e5-base", "scope": "all", "id": "q147", "ranks": {"Bachelor_Informatik#§ 4": 2, "Bachelor_Informatik#§ 5 Abs. 2": 5}}
+{"model": "e5-base", "scope": "all", "id": "q148", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 27}}
+{"model": "e5-base", "scope": "all", "id": "q149", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 4}}
+{"model": "e5-base", "scope": "all", "id": "q150", "ranks": {"Bachelor_Informatik#§ 5 Abs. 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q151", "ranks": {"Bachelor_Informatik#§ 6": 18}}
+{"model": "e5-base", "scope": "all", "id": "q152", "ranks": {"Bachelor_Internet_Computing#§ 2a": 1, "Bachelor_Internet_Computing#§ 4": 2}}
+{"model": "e5-base", "scope": "all", "id": "q153", "ranks": {"Bachelor_Internet_Computing#§ 3": 1}}
+{"model": "e5-base", "scope": "all", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 2, "Bachelor_Internet_Computing#§ 5 Abs. 4": 3}}
+{"model": "e5-base", "scope": "all", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 13}}
+{"model": "e5-base", "scope": "all", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q004", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 12}}
+{"model": "e5-base", "scope": "programme", "id": "q005", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q006", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 7, "AStuPO_MSc_FIM#§ 4 Abs. 4": 21}}
+{"model": "e5-base", "scope": "programme", "id": "q007", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q008", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 3": 10}}
+{"model": "e5-base", "scope": "programme", "id": "q009", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 48}}
+{"model": "e5-base", "scope": "programme", "id": "q010", "ranks": {"FStuPO_Master_AIE#§ 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q011", "ranks": {"Master_Informatik#§ 3": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q012", "ranks": {"FStuPO_MSc_Mathematics#§ 3": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q013", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q014", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q015", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q016", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q017", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q018", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q019", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 6": 1, "AStuPO_MSc_FIM#§ 9 Abs. 8": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q020", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 11}}
+{"model": "e5-base", "scope": "programme", "id": "q021", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q022", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q023", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 9": 9}}
+{"model": "e5-base", "scope": "programme", "id": "q024", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 8": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q025", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 2": 7}}
+{"model": "e5-base", "scope": "programme", "id": "q026", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q027", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q028", "ranks": {"AStuPO_MSc_FIM#§ 11": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 1, "AStuPO_MSc_FIM#§ 13 Abs. 2": 11}}
+{"model": "e5-base", "scope": "programme", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 16}}
+{"model": "e5-base", "scope": "programme", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 96}}
+{"model": "e5-base", "scope": "programme", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q036", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q037", "ranks": {"AStuPO_MSc_FIM#§ 14": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q038", "ranks": {"AStuPO_MSc_FIM#§ 15": 6}}
+{"model": "e5-base", "scope": "programme", "id": "q039", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 6}}
+{"model": "e5-base", "scope": "programme", "id": "q040", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q041", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 10}}
+{"model": "e5-base", "scope": "programme", "id": "q042", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 6": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 4}}
+{"model": "e5-base", "scope": "programme", "id": "q043", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q044", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 4": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q045", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q046", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 14}}
+{"model": "e5-base", "scope": "programme", "id": "q047", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q048", "ranks": {"AStuPO_MSc_FIM#§ 18": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q049", "ranks": {"AStuPO_MSc_FIM#§ 19": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q050", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 1": 8, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 17}}
+{"model": "e5-base", "scope": "programme", "id": "q051", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 16, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 28}}
+{"model": "e5-base", "scope": "programme", "id": "q052", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 21}}
+{"model": "e5-base", "scope": "programme", "id": "q053", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q054", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 11, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q055", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 2": 11}}
+{"model": "e5-base", "scope": "programme", "id": "q056", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q057", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q058", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q059", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 4": 1, "AStuPO_MSc_FIM#§ 21 Abs. 6": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q060", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q061", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q062", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 4}}
+{"model": "e5-base", "scope": "programme", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 12}}
+{"model": "e5-base", "scope": "programme", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 6, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 74}}
+{"model": "e5-base", "scope": "programme", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 4}}
+{"model": "e5-base", "scope": "programme", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q070", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q071", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q072", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q073", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q074", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q075", "ranks": {"AStuPO_MSc_FIM#§ 23": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q076", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q077", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 2": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q078", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q079", "ranks": {"AStuPO_MSc_FIM#§ 26": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q080", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q081", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q082", "ranks": {"AStuPO_MSc_FIM#§ 28": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q083", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 1": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q084", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q085", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q086", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q087", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q088", "ranks": {"AStuPO_MSc_FIM#§ 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q089", "ranks": {"AStuPO_MSc_FIM#§ 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q090", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q091", "ranks": {"FStuPO_Master_AIE#§ 2 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q092", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 4}}
+{"model": "e5-base", "scope": "programme", "id": "q093", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q094", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q095", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q096", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q097", "ranks": {"FStuPO_Master_AIE#§ 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q098", "ranks": {"FStuPO_Master_AIE#§ 6": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q099", "ranks": {"FStuPO_Master_AIE#§ 6": 4}}
+{"model": "e5-base", "scope": "programme", "id": "q100", "ranks": {"FStuPO_Master_AIE#§ 6": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q101", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 3, "FStuPO_Master_AIE#§ 5 Abs. 1": 24}}
+{"model": "e5-base", "scope": "programme", "id": "q102", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q103", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 5}}
+{"model": "e5-base", "scope": "programme", "id": "q104", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q105", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 53}}
+{"model": "e5-base", "scope": "programme", "id": "q106", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q107", "ranks": {"FStuPO_Master_AIE#§ 7": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q108", "ranks": {"FStuPO_Master_AIE#§ 1": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q109", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 1": 10}}
+{"model": "e5-base", "scope": "programme", "id": "q110", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q111", "ranks": {"Master_Informatik#§ 2 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q112", "ranks": {"Master_Informatik#§ 4 Abs. 3": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q113", "ranks": {"Master_Informatik#§ 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q114", "ranks": {"Master_Informatik#§ 4 Abs. 1": 17}}
+{"model": "e5-base", "scope": "programme", "id": "q115", "ranks": {"Master_Informatik#§ 4 Abs. 2": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q116", "ranks": {"Master_Informatik#§ 7 Abs. 1": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q117", "ranks": {"Master_Informatik#§ 7 Abs. 2": 4}}
+{"model": "e5-base", "scope": "programme", "id": "q118", "ranks": {"Master_Informatik#§ 7 Abs. 3": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q119", "ranks": {"Master_Informatik#§ 7 Abs. 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q120", "ranks": {"Master_Informatik#§ 7 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q121", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q122", "ranks": {"Master_Informatik#§ 7 Abs. 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q123", "ranks": {"Master_Informatik#§ 5": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q124", "ranks": {"FStuPO_MSc_Mathematics#§ 2 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q125", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q126", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 2": 25}}
+{"model": "e5-base", "scope": "programme", "id": "q127", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 4": 1, "FStuPO_MSc_Mathematics#§ 5": 8}}
+{"model": "e5-base", "scope": "programme", "id": "q128", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 5": 16}}
+{"model": "e5-base", "scope": "programme", "id": "q129", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q130", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q131", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q132", "ranks": {"FStuPO_MSc_Mathematics#§ 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q133", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q134", "ranks": {"AStuPO_Bachelor_FIM#§ 5": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q135", "ranks": {"Bachelor_Informatik#§ 2 Abs. 3": 1, "AStuPO_Bachelor_FIM#§ 5": 6}}
+{"model": "e5-base", "scope": "programme", "id": "q136", "ranks": {"Bachelor_Internet_Computing#§ 2 Abs. 7": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q137", "ranks": {"Bachelor_Informatik#§ 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q138", "ranks": {"AStuPO_Bachelor_FIM#§ 20 Abs. 1": 5}}
+{"model": "e5-base", "scope": "programme", "id": "q139", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 6": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q140", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 10": 1, "AStuPO_Bachelor_FIM#§ 5": 2, "Bachelor_Internet_Computing#§ 4": 5}}
+{"model": "e5-base", "scope": "programme", "id": "q141", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q142", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 7": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q143", "ranks": {"AStuPO_Bachelor_FIM#§ 16 Abs. 3": 42}}
+{"model": "e5-base", "scope": "programme", "id": "q144", "ranks": {"AStuPO_Bachelor_FIM#§ 22 Abs. 4": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q145", "ranks": {"AStuPO_Bachelor_FIM#§ 4 Abs. 2": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q146", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 4": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q147", "ranks": {"Bachelor_Informatik#§ 4": 1, "Bachelor_Informatik#§ 5 Abs. 2": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q148", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 5}}
+{"model": "e5-base", "scope": "programme", "id": "q149", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q150", "ranks": {"Bachelor_Informatik#§ 5 Abs. 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q151", "ranks": {"Bachelor_Informatik#§ 6": 9}}
+{"model": "e5-base", "scope": "programme", "id": "q152", "ranks": {"Bachelor_Internet_Computing#§ 2a": 1, "Bachelor_Internet_Computing#§ 4": 2}}
+{"model": "e5-base", "scope": "programme", "id": "q153", "ranks": {"Bachelor_Internet_Computing#§ 3": 1}}
+{"model": "e5-base", "scope": "programme", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 2, "Bachelor_Internet_Computing#§ 5 Abs. 4": 3}}
+{"model": "e5-base", "scope": "programme", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 8}}
+{"model": "e5-base", "scope": "programme", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q004", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q005", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q006", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 4, "AStuPO_MSc_FIM#§ 4 Abs. 4": 47}}
+{"model": "bge-m3", "scope": "all", "id": "q007", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q008", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q009", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q010", "ranks": {"FStuPO_Master_AIE#§ 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q011", "ranks": {"Master_Informatik#§ 3": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q012", "ranks": {"FStuPO_MSc_Mathematics#§ 3": 4}}
+{"model": "bge-m3", "scope": "all", "id": "q013", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q014", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q015", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q016", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q017", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q018", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q019", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 6": 1, "AStuPO_MSc_FIM#§ 9 Abs. 8": 10}}
+{"model": "bge-m3", "scope": "all", "id": "q020", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q021", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q022", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q023", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 9": 9}}
+{"model": "bge-m3", "scope": "all", "id": "q024", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q025", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 2": 5}}
+{"model": "bge-m3", "scope": "all", "id": "q026", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 4": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q027", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q028", "ranks": {"AStuPO_MSc_FIM#§ 11": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 2, "AStuPO_MSc_FIM#§ 13 Abs. 2": 6}}
+{"model": "bge-m3", "scope": "all", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 30}}
+{"model": "bge-m3", "scope": "all", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 27}}
+{"model": "bge-m3", "scope": "all", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 6}}
+{"model": "bge-m3", "scope": "all", "id": "q036", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q037", "ranks": {"AStuPO_MSc_FIM#§ 14": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q038", "ranks": {"AStuPO_MSc_FIM#§ 15": 4}}
+{"model": "bge-m3", "scope": "all", "id": "q039", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 7}}
+{"model": "bge-m3", "scope": "all", "id": "q040", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q041", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q042", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 6": 2, "FStuPO_Master_AIE#§ 5 Abs. 1": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q043", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q044", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 4": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q045", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 5": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q046", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q047", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q048", "ranks": {"AStuPO_MSc_FIM#§ 18": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q049", "ranks": {"AStuPO_MSc_FIM#§ 19": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q050", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 1": 7, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 13}}
+{"model": "bge-m3", "scope": "all", "id": "q051", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 18, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 114}}
+{"model": "bge-m3", "scope": "all", "id": "q052", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 111}}
+{"model": "bge-m3", "scope": "all", "id": "q053", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q054", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 10, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4": 52}}
+{"model": "bge-m3", "scope": "all", "id": "q055", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q056", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q057", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q058", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q059", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 4": 1, "AStuPO_MSc_FIM#§ 21 Abs. 6": 6}}
+{"model": "bge-m3", "scope": "all", "id": "q060", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q061", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q062", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 4}}
+{"model": "bge-m3", "scope": "all", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 12, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 110}}
+{"model": "bge-m3", "scope": "all", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q070", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q071", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q072", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q073", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q074", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q075", "ranks": {"AStuPO_MSc_FIM#§ 23": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q076", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q077", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q078", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 4": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q079", "ranks": {"AStuPO_MSc_FIM#§ 26": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q080", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q081", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q082", "ranks": {"AStuPO_MSc_FIM#§ 28": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q083", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 1": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q084", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q085", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q086", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3": 8}}
+{"model": "bge-m3", "scope": "all", "id": "q087", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 4": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q088", "ranks": {"AStuPO_MSc_FIM#§ 7": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q089", "ranks": {"AStuPO_MSc_FIM#§ 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q090", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q091", "ranks": {"FStuPO_Master_AIE#§ 2 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q092", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q093", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q094", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q095", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q096", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q097", "ranks": {"FStuPO_Master_AIE#§ 6": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q098", "ranks": {"FStuPO_Master_AIE#§ 6": 16}}
+{"model": "bge-m3", "scope": "all", "id": "q099", "ranks": {"FStuPO_Master_AIE#§ 6": 33}}
+{"model": "bge-m3", "scope": "all", "id": "q100", "ranks": {"FStuPO_Master_AIE#§ 6": 4}}
+{"model": "bge-m3", "scope": "all", "id": "q101", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 7, "FStuPO_Master_AIE#§ 5 Abs. 1": 12}}
+{"model": "bge-m3", "scope": "all", "id": "q102", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q103", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q104", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q105", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 28}}
+{"model": "bge-m3", "scope": "all", "id": "q106", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q107", "ranks": {"FStuPO_Master_AIE#§ 7": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q108", "ranks": {"FStuPO_Master_AIE#§ 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q109", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 1": 22}}
+{"model": "bge-m3", "scope": "all", "id": "q110", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q111", "ranks": {"Master_Informatik#§ 2 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q112", "ranks": {"Master_Informatik#§ 4 Abs. 3": 6}}
+{"model": "bge-m3", "scope": "all", "id": "q113", "ranks": {"Master_Informatik#§ 6": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q114", "ranks": {"Master_Informatik#§ 4 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q115", "ranks": {"Master_Informatik#§ 4 Abs. 2": 6}}
+{"model": "bge-m3", "scope": "all", "id": "q116", "ranks": {"Master_Informatik#§ 7 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q117", "ranks": {"Master_Informatik#§ 7 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q118", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q119", "ranks": {"Master_Informatik#§ 7 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q120", "ranks": {"Master_Informatik#§ 7 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q121", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q122", "ranks": {"Master_Informatik#§ 7 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q123", "ranks": {"Master_Informatik#§ 5": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q124", "ranks": {"FStuPO_MSc_Mathematics#§ 2 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q125", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q126", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 2": 33}}
+{"model": "bge-m3", "scope": "all", "id": "q127", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 4": 1, "FStuPO_MSc_Mathematics#§ 5": 13}}
+{"model": "bge-m3", "scope": "all", "id": "q128", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 5": 3}}
+{"model": "bge-m3", "scope": "all", "id": "q129", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q130", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q131", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q132", "ranks": {"FStuPO_MSc_Mathematics#§ 6": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q133", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q134", "ranks": {"AStuPO_Bachelor_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q135", "ranks": {"Bachelor_Informatik#§ 2 Abs. 3": 1, "AStuPO_Bachelor_FIM#§ 5": 14}}
+{"model": "bge-m3", "scope": "all", "id": "q136", "ranks": {"Bachelor_Internet_Computing#§ 2 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q137", "ranks": {"Bachelor_Informatik#§ 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q138", "ranks": {"AStuPO_Bachelor_FIM#§ 20 Abs. 1": 47}}
+{"model": "bge-m3", "scope": "all", "id": "q139", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q140", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 10": 2, "AStuPO_Bachelor_FIM#§ 5": 3, "Bachelor_Internet_Computing#§ 4": 36}}
+{"model": "bge-m3", "scope": "all", "id": "q141", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q142", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q143", "ranks": {"AStuPO_Bachelor_FIM#§ 16 Abs. 3": 4}}
+{"model": "bge-m3", "scope": "all", "id": "q144", "ranks": {"AStuPO_Bachelor_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q145", "ranks": {"AStuPO_Bachelor_FIM#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q146", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q147", "ranks": {"Bachelor_Informatik#§ 4": 8, "Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q148", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 9}}
+{"model": "bge-m3", "scope": "all", "id": "q149", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q150", "ranks": {"Bachelor_Informatik#§ 5 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q151", "ranks": {"Bachelor_Informatik#§ 6": 7}}
+{"model": "bge-m3", "scope": "all", "id": "q152", "ranks": {"Bachelor_Internet_Computing#§ 2a": 1, "Bachelor_Internet_Computing#§ 4": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q153", "ranks": {"Bachelor_Internet_Computing#§ 3": 1}}
+{"model": "bge-m3", "scope": "all", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 7, "Bachelor_Internet_Computing#§ 5 Abs. 4": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "all", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q001", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q002", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q003", "ranks": {"AStuPO_MSc_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q004", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q005", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q006", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 4, "AStuPO_MSc_FIM#§ 4 Abs. 4": 29}}
+{"model": "bge-m3", "scope": "programme", "id": "q007", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q008", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 3": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q009", "ranks": {"AStuPO_MSc_FIM#§ 4 Abs. 1": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q010", "ranks": {"FStuPO_Master_AIE#§ 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q011", "ranks": {"Master_Informatik#§ 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q012", "ranks": {"FStuPO_MSc_Mathematics#§ 3": 4}}
+{"model": "bge-m3", "scope": "programme", "id": "q013", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q014", "ranks": {"AStuPO_MSc_FIM#§ 6 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q015", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q016", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q017", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q018", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q019", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 6": 1, "AStuPO_MSc_FIM#§ 9 Abs. 8": 6}}
+{"model": "bge-m3", "scope": "programme", "id": "q020", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q021", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q022", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q023", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 9": 5}}
+{"model": "bge-m3", "scope": "programme", "id": "q024", "ranks": {"AStuPO_MSc_FIM#§ 9 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q025", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q026", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q027", "ranks": {"AStuPO_MSc_FIM#§ 10 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q028", "ranks": {"AStuPO_MSc_FIM#§ 11": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q029", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q030", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 4": 1, "AStuPO_MSc_FIM#§ 13 Abs. 2": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q031", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q032", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 7": 12}}
+{"model": "bge-m3", "scope": "programme", "id": "q033", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 12}}
+{"model": "bge-m3", "scope": "programme", "id": "q034", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q035", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 3": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q036", "ranks": {"AStuPO_MSc_FIM#§ 13 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q037", "ranks": {"AStuPO_MSc_FIM#§ 14": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q038", "ranks": {"AStuPO_MSc_FIM#§ 15": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q039", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 4}}
+{"model": "bge-m3", "scope": "programme", "id": "q040", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q041", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q042", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 6": 1, "FStuPO_Master_AIE#§ 5 Abs. 1": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q043", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q044", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 4": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q045", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q046", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q047", "ranks": {"AStuPO_MSc_FIM#§ 17 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q048", "ranks": {"AStuPO_MSc_FIM#§ 18": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q049", "ranks": {"AStuPO_MSc_FIM#§ 19": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q050", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 1": 4, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 8}}
+{"model": "bge-m3", "scope": "programme", "id": "q051", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 8, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 57}}
+{"model": "bge-m3", "scope": "programme", "id": "q052", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 10": 56}}
+{"model": "bge-m3", "scope": "programme", "id": "q053", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q054", "ranks": {"2025_072_AStuPO_MA_FIM_2AES#§ 2": 5, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 4": 21}}
+{"model": "bge-m3", "scope": "programme", "id": "q055", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q056", "ranks": {"AStuPO_MSc_FIM#§ 20 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q057", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q058", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q059", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 4": 1, "AStuPO_MSc_FIM#§ 21 Abs. 6": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q060", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 5": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q061", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q062", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q063", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q064", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q065", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q066", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 7": 1, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 11": 7, "2025_072_AStuPO_MA_FIM_2AES#§ 2": 62}}
+{"model": "bge-m3", "scope": "programme", "id": "q067", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q068", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 9": 1, "AStuPO_MSc_FIM#§ 5": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q069", "ranks": {"AStuPO_MSc_FIM#§ 21 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q070", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q071", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q072", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q073", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q074", "ranks": {"AStuPO_MSc_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q075", "ranks": {"AStuPO_MSc_FIM#§ 23": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q076", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q077", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q078", "ranks": {"AStuPO_MSc_FIM#§ 24 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q079", "ranks": {"AStuPO_MSc_FIM#§ 26": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q080", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q081", "ranks": {"AStuPO_MSc_FIM#§ 27": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q082", "ranks": {"AStuPO_MSc_FIM#§ 28": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q083", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 1": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q084", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q085", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q086", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 5": 3, "2025_072_AStuPO_MA_FIM_2AES#§ 1 Nr. 3": 5}}
+{"model": "bge-m3", "scope": "programme", "id": "q087", "ranks": {"AStuPO_MSc_FIM#§ 8 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q088", "ranks": {"AStuPO_MSc_FIM#§ 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q089", "ranks": {"AStuPO_MSc_FIM#§ 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q090", "ranks": {"AStuPO_MSc_FIM#§ 16 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q091", "ranks": {"FStuPO_Master_AIE#§ 2 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q092", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q093", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q094", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q095", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q096", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q097", "ranks": {"FStuPO_Master_AIE#§ 6": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q098", "ranks": {"FStuPO_Master_AIE#§ 6": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q099", "ranks": {"FStuPO_Master_AIE#§ 6": 10}}
+{"model": "bge-m3", "scope": "programme", "id": "q100", "ranks": {"FStuPO_Master_AIE#§ 6": 4}}
+{"model": "bge-m3", "scope": "programme", "id": "q101", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 2, "FStuPO_Master_AIE#§ 5 Abs. 1": 4}}
+{"model": "bge-m3", "scope": "programme", "id": "q102", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q103", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q104", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q105", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 11}}
+{"model": "bge-m3", "scope": "programme", "id": "q106", "ranks": {"FStuPO_Master_AIE#§ 5 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q107", "ranks": {"FStuPO_Master_AIE#§ 7": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q108", "ranks": {"FStuPO_Master_AIE#§ 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q109", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 1": 6}}
+{"model": "bge-m3", "scope": "programme", "id": "q110", "ranks": {"FStuPO_Master_AIE#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q111", "ranks": {"Master_Informatik#§ 2 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q112", "ranks": {"Master_Informatik#§ 4 Abs. 3": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q113", "ranks": {"Master_Informatik#§ 6": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q114", "ranks": {"Master_Informatik#§ 4 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q115", "ranks": {"Master_Informatik#§ 4 Abs. 2": 4}}
+{"model": "bge-m3", "scope": "programme", "id": "q116", "ranks": {"Master_Informatik#§ 7 Abs. 1": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q117", "ranks": {"Master_Informatik#§ 7 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q118", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q119", "ranks": {"Master_Informatik#§ 7 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q120", "ranks": {"Master_Informatik#§ 7 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q121", "ranks": {"Master_Informatik#§ 7 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q122", "ranks": {"Master_Informatik#§ 7 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q123", "ranks": {"Master_Informatik#§ 5": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q124", "ranks": {"FStuPO_MSc_Mathematics#§ 2 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q125", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q126", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 2": 11}}
+{"model": "bge-m3", "scope": "programme", "id": "q127", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 4": 1, "FStuPO_MSc_Mathematics#§ 5": 6}}
+{"model": "bge-m3", "scope": "programme", "id": "q128", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q129", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q130", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q131", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q132", "ranks": {"FStuPO_MSc_Mathematics#§ 6": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q133", "ranks": {"FStuPO_MSc_Mathematics#§ 4 Abs. 8": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q134", "ranks": {"AStuPO_Bachelor_FIM#§ 5": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q135", "ranks": {"Bachelor_Informatik#§ 2 Abs. 3": 1, "AStuPO_Bachelor_FIM#§ 5": 6}}
+{"model": "bge-m3", "scope": "programme", "id": "q136", "ranks": {"Bachelor_Internet_Computing#§ 2 Abs. 7": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q137", "ranks": {"Bachelor_Informatik#§ 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q138", "ranks": {"AStuPO_Bachelor_FIM#§ 20 Abs. 1": 15}}
+{"model": "bge-m3", "scope": "programme", "id": "q139", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 6": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q140", "ranks": {"AStuPO_Bachelor_FIM#§ 21 Abs. 10": 2, "AStuPO_Bachelor_FIM#§ 5": 3, "Bachelor_Internet_Computing#§ 4": 14}}
+{"model": "bge-m3", "scope": "programme", "id": "q141", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q142", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 7": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q143", "ranks": {"AStuPO_Bachelor_FIM#§ 16 Abs. 3": 3}}
+{"model": "bge-m3", "scope": "programme", "id": "q144", "ranks": {"AStuPO_Bachelor_FIM#§ 22 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q145", "ranks": {"AStuPO_Bachelor_FIM#§ 4 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q146", "ranks": {"AStuPO_Bachelor_FIM#§ 9 Abs. 4": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q147", "ranks": {"Bachelor_Informatik#§ 4": 3, "Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q148", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 4}}
+{"model": "bge-m3", "scope": "programme", "id": "q149", "ranks": {"Bachelor_Informatik#§ 5 Abs. 2": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q150", "ranks": {"Bachelor_Informatik#§ 5 Abs. 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q151", "ranks": {"Bachelor_Informatik#§ 6": 5}}
+{"model": "bge-m3", "scope": "programme", "id": "q152", "ranks": {"Bachelor_Internet_Computing#§ 2a": 1, "Bachelor_Internet_Computing#§ 4": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q153", "ranks": {"Bachelor_Internet_Computing#§ 3": 1}}
+{"model": "bge-m3", "scope": "programme", "id": "q154", "ranks": {"Bachelor_Internet_Computing#§ 4": 6, "Bachelor_Internet_Computing#§ 5 Abs. 4": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q155", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
+{"model": "bge-m3", "scope": "programme", "id": "q156", "ranks": {"Bachelor_Internet_Computing#§ 5 Abs. 2": 2}}
