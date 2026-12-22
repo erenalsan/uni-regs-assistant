@@ -135,7 +135,7 @@ the agreed NOT_COVERED; they are recognised by a pattern that also catches a few
 
 Chosen on dev: Gemma 4 26B. It is correct more often than E4B (14 questions against 1, sign test p = 0.001); the
 difference in wrong answers is too small to be certain. Both Qwen models mislead the student much more often. E4B is the
-fallback if 26B is too slow on the laptop, which has not been measured. Typical errors of E4B: rules that depend on when
+fallback if 26B is too slow on the laptop, which step 9 measures. Typical errors of E4B: rules that depend on when
 the student started, and left-out conditions.
 
 Refusing is left to the language model. Gemma 4 26B alone answered only 0.02 (dev) and 0.00 (test) of the unanswerable
@@ -146,3 +146,28 @@ Limits: the judge, Gemini, is from the same family as the two Gemma models and m
 not see the model names. It is a single, strict judge; a sample of its verdicts was read against the reference answers,
 and some "wrong" verdicts are debatable (q021, q087, q145). The questions were drafted from the documents, so real
 questions will be harder.
+
+## Step 9: speed on the laptop
+
+Ryzen 5 5500U, 36 GB RAM, Windows 11 (balanced power plan, plugged in), llama.cpp build 12121 with Vulkan on the
+integrated Radeon GPU. Google's QAT Q4_0 GGUF files, context 16384, no prompt cache. `scripts/speed_test.py` asks five dev
+questions, spread evenly from the shortest to the longest prompt; each was asked once.
+
+| Question | Prompt tokens (E4B) | E4B read s | E4B write s | E4B total s | 26B read s | 26B write s | 26B total s |
+|---|---|---|---|---|---|---|---|
+| q078 | 846 | 18.0 | 5.9 | 23.9 | 29.5 | 6.5 | 36.1 |
+| q218 | 1456 | 20.1 | 2.7 | 22.8 | 59.6 | 4.0 | 63.6 |
+| q125 | 2144 | 35.4 | 19.9 | 55.3 | 106.8 | 22.6 | 129.5 |
+| q172 | 2754 | 55.9 | 2.1 | 58.1 | 156.0 | 3.4 | 159.4 |
+| q175 | 5655 | 163.7 | 2.3 | 166.1 | 473.1 | 4.2 | 477.3 |
+| median | | | | 55.3 | | | 129.5 |
+
+The rule set beforehand: 26B if the median plus 8 s for the reranker is at most 60 s, otherwise E4B. 26B needs about
+137 s, so the rule chooses Gemma 4 E4B. E4B itself needs about 63 s, slightly above the limit. By step 8 this costs
+quality: correct 0.68 instead of 0.80 on dev, 0.69 instead of 0.78 on test.
+
+Reading the prompt takes most of the time, so shorter prompts would help more than shorter answers.
+
+Limits: five questions, one run each. Three of the five answers are refusals, which are short, so the writing time of
+real answers is underestimated. The 8 s for the reranker were not measured again on Windows. Running on the CPU only was
+not tried.

@@ -12,11 +12,15 @@ ve İngilizce. Her şey laptopta çalışacak: Ryzen 5 5500U, harici ekran kart�
 
 - Bütün iş `eval-questions` dalında ve pushlandı. `main` eski, dokunulmadı.
 - Arama hazır ve ölçüldü: bge-m3, sorudan program tahmini, ilk 10 adaya reranker, bağlı değişiklik maddeleri.
-- Dört dil modeli 224 soruda karşılaştırıldı. Seçim: **Gemma 4 26B**; laptopta yavaş kalırsa **Gemma 4 E4B**.
+- Dört dil modeli 224 soruda karşılaştırıldı. Kalitede en iyisi **Gemma 4 26B**, ama
+  laptopta yavaş kaldı; hız kuralına göre seçim **Gemma 4 E4B**.
 - `src/` boş, uygulama kodu daha yazılmadı.
-- Bütün sayılar, kararlar ve sınırlar: `eval/results.md` (son bölüm Step 8).
+- Bütün sayılar, kararlar ve sınırlar: `eval/results.md` (son bölüm Step 9).
 
-## Şimdi yapılacak: hız ölçümü (Windows)
+## Hız ölçümü (Windows, 22.12.2026'da yapıldı)
+
+Sonuç: reranker'ın 8 saniyesiyle 26B yaklaşık 137, E4B yaklaşık 63 saniye. Kurala göre **E4B**, ama o da 60 saniyeyi az
+farkla aşıyor. Ayrıntı: `eval/results.md`, Step 9. Ölçümü tekrarlamak için:
 
 llama.cpp Windows'ta zaten kurulu, Ollama gerekmez. Git, Python ve modeller için yaklaşık 20 GB boş disk yeter. Gemma 4
 yeni bir model: sunucu "unknown model architecture" derse llama.cpp'yi güncelle
@@ -48,19 +52,46 @@ llama-server -hf google/gemma-4-26B-A4B-it-qat-q4_0-gguf -hff gemma-4-26B_q4_0-i
 ```
 
 `llama-server` bulunamazsa llama.cpp klasöründeki `llama-server.exe`'nin tam yolunu yaz. Laptop prizde olsun, ağır
-programlar kapalı olsun. `speed_test.py` ve bu komutlar gerçek modelle ilk kez çalışacak.
+programlar kapalı olsun.
 
 Önerilen karar kuralı: ortanca süre + 8 saniye (reranker) 60 saniyeyi geçmezse 26B, geçerse E4B.
 
 Sonucu buraya yapıştır (iki tablo ve sunucunun başta yazdığı CPU/GPU satırları), sonra commit'le ve pushla:
 
 ```
-(boş)
+question  prompt tokens  read s  answer tokens  write s  total s
+q078                846    18.0             61      5.9     23.9
+    'For all master programmes in FIM, the Diploma Supplement shows a relative grade if a sufficiently la'
+q218               1456    20.1             29      2.7     22.8
+    'NOT_COVERED Die bereitgestellten Regelungen geben keine Auskunft dar\xfcber, wie viele Studierende am D'
+q125               2144    35.4            202     19.9     55.3
+    'Der Pflichtbereich besteht aus folgenden Modulen: Counseling Module als Vorlesung mit 1 SWS und 2 EC'
+q172               2754    55.9             22      2.1     58.1
+    'NOT_COVERED The regulations you have do not answer which programming language is taught in Programmi'
+q175               5655   163.7             23      2.3    166.1
+    'NOT_COVERED The regulations you have do not answer whether the university provides free GPU compute '
+google/gemma-4-E4B-it-qat-q4_0-gguf: median 55 s per answer, without search and reranking
+
+question  prompt tokens  read s  answer tokens  write s  total s
+q078                850    29.5             48      6.5     36.1
+    'The Diploma Supplement shows a relative grade, provided that a sufficiently large cohort is availabl'
+q218               1460    59.6             28      4.0     63.6
+    'NOT_COVERED Die vorliegenden Regelungen enthalten keine Informationen dar\xfcber, wie viele Studierende'
+q125               2148   106.8            147     22.6    129.5
+    'Der Pflichtbereich im M.Sc. Mathematics besteht aus den folgenden Modulen [P1, P3]:\n* Counseling Mod'
+q172               2758   156.0             22      3.4    159.4
+    'NOT_COVERED. The provided regulations do not answer which programming language is taught in Programm'
+q175               5659   473.1             23      4.2    477.3
+    'NOT_COVERED. The provided regulations do not answer whether the university provides free GPU compute'
+google/gemma-4-26B-A4B-it-qat-q4_0-gguf: median 129 s per answer, without search and reranking
+
+llama.cpp 0.9.0-dev (build 12121), Vulkan0: AMD Radeon(TM) Graphics (tümleşik), n_threads = 6
+26B çalışırken GPU belleği: 11348 MB paylaşılan + 3852 MB ayrılmış, yani model GPU'da. E4B'de ayrıca bakılmadı.
 ```
 
 ## Sonraki adımlar
 
-1. Sonucu `eval/results.md`'ye yaz, modeli kesinleştir.
+1. Modeli kesinleştir (kural E4B diyor). Sürenin çoğu prompt'u okumak; kısa prompt ya da yalnızca CPU denenmedi.
 2. `src/`: arama + cevap üretme, sonra terminal ya da web arayüzü. Kararlar:
    - Dil modeline OpenAI uyumlu `/v1/chat/completions` ile bağlanılır; hem llama-server hem Ollama bunu sunar. Adres
      `LLM_URL`, model adı `LLM_MODEL` ortam değişkeninden okunur. llama-server'da modeli sunucuyu başlatırken seçersin.
