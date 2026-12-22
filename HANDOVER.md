@@ -18,23 +18,41 @@ ve İngilizce. Her şey laptopta çalışacak: Ryzen 5 5500U, harici ekran kart�
 
 ## Şimdi yapılacak: hız ölçümü (Windows)
 
-Git, Python ve yaklaşık 30 GB boş disk gerekir. Ollama: https://ollama.com/download
+llama.cpp Windows'ta zaten kurulu, Ollama gerekmez. Git, Python ve modeller için yaklaşık 20 GB boş disk yeter. Gemma 4
+yeni bir model: sunucu "unknown model architecture" derse llama.cpp'yi güncelle
+(https://github.com/ggml-org/llama.cpp/releases).
 
 ```powershell
 git clone -b eval-questions https://github.com/erenalsan/uni-regs-assistant.git
 cd uni-regs-assistant
-ollama pull gemma4:e4b-it-qat        # 6,1 GB
-ollama pull gemma4:26b-a4b-it-qat    # 15,6 GB
+```
+
+Birinci pencerede modeli başlat (ilk seferde indirir):
+
+```powershell
+# E4B, 5,2 GB
+llama-server -hf google/gemma-4-E4B-it-qat-q4_0-gguf -hff gemma-4-E4B_q4_0-it.gguf --no-mmproj -c 16384 -np 1 --port 8080
+```
+
+"server is listening" yazınca ikinci pencerede, repo klasöründe:
+
+```powershell
 python scripts/speed_test.py
 ```
 
-Tek model için: `python scripts/speed_test.py gemma4:e4b-it-qat`. Laptop prizde olsun, ağır programlar kapalı olsun.
-Betik çalışırken ikinci pencerede `ollama ps`, modelin CPU'da mı GPU'da mı çalıştığını gösterir.
-`speed_test.py` yalnızca sahte bir sunucuyla denendi, gerçek modelle ilk kez çalışacak.
+Sonra sunucuyu Ctrl+C ile kapat ve aynısını 26B ile yap:
+
+```powershell
+# 26B, 14,4 GB
+llama-server -hf google/gemma-4-26B-A4B-it-qat-q4_0-gguf -hff gemma-4-26B_q4_0-it.gguf --no-mmproj -c 16384 -np 1 --port 8080
+```
+
+`llama-server` bulunamazsa llama.cpp klasöründeki `llama-server.exe`'nin tam yolunu yaz. Laptop prizde olsun, ağır
+programlar kapalı olsun. `speed_test.py` ve bu komutlar gerçek modelle ilk kez çalışacak.
 
 Önerilen karar kuralı: ortanca süre + 8 saniye (reranker) 60 saniyeyi geçmezse 26B, geçerse E4B.
 
-Sonucu buraya yapıştır (iki tablo ve `ollama ps`), sonra commit'le ve pushla:
+Sonucu buraya yapıştır (iki tablo ve sunucunun başta yazdığı CPU/GPU satırları), sonra commit'le ve pushla:
 
 ```
 (boş)
@@ -44,7 +62,8 @@ Sonucu buraya yapıştır (iki tablo ve `ollama ps`), sonra commit'le ve pushla:
 
 1. Sonucu `eval/results.md`'ye yaz, modeli kesinleştir.
 2. `src/`: arama + cevap üretme, sonra terminal ya da web arayüzü. Kararlar:
-   - Model `LLM_MODEL` ortam değişkeninden okunur, varsayılan `gemma4:26b-a4b-it-qat`.
+   - Dil modeline OpenAI uyumlu `/v1/chat/completions` ile bağlanılır; hem llama-server hem Ollama bunu sunar. Adres
+     `LLM_URL`, model adı `LLM_MODEL` ortam değişkeninden okunur. llama-server'da modeli sunucuyu başlatırken seçersin.
    - Reddetmeyi dil modeli yapar (`NOT_COVERED`), reranker eşiği varsayılan olarak kullanılmaz.
    - Program sorudan her zaman anlaşılmıyor (164 sorunun 82'si adını vermiyor); kullanıcı bir kez seçsin.
    - Prompt'ta parçalar `[P1]` diye adlandırılır, cümle numaraları `[2]` metinde kalır.
@@ -52,6 +71,8 @@ Sonucu buraya yapıştır (iki tablo ve `ollama ps`), sonra commit'le ve pushla:
 
 ## Bilinen eksikler
 
+- Kalite Ollama'nın QAT sürümleriyle ölçüldü. Google'ın GGUF'ları aynı modellerin QAT sürümü, ama dosya aynı değil;
+  cevaplar biraz farklı olabilir.
 - SS 2025'ten önce başlayan B.Sc. Informatik ve Internet Computing öğrencilerinin eski tam metinleri elimizde yok.
 - Sorular belgelerden türetildi, gerçek sorular daha zor olacak. Testte yalnızca 19 cevapsız soru var.
 - Notları tek bir hakem (Gemini) verdi ve o da Gemma'larla aynı aileden.
