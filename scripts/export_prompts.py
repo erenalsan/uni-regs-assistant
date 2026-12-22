@@ -6,6 +6,7 @@ Unanswerable questions are included, to see whether a model admits that the pass
 """
 
 import json
+import sys
 
 import numpy as np
 
@@ -17,6 +18,7 @@ from translate import is_english
 OUT = ROOT / "eval" / "prompts.jsonl"
 PASSAGES = 5  # plus the passages they link to
 # The passages contain sentence numbers such as "[2]", so passages are called [P2] to keep the two apart.
+# The sentence numbers stay in the text because rules refer to them ("Satz 2").
 SYSTEM = """You answer questions of students about the study and examination regulations of the Faculty of Computer \
 Science and Mathematics (FIM), University of Passau.
 Rules:
@@ -62,6 +64,8 @@ def prompt_record(question: dict, passages: list[dict], top_score: float) -> dic
 def main() -> None:
     """Search passages for every question the way the assistant will, and write the prompts."""
     chunks, questions = read_jsonl(CHUNKS), read_jsonl(QUESTIONS)
+    if "--dev-only" in sys.argv:
+        questions = [q for q in questions if q["split"] == "dev"]
     by_id = {chunk["id"]: chunk for chunk in chunks}
     question_texts = [q["question"] for q in questions]
     passage_texts = [full_text(chunk) for chunk in chunks]
