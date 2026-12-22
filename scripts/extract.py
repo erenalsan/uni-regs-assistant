@@ -33,6 +33,7 @@ KEEP_HYPHEN_BEFORE = {"und", "oder", "bzw", "sowie", "bis"}
 BOLD = "\x01"  # marks lines set entirely in bold; § headings are bold, cross-references are not
 EDGE = 2  # running headers/footers/page numbers only live in the first/last lines of a page
 SECTION_RE = re.compile(r"^§\s*(\d+[a-z]?)(?:\s+(.+))?$")  # title may be missing ("§ 1" in amendments)
+SUPERSCRIPTS = str.maketrans("¹²³⁴⁵⁶⁷⁸⁹⁰", "1234567890")
 ITEM_RE = re.compile(r"^(\d{1,2})\. ")  # numbered amendment items: "3. § 8 wird wie folgt geändert: ..."
 # Superscript sentence numbers come out glued to the next word: "1An der ..." -> "[1] An der ..."
 SENTENCE_NO_RE = re.compile(r"(?<![\w.§/-])(\d{1,2})(?=[A-ZÄÖÜ][a-zäöüß])")
@@ -61,7 +62,12 @@ def page_lines(pdf: Path) -> list[list[str]]:
             lines = []
             for block in page.get_text("dict")["blocks"]:
                 for line in block.get("lines", []):
-                    text = "".join(s["text"] for s in line["spans"]).strip()
+                    size = max((s["size"] for s in line["spans"]), default=0)
+                    # superscript sentence numbers are small digit spans: "5" + "§ 21" -> "[5] § 21"
+                    text = "".join(
+                        f" [{s['text'].strip()}] " if s["text"].strip().isdigit() and s["size"] < 0.8 * size else s["text"]
+                        for s in line["spans"]
+                    ).strip()
                     spans = [s for s in line["spans"] if s["text"].strip()]
                     if not text:
                         continue
@@ -129,6 +135,8 @@ def join_lines(lines: list[str]) -> str:
 
 
 def clean(text: str) -> str:
+    text = re.sub("­\\s*", "", text)  # soft hyphens from the .doc conversion: "beson\xad deren" -> "besonderen"
+    text = re.sub(r"([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\s*", lambda m: f"[{m.group(1).translate(SUPERSCRIPTS)}] ", text)  # "²Die" -> "[2] Die"
     text = SENTENCE_NO_RE.sub(r"[\1] ", text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r" *\n *", "\n", text)
