@@ -26,11 +26,17 @@ DOC_LABEL = {
 }
 
 
+def preamble_section(doc: dict) -> dict:
+    """Title, version and legal basis, without the table of contents."""
+    text = re.split(r"\s*Inhalts(?:übersicht|verzeichnis)", doc["preamble"])[0]
+    return {"section": "Präambel", "title": "Fassung und Rechtsgrundlage", "text": text}
+
+
 def chunks_for(doc: dict, stem: str) -> list[dict]:
     meta = doc["metadata"]
     label = DOC_LABEL[meta["doc_type"]].format(**meta)
     out = []
-    for sec in doc["sections"]:
+    for sec in [preamble_section(doc), *doc["sections"]]:
         paras = PARA_RE.split(sec["text"]) if len(sec["text"]) > MAX_CHARS else [sec["text"]]
         for para in paras:
             abs_no = re.match(r"\((\d+)\) ", para) if len(paras) > 1 else None

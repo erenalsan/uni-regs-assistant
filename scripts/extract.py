@@ -30,6 +30,8 @@ OUT_DIR = ROOT / "data" / "processed"
 # Words after a line-end hyphen that mean "Studien- und ..." (keep the hyphen).
 KEEP_HYPHEN_BEFORE = {"und", "oder", "bzw", "sowie", "bis"}
 
+ROW = "\x02"  # marks a table row, already formatted as Markdown
+ROW_REST = "\x03"  # marks the rest of a table row that was cut by a page break
 BOLD = "\x01"  # marks lines set entirely in bold; § headings are bold, cross-references are not
 EDGE = 2  # running headers/footers/page numbers only live in the first/last lines of a page
 SECTION_RE = re.compile(r"^§\s*(\d+[a-z]?)(?:\s+(.+))?$")  # title may be missing ("§ 1" in amendments)
@@ -54,27 +56,68 @@ def to_pdf(path: Path) -> Path:
     return target
 
 
+def line_text(spans: list[dict]) -> str:
+    """Text of a line; superscript sentence numbers are small digit spans: "5" + "§ 21" -> "[5] § 21"."""
+    size = max((s["size"] for s in spans), default=0)
+    return "".join(
+        f" [{s['text'].strip()}] " if s["text"].strip().isdigit() and s["size"] < 0.8 * size else s["text"]
+        for s in spans
+    ).strip()
+
+
+def cell_text(words: list[tuple], cell: tuple | None) -> str:
+    """Words whose centre lies in the cell. find_tables() finds the cells but garbles their text ("5-9" -> "5 9 -")."""
+    if cell is None:
+        return ""
+    rect = pymupdf.Rect(cell)
+    lines: dict[tuple, list[str]] = {}
+    for x0, y0, x1, y1, word, block, line, _ in words:
+        if rect.contains(pymupdf.Point((x0 + x1) / 2, (y0 + y1) / 2)):
+            lines.setdefault((block, line), []).append(word)
+    text = ""
+    for line_words in lines.values():
+        text = append_line(text, " ".join(line_words))
+    text = re.sub(r"(?<=\d) -(?=\d)", "-", text).replace("ECTS- LP", "ECTS-LP")  # "5 -9" -> "5-9"
+    return text.replace("|", "/").replace("\n", " ")
+
+
+def table_rows(table, words: list[tuple]) -> list[str]:
+    """Markdown rows. A table without an "ECTS" header continues the table of the previous page."""
+    rows = [[cell_text(words, cell) for cell in row.cells] for row in table.rows]
+    lines = [ROW + "| " + " | ".join(row) + " |" for row in rows]
+    if any("ECTS" in cell for cell in rows[0]):
+        lines.insert(1, ROW + "|" + " --- |" * len(rows[0]))
+    elif not rows[0][0]:
+        lines[0] = ROW_REST + lines[0][1:]
+    return lines
+
+
+def lines_of_page(page) -> list[str]:
+    words = page.get_text("words")
+    tables = {tuple(t.bbox): table_rows(t, words) for t in page.find_tables(use_layout=False).tables}
+    lines = []
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            x0, y0, x1, y1 = line["bbox"]
+            centre = pymupdf.Point((x0 + x1) / 2, (y0 + y1) / 2)
+            text = line_text(line["spans"])
+            if not text:
+                continue
+            box = next((box for box in tables if pymupdf.Rect(box).contains(centre)), None)
+            if box:
+                lines += tables[box]  # the whole table at its first line, nothing for the others
+                tables[box] = []
+                continue
+            spans = [s for s in line["spans"] if s["text"].strip()]
+            bold = all(s["flags"] & 16 or "bold" in s["font"].lower() for s in spans)
+            lines.append(BOLD + text if bold else text)
+    return lines
+
+
 def page_lines(pdf: Path) -> list[list[str]]:
-    """Text lines per page; fully bold lines get the BOLD prefix."""
-    pages = []
+    """Text lines per page; fully bold lines get the BOLD prefix, table rows the ROW prefix."""
     with pymupdf.open(pdf) as doc:
-        for page in doc:
-            lines = []
-            for block in page.get_text("dict")["blocks"]:
-                for line in block.get("lines", []):
-                    size = max((s["size"] for s in line["spans"]), default=0)
-                    # superscript sentence numbers are small digit spans: "5" + "§ 21" -> "[5] § 21"
-                    text = "".join(
-                        f" [{s['text'].strip()}] " if s["text"].strip().isdigit() and s["size"] < 0.8 * size else s["text"]
-                        for s in line["spans"]
-                    ).strip()
-                    spans = [s for s in line["spans"] if s["text"].strip()]
-                    if not text:
-                        continue
-                    bold = all(s["flags"] & 16 or "bold" in s["font"].lower() for s in spans)
-                    lines.append(BOLD + text if bold else text)
-            pages.append(lines)
-    return pages
+        return [lines_of_page(page) for page in doc]
 
 
 def edges(page: list[str]) -> set[int]:
@@ -119,37 +162,60 @@ def drop_headers_footers(pages: list[list[str]]) -> list[list[str]]:
     return cleaned
 
 
+def append_line(out: str, line: str) -> str:
+    """Append a line of running text, repairing a word hyphenated across the line break."""
+    if not out:
+        return line
+    if out.endswith("-") and line[:1].islower():
+        next_word = re.match(r"[a-zäöüß]+", line)
+        if next_word and next_word.group(0) in KEEP_HYPHEN_BEFORE:
+            return out + " " + line        # "Studien- und"
+        return out[:-1] + line             # "Studi-" + "engang" -> "Studiengang"
+    if re.search(r"\w-$", out) and line[:1].isupper():
+        return out + line                  # "ECTS-" + "Leistungspunkte" -> "ECTS-Leistungspunkte"
+    if re.match(r"^\(\d+\)", line) or re.fullmatch(r"\d{1,2}\.", line):
+        return out + "\n" + line           # keep (1), (2) paragraphs and "3." list items on new lines
+    return out + " " + line
+
+
+def merge_row(out: str, rest: str) -> str:
+    """Complete the last table row of out with the rest that was on the next page."""
+    before, _, last = out.rpartition("\n")
+    cells = zip(last.strip("| ").split("|"), rest.strip().removeprefix("|").removesuffix("|").split("|"), strict=True)
+    return before + "\n| " + " | ".join(append_line(a.strip(), b.strip()).strip() for a, b in cells) + " |"
+
+
 def join_lines(lines: list[str]) -> str:
-    """Join lines into text, repairing words hyphenated across line breaks."""
+    """Join lines into text; § headings and table rows get lines of their own."""
     out = ""
-    in_heading = False
+    in_heading = after_row = False
     for raw in lines:
         bold = raw.startswith(BOLD)
         line = raw.lstrip(BOLD)
-        if bold and SECTION_RE.match(line):
+        if raw.startswith(ROW_REST):
+            out = merge_row(out, raw[1:])
+        elif raw.startswith(ROW) or after_row:
+            out += "\n" + line.lstrip(ROW)
+        elif bold and SECTION_RE.match(line):
             out += "\n" + line             # bold "§ 5 Title" starts a section
-            in_heading = True
-            continue
-        if in_heading:
-            in_heading = bold              # bold lines right after a heading continue its title
-            out += (" " if bold else "\n") + line
-            continue
-        if not out:
-            out = line
-            continue
-        if out.endswith("-") and line[:1].islower():
-            next_word = re.match(r"[a-zäöüß]+", line)
-            if next_word and next_word.group(0) in KEEP_HYPHEN_BEFORE:
-                out += " " + line          # "Studien- und"
-            else:
-                out = out[:-1] + line      # "Studi-" + "engang" -> "Studiengang"
-        elif re.search(r"\w-$", out) and line[:1].isupper():
-            out += line                    # "ECTS-" + "Leistungspunkte" -> "ECTS-Leistungspunkte"
-        elif re.match(r"^\(\d+\)", line) or re.fullmatch(r"\d{1,2}\.", line):
-            out += "\n" + line             # keep (1), (2) paragraphs and "3." list items on new lines
+        elif in_heading:
+            out += (" " if bold else "\n") + line  # bold lines right after a heading continue its title
         else:
-            out += " " + line
+            out = append_line(out, line)
+        in_heading = bold and (in_heading or bool(SECTION_RE.match(line)))
+        after_row = raw.startswith((ROW, ROW_REST))
     return out
+
+
+def drop_stray_hyphens(text: str) -> str:
+    """Remove old line-break hyphens left inside a line ("um-fassen") when the document also has the plain word."""
+    vocabulary = set(re.findall(r"\w+", text.lower()))
+
+    def repair(match: re.Match) -> str:
+        joined = match.group(1) + match.group(2)
+        return joined if joined in vocabulary else match.group(0)
+
+    return re.sub(r"\b([a-zäöüß]+)-([a-zäöüß]+)\b", repair, text)
 
 
 def clean(text: str) -> str:
@@ -158,7 +224,7 @@ def clean(text: str) -> str:
     text = SENTENCE_NO_RE.sub(r"[\1] ", text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r" *\n *", "\n", text)
-    return text.strip()
+    return drop_stray_hyphens(text.strip())
 
 
 def split_sections(text: str) -> tuple[str, list[dict]]:
