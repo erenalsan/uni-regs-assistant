@@ -38,15 +38,26 @@ def quote(paragraph: str, match: re.Match) -> str:
     return text if len(text) <= MAX_QUOTE else text[:MAX_QUOTE].rsplit(" ", 1)[0] + " …"
 
 
+def named_section(text: str, previous: tuple[int, str | None] | None, match: re.Match) -> str | None:
+    """The § a reference names itself or shares with the one before it: "§ 5 Abs. 2 und Abs. 4"."""
+    if match["section"] or previous is None:
+        return match["section"]
+    end, section = previous
+    return section if re.fullmatch(r",? ?(?:und|oder|sowie|bis)? ?", text[end:match.start()]) else None
+
+
 def cited_quotes(text: str, section: str, own: dict[str, str], general: dict[str, str]) -> str:
     """Quotes for the references in text. own and general map "§ 4" to the section text of the document itself
     and of the AStuPO; references to other laws are skipped."""
     quotes: dict[str, str] = {}
+    previous = None
     for match in REFERENCE_RE.finditer(text):
+        named = named_section(text, previous, match)
+        previous = (match.end(), named)
         if re.search(r"Art\.? ?\d+[a-z]? $", text[:match.start()]) or OTHER_LAW_RE.match(text, match.end()):
             continue
         sections = general if GENERAL_RULES_RE.match(text, match.end()) else own
-        target = f"§ {match['section']}" if match["section"] else section
+        target = f"§ {named}" if named else section
         paragraph = paragraphs(sections.get(target, "")).get(match["paragraph"])
         if paragraph and paragraph[:60] not in text:
             quotes.setdefault(quote(paragraph, match), match.group(0))

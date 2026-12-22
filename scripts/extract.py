@@ -182,7 +182,7 @@ def append_line(out: str, line: str) -> str:
 def merge_row(out: str, rest: str) -> str:
     """Complete the last table row of out with the rest that was on the next page."""
     before, _, last = out.rpartition("\n")
-    cells = zip(last.strip("| ").split("|"), rest.strip().removeprefix("|").removesuffix("|").split("|"), strict=True)
+    cells = zip(*(row.strip().removeprefix("|").removesuffix("|").split("|") for row in (last, rest)), strict=True)
     return before + "\n| " + " | ".join(append_line(a.strip(), b.strip()).strip() for a, b in cells) + " |"
 
 
@@ -220,7 +220,7 @@ def drop_stray_hyphens(text: str) -> str:
 
 
 def clean(text: str) -> str:
-    text = re.sub("­\\s*", "", text)  # soft hyphens from the .doc conversion: "beson\xad deren" -> "besonderen"
+    text = re.sub(r"\xad\s*", "", text)  # soft hyphens from the .doc conversion: "beson\xad deren" -> "besonderen"
     text = re.sub(r"([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\s*", lambda m: f"[{m.group(1).translate(SUPERSCRIPTS)}] ", text)  # "²Die" -> "[2] Die"
     text = SENTENCE_NO_RE.sub(r"[\1] ", text)
     text = re.sub(r"[ \t]+", " ", text)
