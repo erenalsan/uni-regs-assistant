@@ -60,11 +60,11 @@ def suggestions(recorded: dict[str, dict] | None) -> list[dict]:
     return [{"question": row["question"], "programme": row["programme"]} for row in rows if row["question"] in recorded]
 
 
-def parse(body: bytes) -> tuple[str, str | None]:
-    """(question, programme) of a request, checked."""
+def parse(body: bytes) -> tuple[str, str | None, bool]:
+    """(question, programme, whether the model thinks first) of a request, checked."""
     try:
         data = json.loads(body)
-        question, programme = data["question"].strip(), data.get("programme") or None
+        question, programme, think = data["question"].strip(), data.get("programme") or None, data.get("think", False)
     except (ValueError, LookupError, TypeError, AttributeError) as error:
         raise BadRequest("The request cannot be read.") from error
     if not question:
@@ -73,7 +73,9 @@ def parse(body: bytes) -> tuple[str, str | None]:
         raise BadRequest(f"Shorten the question to {MAX_QUESTION} characters.")
     if programme is not None and programme not in list(LEVELS):
         raise BadRequest("Choose a programme from the list.")
-    return question, programme
+    if not isinstance(think, bool):
+        raise BadRequest("The request cannot be read.")
+    return question, programme, think
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -122,10 +124,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.log_error("%s", traceback.format_exc())
             self.reply(500, {"error": "Something failed while searching. The server log shows the cause."})
 
-    def answer(self, question: str, programme: str | None) -> dict:
+    def answer(self, question: str, programme: str | None, think: bool) -> dict:
         if self.recorded is None:
             with self.one_at_a_time:
-                return assistant.answer(question, programme)
+                return assistant.answer(question, programme, think)
         if question not in self.recorded:
             raise BadRequest("This preview only has recorded answers. Choose one of the suggested questions.")
         return self.recorded[question]

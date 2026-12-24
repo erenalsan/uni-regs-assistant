@@ -20,7 +20,12 @@
       <p class="sentence">
         <label for="programme">I study</label>
         <select id="programme"><option value="">any FIM programme</option></select>
-        <label for="question">and want to know:</label>
+        <label for="question" id="any-answer">and want to know:</label>
+        <span id="choose-answer" hidden>
+          <label for="effort">and want a</label>
+          <select id="effort"><option value="quick">quick</option><option value="thorough">thorough</option></select>
+          <label for="question">answer:</label>
+        </span>
       </p>
       <div id="field">
         <input type="text" id="question" maxlength="500" required autocomplete="off" spellcheck="false"

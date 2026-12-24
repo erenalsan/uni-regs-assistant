@@ -26,9 +26,8 @@ from programme import in_scope  # noqa: E402
 
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:11434/v1/chat/completions")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemma4:26b-a4b-it-qat")
-# the settings of the evaluation; the last two switch off thinking, one for Ollama and one for llama-server
-OPTIONS = {"temperature": 0, "seed": 0, "max_tokens": 600,
-           "reasoning_effort": "none", "chat_template_kwargs": {"enable_thinking": False}}
+# With thinking, the limit includes the thoughts. More would last longer than the tunnel of the demo waits (100 s).
+ANSWER_TOKENS, THINKING_TOKENS = 600, 4000
 
 # a line below a passage that quotes another one: "§ 4 Abs. 3: ...", or says to whom an amendment applies
 QUOTE_RE = re.compile(r"Geltung: |(?:§ \S+(?: (?:Abs|Nr)\. \S+)*|Abs\. \S+)[^:\n]{0,40}: ")
@@ -147,31 +146,41 @@ def find_passages(question: str, programme: str | None) -> list[dict]:
     return with_links([chunks[i] for i in np.argsort(-scores)[:PASSAGES]], {chunk["id"]: chunk for chunk in chunks})
 
 
-def ask_model(messages: list[dict]) -> str:
-    """Send the prompt to the language model and return its answer."""
-    body = json.dumps({"model": LLM_MODEL, "messages": messages, **OPTIONS}).encode()
+def options(think: bool) -> dict:
+    """The settings of the evaluation. The last two switch thinking, one for Ollama and one for llama-server."""
+    return {"temperature": 0, "seed": 0, "max_tokens": THINKING_TOKENS if think else ANSWER_TOKENS,
+            "reasoning_effort": "medium" if think else "none", "chat_template_kwargs": {"enable_thinking": think}}
+
+
+def ask_model(messages: list[dict], think: bool = False) -> str:
+    """Send the prompt to the language model and return its answer, without its thoughts."""
+    body = json.dumps({"model": LLM_MODEL, "messages": messages, **options(think)}).encode()
     request = urllib.request.Request(LLM_URL, body, {"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=600) as reply:
-            answer = (json.load(reply)["choices"][0]["message"]["content"] or "").strip()
+            choice = json.load(reply)["choices"][0]
+            answer = (choice["message"]["content"] or "").strip()
+            is_cut_off = choice.get("finish_reason") == "length"
     except urllib.error.HTTPError as error:  # for example 404: Ollama does not have the model
         raise ModelError(f"The language model server refused the request (status {error.code}).") from error
     except (OSError, http.client.HTTPException) as error:  # not reachable, timeout or cut off
         raise ModelError("The language model is not reachable. Start it, then ask again.") from error
     except (ValueError, LookupError, TypeError, AttributeError) as error:
         raise ModelError("The language model sent a reply that cannot be read. Ask again.") from error
+    if think and is_cut_off:  # the thoughts used up the tokens, so conditions may be missing at the end
+        raise ModelError("The language model thought for too long. Choose a quick answer or rephrase the question.")
     if not answer:
         raise ModelError("The language model sent an empty answer. Ask again or rephrase the question.")
     return answer
 
 
-def answer(question: str, programme: str | None = None) -> dict:
-    """Search, ask the model and return what the page shows."""
+def answer(question: str, programme: str | None = None, think: bool = False) -> dict:
+    """Search, ask the model and return what the page shows. Thinking first takes longer."""
     from export_prompts import SYSTEM, prompt_texts, user_message
 
     passages = find_passages(question, programme)
     texts = prompt_texts(passages)
     reply = ask_model([{"role": "system", "content": SYSTEM},
-                       {"role": "user", "content": user_message(question, texts)}])
+                       {"role": "user", "content": user_message(question, texts)}], think)
     return {**result(reply, [(chunk["id"], text) for chunk, text in zip(passages, texts)]),
             "searched": searched(question, programme)}

@@ -76,7 +76,9 @@ def test_refusal() -> None:
 def test_model_replies() -> None:
     assistant.LLM_URL = serve(FakeModel)
     FakeModel.reply = json.dumps({"choices": [{"message": {"content": " Ja [P1]. "}}]}).encode()
-    assert assistant.ask_model([]) == "Ja [P1]."
+    assert assistant.ask_model([]) == assistant.ask_model([], think=True) == "Ja [P1]."
+    FakeModel.reply = json.dumps({"choices": [{"message": {"content": "Ja, a"}, "finish_reason": "length"}]}).encode()
+    assert assistant.ask_model([]) == "Ja, a" and fails(assistant.ask_model, [], True)
     for FakeModel.reply in (b"<html>", b"{}", b'{"choices": [{"message": {"content": ""}}]}'):
         assert fails(assistant.ask_model, [])
     assistant.LLM_URL = "http://127.0.0.1:9"  # nobody listens there
@@ -94,7 +96,8 @@ def test_server() -> None:
     for reply in recorded.values():  # the page fades what was not searched, so no passage may come from there
         assert {view["doc"] for view in reply["passages"]} <= set(reply["searched"])
     for bad in ({"question": "?"}, {"question": " "}, {"question": "x" * 501}, {"programme": ""}, [],
-                {"question": question, "programme": "B.Sc. Astrologie"}, {"question": question, "programme": ["x"]}):
+                {"question": question, "programme": "B.Sc. Astrologie"}, {"question": question, "programme": ["x"]},
+                {"question": question, "think": "yes"}):
         assert post(address, bad)[0] == 400, bad
 
 
