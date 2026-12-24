@@ -77,9 +77,8 @@ def complete(questions: list[dict], ranks: list[dict]) -> np.ndarray:
     return np.array([bool(r) and ev.recall(q, r, 5) == 1 for q, r in zip(questions, ranks)])
 
 
-def compare(run: tuple[str, str], questions: list[dict], ranks: dict[tuple, list[dict]]) -> None:
-    """Print on how many dev questions a run finds all passages where bge-m3 does not, and the other way round."""
-    baseline = "bge-m3+r" if run[0].endswith("+r") else "bge-m3"
+def compare(run: tuple[str, str], baseline: str, questions: list[dict], ranks: dict[tuple, list[dict]]) -> None:
+    """Print on how many dev questions a run finds all passages where the baseline does not, and the other way round."""
     dev = np.array([q["split"] == "dev" for q in questions])
     new, old = (complete(questions, ranks[r])[dev] for r in (run, (baseline, run[1])))
     better, worse = int((new & ~old).sum()), int((old & ~new).sum())
@@ -114,9 +113,13 @@ def report() -> None:
     for (name, scope), scores in runs.items():
         ev.report(f"{name:14}", scope, questions, ranks[name, scope], scores.max(axis=1))
     print("\nAll@5 on the dev questions")
-    for run in runs:
-        if not run[0].startswith("bge-m3"):
-            compare(run, questions, ranks)
+    for name, scope in runs:
+        if name.startswith("bge-m3"):
+            continue
+        if not name.endswith("+r"):
+            compare((name, scope), "bge-m3", questions, ranks)
+        if scope == "guessed":  # the assistant uses bge-m3 with the reranker
+            compare((name, scope), "bge-m3+r", questions, ranks)
     for name in MODELS:
         if (path := SCORES / f"cost_{name}.json").exists():
             print(name, path.read_text())

@@ -218,3 +218,40 @@ Not tried yet: dropping linked amendments first when cutting to 6 passages. All 
 
 Files in `eval/variants/`: `colab_<n>.jsonl` are the prompts, `answers_<n>_<model>.jsonl` the answers and
 `verdicts_<n>.jsonl` the verdicts, where <n> is the number of prompts of the run.
+
+## Step 11: newer embedding models
+
+Three models from the German retrieval leaderboard (RTEB German) and its neighbourhood, on the passages of step 7 and a
+Colab L4 (`notebooks/compare_embeddings.ipynb`). topk-embed-v1-small keeps one vector per token, the others one per text.
+Chunks searched: guessed. Seconds and memory are rough; the memory includes encoding the passages.
+
+| System | dev Hit@1 | dev All@5 | dev MRR | test Hit@1 | test All@5 | test MRR | All@5 en | All@5 de | ms per question | GPU GB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bge-m3 | 0.58 | 0.81 | 0.72 | 0.51 | 0.86 | 0.68 | 0.75 | 0.94 | – | – |
+| bge-m3 + reranker | 0.62 | 0.86 | 0.75 | 0.47 | 0.92 | 0.67 | 0.84 | 0.94 | – | – |
+| topk-embed-v1-small | 0.65 | 0.91 | 0.80 | 0.57 | 0.96 | 0.75 | 0.93 | 0.92 | 135 | 6.3 |
+| topk-embed-v1-small + reranker | 0.62 | 0.87 | 0.77 | 0.51 | 0.98 | 0.72 | 0.89 | 0.92 | | |
+| Nemotron-3-Embed-8B | 0.61 | 0.88 | 0.77 | 0.63 | 0.94 | 0.79 | 0.89 | 0.92 | 76 | 16.6 |
+| Nemotron-3-Embed-8B + reranker | 0.63 | 0.88 | 0.77 | 0.49 | 0.96 | 0.71 | 0.89 | 0.92 | | |
+| Nemotron-3-Embed-1B | 0.58 | 0.87 | 0.75 | 0.55 | 0.86 | 0.71 | 0.84 | 0.90 | 24 | 2.6 |
+| Nemotron-3-Embed-1B + reranker | 0.63 | 0.88 | 0.77 | 0.49 | 0.98 | 0.71 | 0.90 | 0.92 | | |
+
+Dev questions with all needed passages in the top 5, "better" only with the new model, "worse" only with the old system:
+
+| New model | against bge-m3 | against bge-m3 + reranker (the assistant) |
+|---|---|---|
+| topk-embed-v1-small | 13 better, 1 worse, p < 0.01 | 7 better, 1 worse, p = 0.07 |
+| Nemotron-3-Embed-8B | 10 better, 1 worse, p = 0.01 | 5 better, 2 worse, p = 0.45 |
+| Nemotron-3-Embed-1B | 8 better, 1 worse, p = 0.04 | 3 better, 2 worse, p = 1.00 |
+
+As a search on their own, all three are better than bge-m3, and the gain is in the English questions. The reranker already
+makes up for most of it, and it makes topk worse on dev.
+
+Kept: bge-m3 with the reranker. The rule set before the run was p < 0.05 and room next to Gemma 4 26B on the same GPU.
+topk without the reranker comes closest, but misses the first condition; the second was not measured. It also needs a GPU,
+while bge-m3 runs without one. The comparison of a new model without the reranker against the assistant was added after the
+first results were seen.
+
+What topk could gain in answers: of the 7 dev questions where only it finds everything, Gemma 4 26B already answers 2
+correctly with the present search, 4 partly, and refuses 1. That is at most 5 of 113 questions, and the answers with topk
+were not measured. It is the first candidate if the search is changed.

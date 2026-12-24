@@ -64,7 +64,14 @@ questions; the 70 `test` questions are only reported.
 | Search | dev | test |
 |---|---|---|
 | bge-m3 | 0.81 | 0.86 |
-| bge-m3 and reranker | 0.86 | 0.92 |
+| **bge-m3 and reranker** | **0.86** | **0.92** |
+| topk-embed-v1-small | 0.91 | 0.96 |
+| Nemotron-3-Embed-8B | 0.88 | 0.94 |
+| Nemotron-3-Embed-1B | 0.87 | 0.86 |
+
+The last three are newer models, measured without the reranker. All of them beat bge-m3 alone, mostly on English questions
+about the German text. None is clearly better than bge-m3 with the reranker on dev (topk: 7 questions better, 1 worse,
+p = 0.07), so the assistant keeps it. It also runs without a GPU.
 
 **Answering**: four models with the same prompts, 4-bit, on a Colab L4. Another model (Gemini) graded the answers against
 a reference answer without seeing the model names. The last column needs no judge.
