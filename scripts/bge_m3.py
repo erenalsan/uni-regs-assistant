@@ -1,4 +1,4 @@
-"""Turn texts into vectors with the embedding model BAAI/bge-m3, on the CPU.
+"""Turn texts into vectors with the embedding model BAAI/bge-m3, on the GPU if there is one.
 
 The model gives two kinds of vectors in one pass:
     dense    1024 numbers for the meaning of the whole text
@@ -6,6 +6,7 @@ The model gives two kinds of vectors in one pass:
 sentence-transformers only returns the dense one, so this file runs the model directly.
 """
 
+import functools
 import hashlib
 from pathlib import Path
 
@@ -28,29 +29,40 @@ def token_weights(token_ids: list[int], weights: list[float], special_ids: set[i
     return lexical
 
 
-def encode_new(texts: list[str]) -> list[Encoded]:
-    """Run the model on texts that are not in the cache yet."""
+@functools.cache
+def load_model() -> tuple:
+    """(tokenizer, model, lexical layer), loaded once."""
     # imported here because loading torch takes seconds and is not needed when everything is cached
     import torch
     from huggingface_hub import hf_hub_download
     from transformers import AutoModel, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModel.from_pretrained(MODEL_ID).eval()
+    model = AutoModel.from_pretrained(MODEL_ID).eval().to("cuda" if torch.cuda.is_available() else "cpu")
     # the small extra layer that turns the model output into one weight per token
-    head = torch.load(hf_hub_download(MODEL_ID, "sparse_linear.pt"), map_location="cpu", weights_only=True)
+    head = torch.load(hf_hub_download(MODEL_ID, "sparse_linear.pt"), map_location=model.device, weights_only=True)
+    return tokenizer, model, head
+
+
+def encode_new(texts: list[str]) -> list[Encoded]:
+    """Run the model on texts that are not in the cache yet."""
+    import torch
+
+    tokenizer, model, head = load_model()
 
     encoded: dict[int, Encoded] = {}  # position in texts -> vectors
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # similar lengths together: less padding
     for start in range(0, len(order), BATCH):
         rows = order[start:start + BATCH]
-        batch = tokenizer([texts[i] for i in rows], padding=True, truncation=True, max_length=8192, return_tensors="pt")
+        batch = tokenizer([texts[i] for i in rows], padding=True, truncation=True, max_length=8192,
+                          return_tensors="pt").to(model.device)
         with torch.inference_mode():
             hidden = model(**batch).last_hidden_state  # texts x tokens x 1024
             weights = torch.relu(hidden @ head["weight"].float().T + head["bias"].float()).squeeze(-1)
             dense = torch.nn.functional.normalize(hidden[:, 0], dim=-1)  # the first token stands for the whole text
         for i, vector, ids, text_weights in zip(rows, dense, batch["input_ids"], weights):
-            encoded[i] = vector.numpy(), token_weights(ids.tolist(), text_weights.tolist(), set(tokenizer.all_special_ids))
+            lexical = token_weights(ids.tolist(), text_weights.tolist(), set(tokenizer.all_special_ids))
+            encoded[i] = vector.cpu().numpy(), lexical
     return [encoded[i] for i in range(len(texts))]
 
 

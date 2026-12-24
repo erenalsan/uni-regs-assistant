@@ -1,0 +1,385 @@
+/* Barlow is the assistant speaking, Source Serif is the regulation. Yellow marks only what an answer cites. */
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-400.woff2); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/barlow-600.woff2); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 400; src: url(fonts/source-serif-400.woff2); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 600; src: url(fonts/source-serif-600.woff2); font-display: swap; }
+
+/* The page is an office: a wall in the orange of the university, a shelf with one binder per document, a clerk
+   behind the counter and a desk with the opened page. The colours are those of uni-passau.de, some a little darker. */
+:root {
+  --paper: #ffffff;
+  --desk: #f1f1f1;
+  --edge: #c9c8c8;
+  --ink: #343434;
+  --quiet: #5c5c5c;
+  --wall: #fd8900;
+  --link: #005ba1;
+  --marker: #ffe24d;
+  --side: clamp(1rem, 4vw, 3.5rem);
+}
+
+/* One binder colour per regulation; its amendments and its tabs have the same. */
+[data-group="0"] { --binder: #666666; }
+[data-group="1"] { --binder: #343434; }
+[data-group="2"] { --binder: #702785; }
+[data-group="3"] { --binder: #005ba1; }
+[data-group="4"] { --binder: #006039; }
+[data-group="5"] { --binder: #990000; }
+[data-group="6"] { --binder: #437f22; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 Barlow, sans-serif;
+}
+
+#wall { display: flex; flex-direction: column; flex: 1; background: var(--wall); }
+/* After the first question the question bar stays in view. It can only stick to the page if #wall is no box. */
+.asked #wall { display: contents; }
+.asked :is(header, form, nav) { background: var(--wall); }
+.asked form { position: sticky; top: 0; }
+header, form, #examples, #office, #caption, main, footer {
+  width: 100%;
+  padding-inline: max(var(--side), calc((100% - 80rem) / 2)); /* backgrounds go to the edge, content does not */
+}
+header { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: baseline; padding-top: 1.5rem; }
+h1 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 600; }
+header p { margin: 0; }
+footer { padding-block: 1.25rem; color: var(--quiet); font-size: 1rem; }
+footer p { max-width: 48rem; margin: 0; }
+.asked footer { margin-top: 3rem; }
+
+/* The form reads as one sentence and is the largest thing on the page. */
+form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 0; align-items: end; padding-top: clamp(1.5rem, 6vh, 4rem); }
+.sentence { margin: 0 0 1rem; font-size: clamp(1.625rem, 4.2vw, 3.25rem); line-height: 1.25; letter-spacing: -.01em; }
+.asked form { padding-block: .875rem .75rem; }
+.asked .sentence { margin-bottom: .625rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+select, input, button { font: inherit; color: inherit; border-radius: 0; }
+.sentence select {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  field-sizing: content;
+}
+.sentence select:disabled { opacity: 1; color: inherit; cursor: progress; }
+option { background: var(--paper); color: var(--ink); font-size: 1rem; }
+#question {
+  display: block;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: .875rem 1rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.375rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+::placeholder { color: var(--quiet); opacity: 1; }
+#ask {
+  height: 3.75rem;
+  padding: 0 2rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#ask:hover { background: #000; }
+#ask:disabled { background: var(--quiet); cursor: progress; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+#question:focus-visible { outline-offset: -3px; }
+article:focus-visible { outline: none; }
+
+/* The suggestions are a speech bubble at the field: things students ask. */
+#field { position: relative; }
+#bubble {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + .875rem);
+  left: 0;
+  width: min(100%, 50rem);
+  padding: .5rem;
+  border-radius: .875rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 .5rem 1.75rem rgb(0 0 0 / .3);
+  transform-origin: 2.25rem -.875rem;
+  animation: speak .28s cubic-bezier(.3, 1.4, .5, 1);
+}
+/* its pointer */
+#bubble::before {
+  content: "";
+  position: absolute;
+  top: -.8125rem;
+  left: 1.5rem;
+  width: 1.5rem;
+  height: .875rem;
+  background: var(--paper);
+  clip-path: polygon(0 100%, 30% 0, 100% 100%);
+}
+@keyframes speak { from { opacity: 0; transform: scale(.85); } }
+#suggestions { max-height: 55vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+#suggestions li {
+  display: flex;
+  gap: .25rem 1.25rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: .5rem .75rem .5rem 1.625rem;
+  border-radius: .5rem;
+  /* a small binder in the colour of the programme */
+  background: linear-gradient(var(--binder), var(--binder)) no-repeat .75rem 50% / .3125rem calc(100% - 1rem);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-size .2s;
+}
+#suggestions li[aria-selected="true"] { background-color: var(--desk); background-size: .5rem calc(100% - .5rem); }
+#suggestions small { flex: none; color: var(--quiet); font-size: .9375rem; }
+#no-match { margin: 0; padding: .5rem .75rem; }
+
+#examples ul { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.asked #examples { display: none; }
+#examples button, .link {
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.link { color: var(--link); }
+#examples button:hover, .link:hover { text-decoration-thickness: 2px; }
+
+/* The shelf. Its padding at the top is the room into which binders are pulled out. */
+nav { margin-top: auto; }
+.asked nav { margin-top: 0; }
+#office { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: end; }
+#shelf {
+  position: relative;
+  --height: clamp(11rem, 34vh, 19rem);
+  --pull: 2.75rem;
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: calc(var(--height) + var(--pull) + .5rem);
+  padding-top: calc(var(--pull) + .5rem);
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.asked #shelf { --height: 10rem; --pull: 1.5rem; }
+.binder {
+  position: relative;
+  display: flex;
+  flex: 5 0 3.25rem;
+  justify-content: center;
+  height: 100%;
+  padding-top: .75rem;
+  /* the darker edges are the folds of the cardboard */
+  background: linear-gradient(90deg, rgb(0 0 0 / .22) 5px, transparent 5px calc(100% - 3px), rgb(255 255 255 / .16) 0) var(--binder);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .3s;
+}
+.binder.thin { flex: 2 0 1.875rem; height: 90%; }
+.binder:not([data-group="0"], .thin) { margin-left: .5rem; }
+.spine {
+  width: calc(100% - 1.125rem);
+  height: calc(100% - 3.5rem);
+  overflow: hidden;
+  padding: .625rem 0;
+  background: var(--paper);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.thin .spine { width: calc(100% - .75rem); font-size: .8125rem; font-weight: 400; }
+/* the finger hole */
+.binder::after {
+  content: "";
+  position: absolute;
+  bottom: .75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid #c6d0d2;
+  border-radius: 50%;
+  background: #1c1c1c;
+}
+.thin::after { width: .875rem; height: .875rem; border-width: 2px; }
+.asked .spine { height: calc(100% - 3rem); padding-block: .375rem; font-size: .75rem; }
+.asked .thin .spine { font-size: .6875rem; }
+.binder:hover, .binder:focus-visible { transform: translateY(calc(var(--pull) * -.35)); }
+.binder.out:not(.read, .cited) { opacity: .28; }
+.binder:is(.read, .hint) { transform: translateY(calc(var(--pull) * -.35)); }
+.binder.cited { transform: translateY(calc(var(--pull) * -1)); }
+/* the binder continues below, so that no gap opens under it when it moves up */
+.binder { box-shadow: 0 var(--pull) 0 var(--binder); }
+/* a marker flag on the binders the answer cites */
+.binder.cited::before { content: ""; position: absolute; top: -.5rem; right: 18%; width: .75rem; height: 1.5rem; background: var(--marker); z-index: 1; transform-origin: bottom; animation: flag .3s .35s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+@keyframes flag { from { transform: scaleY(0); } }
+/* once, when the page opens: the binders are put on the shelf */
+.arriving .binder { animation: arrive .5s calc(var(--place) * 35ms) cubic-bezier(.3, 1.2, .5, 1) backwards; }
+@keyframes arrive { from { opacity: 0; transform: translateY(calc(var(--pull) * -1.1)); } }
+.searching .binder:not(.out) { /* the hand goes along the shelf */ animation: search 1.6s ease-in-out infinite; }
+.searching .binder:nth-child(4n + 2) { animation-delay: .2s; }
+.searching .binder:nth-child(4n + 3) { animation-delay: .4s; }
+.searching .binder:nth-child(4n) { animation-delay: .6s; }
+@keyframes search { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(calc(var(--pull) * -.5)); } }
+#caption { position: relative; margin-block: 0; padding-block: .625rem; background: var(--ink); color: var(--paper); font-size: 1rem; }
+
+/* The first question: bar and shelf move to their new places instead of jumping. */
+form { position: relative; z-index: 2; view-transition-name: question-bar; } /* above the shelf, for the bubble */
+nav { view-transition-name: shelf; }
+.asked nav { box-shadow: 0 -4rem 0 var(--wall); } /* no gap below the bar while both move */
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, .8, .3, 1); }
+::view-transition-group(question-bar) { z-index: 1; }
+/* only the new picture moves, a cross-fade would show every word twice */
+::view-transition-old(question-bar), ::view-transition-old(shelf) { display: none; }
+::view-transition-new(question-bar), ::view-transition-new(shelf) { animation: none; }
+
+#status { margin: 0; }
+/* the clerk says it: a speech bubble below the counter that points up to the clerk */
+#status:not(:empty) {
+  position: relative;
+  width: fit-content;
+  margin: 1.5rem 0 0 auto;
+  padding: .75rem 1.25rem;
+  border-radius: .875rem;
+  background: var(--paper);
+  font-size: 1.25rem;
+}
+#status:not(:empty)::before {
+  content: "";
+  position: absolute;
+  top: -.8125rem;
+  right: 3.5rem;
+  width: 1.5rem;
+  height: .875rem;
+  background: var(--paper);
+  clip-path: polygon(0 100%, 70% 0, 100% 100%);
+}
+#status.error { font-weight: 600; }
+
+/* The clerk. Every mood is a pose, so it also works without motion. */
+#clerk { display: block; height: clamp(9rem, 30vh, 16rem); overflow: visible; }
+.asked #clerk { height: 10.5rem; }
+#clerk .fur { fill: #8a8a8c; }
+#clerk .light, .thought { fill: var(--paper); }
+#clerk .dark, .thought text { fill: var(--ink); }
+#clerk .jumper { fill: var(--link); }
+#clerk .mark { fill: var(--marker); }
+#clerk .sleeve { fill: none; stroke: #004a83; stroke-width: 26; stroke-linecap: round; }
+#clerk .line, .glasses { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+#clerk .glasses { fill: var(--paper); }
+.thought text { font-size: 26px; font-weight: 600; text-anchor: middle; }
+.thought text:not(:last-child) { opacity: 0; }
+#clerk :is(.head, .ear, .eyes, .brows) { transition: transform .3s; }
+.head { transform-origin: 175px 160px; }
+.ear.left { transform-origin: 145px 70px; }
+.ear.right { transform-origin: 205px 70px; }
+.eyes { transform-origin: 175px 92px; animation: blink 5s infinite; }
+@keyframes blink { 0%, 96%, 100% { scale: 1; } 98% { scale: 1 .1; } }
+#clerk:not([data-mood="thinking"]) :is(.thought, .chin),
+#clerk:not([data-mood="found"]) :is(.page, .glad),
+#clerk:not([data-mood="sorry"]) .flat,
+[data-mood="thinking"] .left-paw, [data-mood="found"] :is(.left-paw, .eyes), [data-mood="sorry"] .smile { display: none; }
+[data-mood="thinking"] .head { transform: rotate(-5deg); }
+[data-mood="thinking"] .eyes { transform: translate(-5px, -6px); animation: ponder 2.8s ease-in-out infinite; }
+[data-mood="thinking"] .brows { transform: translateY(-5px); }
+[data-mood="thinking"] .ear.right { animation: twitch 2.8s infinite; }
+[data-mood="thinking"] .thought text { animation: leaf 1.6s infinite; } /* the delays are negative: each number has its own quarter */
+.thought text:nth-of-type(2) { animation-delay: -1.2s !important; }
+.thought text:nth-of-type(3) { animation-delay: -.8s !important; }
+.thought text:nth-of-type(4) { animation-delay: -.4s !important; }
+[data-mood="found"] .page { animation: hand-over .4s cubic-bezier(.3, 1.4, .5, 1); }
+[data-mood="sorry"] .ear.left { transform: rotate(-38deg); }
+[data-mood="sorry"] .ear.right { transform: rotate(38deg); }
+[data-mood="sorry"] .head { transform: translateY(5px); }
+@keyframes ponder { 0%, 40%, 100% { transform: translate(-5px, -6px); } 50%, 90% { transform: translate(5px, -6px); } }
+@keyframes twitch { 0%, 84%, 92%, 100% { transform: none; } 88%, 96% { transform: rotate(9deg); } }
+@keyframes leaf { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes hand-over { from { transform: translateY(70px); } }
+
+#result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3.5rem; margin-top: 2rem; }
+#answer h2 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.25; font-weight: 600; }
+#answer-text { max-width: 36rem; font-size: 1.25rem; }
+#answer-text p, #answer-text ul, #answer-text ol { margin: 0 0 .75rem; }
+#answer-text ul, #answer-text ol { padding-left: 1.25rem; }
+.cite { padding: 0; font-size: .9em; font-weight: 600; }
+.cite[aria-current="true"] { background: var(--marker); color: var(--ink); }
+#uncited { margin-top: 1.5rem; color: var(--quiet); font-size: 1rem; }
+#uncited .link { margin-right: 1rem; }
+
+/* Register tabs on a folder: one per cited passage. */
+#source { align-self: start; min-width: 0; scroll-margin-top: 11rem; }
+#tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
+#tabs button {
+  padding: .375rem .75rem;
+  border: 0;
+  background: var(--binder);
+  color: var(--paper);
+  font-size: 1rem;
+  cursor: pointer;
+}
+#tabs button:hover { background: var(--ink); }
+#tabs button[aria-current="true"] { background: var(--paper); color: var(--ink); font-weight: 600; }
+#passage {
+  padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 1.75rem;
+  background: var(--paper);
+  font: 400 1.0625rem/1.6 "Source Serif", serif;
+  overflow-wrap: anywhere;
+}
+#passage h3 { margin: 0 0 .25rem; font-size: 1.25rem; line-height: 1.3; }
+.origin { margin: 0 0 1.25rem; font: 400 1rem/1.4 Barlow, sans-serif; color: var(--quiet); }
+.origin a { color: var(--link); }
+.rule { padding-left: calc(1rem + 6px); }
+.rule p { margin: 0 0 .5rem; }
+.rule.cited {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 6px 100%;
+  animation: stroke .6s .2s ease-out backwards;
+}
+@keyframes stroke { from { background-size: 6px 0; } }
+.rule sup { margin-right: .15em; font-size: .7em; line-height: 0; color: var(--quiet); }
+.marked {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 100% 100%;
+  animation: mark .4s calc(.2s + var(--place, 0) * .25s) ease-out backwards;
+}
+@keyframes mark { from { background-size: 0 100%; } }
+.scroll { overflow-x: auto; margin: 0 0 .75rem; }
+table { border-collapse: collapse; font: 400 .9375rem/1.4 Barlow, sans-serif; overflow-wrap: normal; }
+th, td { padding: .375rem .625rem; border: 1px solid var(--edge); text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+.quotes { margin-top: 1.25rem; font-size: .9375rem; color: var(--quiet); }
+.quotes summary { font-family: Barlow, sans-serif; color: var(--link); cursor: pointer; }
+.quotes p { margin: .5rem 0 0; }
+
+@media (max-width: 56rem) {
+  #result { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 36rem) {
+  #bubble { width: calc(100vw - 2 * var(--side)); }
+  #suggestions li { flex-direction: column; }
+  #office { gap: .5rem; }
+  #clerk, .asked #clerk { height: 7.5rem; }
+  #ask { padding: 0 1rem; } /* stays beside the field, below it the bubble would cover it */
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

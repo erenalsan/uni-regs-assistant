@@ -22,6 +22,7 @@ PROGRAMMES = [
     (INFORMATIK, "bachelor", "B.Sc. Informatik"),
     (MATHEMATICS, "master", "M.Sc. Mathematics"),
 ]
+LEVELS = {programme: level for _, level, programme in PROGRAMMES}
 # These names exist at one level only, so the question need not mention "Master" or "Bachelor".
 # Mathematics is missing here because there is a bachelor too, although its regulations are not among our documents.
 UNIQUE = {"M.Sc. Artificial Intelligence Engineering", "B.Sc. Internet Computing"}
@@ -45,9 +46,9 @@ def guess(question: str) -> tuple[str | None, str | None]:
     return None, levels.pop()
 
 
-def in_scope(question: str, chunk: dict) -> bool:
-    """Whether the chunk can apply to the programme or level the question names."""
-    programme, level = guess(question)
+def in_scope(question: str, chunk: dict, chosen: str | None = None) -> bool:
+    """Whether the chunk can apply to the chosen programme, or else to the programme or level the question names."""
+    programme, level = (chosen, LEVELS[chosen]) if chosen else guess(question)
     if programme:
         return chunk["programme"] in (programme, f"FIM (all {level} programmes)")
     return level in (None, chunk["level"])
@@ -61,6 +62,9 @@ def self_check() -> None:
     assert guess("How long is the thesis in AI Engineering?")[0] == "M.Sc. Artificial Intelligence Engineering"
     assert guess("Kann ich vom Bachelor Internet Computing in den Master Informatik wechseln?") == (None, None)
     assert guess("Wie lange dauert die Bachelorarbeit?") == (None, "bachelor")
+    general = {"programme": "FIM (all master programmes)", "level": "master"}
+    assert in_scope("Wie lange dauert die Bachelorarbeit?", general, "M.Sc. Informatik")
+    assert not in_scope("Wie lange dauert die Arbeit?", general, "B.Sc. Informatik")
 
 
 if __name__ == "__main__":
