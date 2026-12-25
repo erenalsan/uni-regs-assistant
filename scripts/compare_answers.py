@@ -8,7 +8,9 @@
 Usage (from the project root):
     python scripts/compare_answers.py search   find the passages; before the language model needs the GPU
     python scripts/compare_answers.py ask      answer; finished answers are kept, so it can be started again
-Writes prompts_options.jsonl and answers_options.jsonl to eval/variants/. The answers are graded afterwards.
+With "test" at the end, both use the test questions and only the ways that were kept: today and programme.
+Writes prompts_options.jsonl and answers_options.jsonl (or prompts_test.jsonl and answers_test.jsonl) to eval/variants/.
+The answers are graded afterwards.
 """
 
 import json
@@ -21,9 +23,11 @@ from export_prompts import SYSTEM, prompt_texts, user_message
 sys.path.insert(0, str(ROOT / "src"))
 import assistant  # noqa: E402  the code of the page is what gets measured
 
-PROMPTS = ROOT / "eval" / "variants" / "prompts_options.jsonl"
-ANSWERS = ROOT / "eval" / "variants" / "answers_options.jsonl"
-WAYS = ["today", "programme", "thorough", "checked"]  # "checked" needs the answer of "programme"
+SPLIT = "test" if sys.argv[2:] == ["test"] else "dev"
+NAME = "test" if SPLIT == "test" else "options"
+PROMPTS = ROOT / "eval" / "variants" / f"prompts_{NAME}.jsonl"
+ANSWERS = ROOT / "eval" / "variants" / f"answers_{NAME}.jsonl"
+WAYS = ["today", "programme"] + (["thorough", "checked"] if SPLIT == "dev" else [])  # "checked" needs "programme"
 CHECK = """That was a draft. Check it against the passages, one statement after the other:
 - Correct or delete what the passages do not say, and conditions that are applied to the wrong students.
 - Add a condition, deadline or exception only if the question asks for it or the student would act wrongly without it.
@@ -36,7 +40,7 @@ def search() -> None:
     """Write two prompts per question: with the guessed and with the chosen programme."""
     rows = []
     for question in read_jsonl(QUESTIONS):
-        if question["split"] != "dev":
+        if question["split"] != SPLIT:
             continue
         for scope, programme in (("today", None), ("programme", question["programme"])):
             passages = assistant.find_passages(question["question"], programme)
@@ -84,6 +88,6 @@ def ask() -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["search"], ["ask"]):
+    if sys.argv[1:2] not in (["search"], ["ask"]) or sys.argv[2:] not in ([], ["test"]):
         sys.exit(__doc__)
     search() if sys.argv[1] == "search" else ask()
