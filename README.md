@@ -28,9 +28,15 @@ python src/app.py --recorded
 
 Then open http://127.0.0.1:8000.
 
-**With your own questions.** Open [notebooks/demo.ipynb](notebooks/demo.ipynb) in Google Colab with an L4 GPU and run all
-cells. The notebook downloads the regulations and about 20 GB of models, starts the page and prints a temporary public
-link.
+**With your own questions.** Open [notebooks/demo.ipynb](notebooks/demo.ipynb) in Google Colab, choose a GPU and run all
+cells. The notebook downloads the regulations and the models, starts the page and prints a temporary public link.
+
+| GPU | Language model | Download |
+|---|---|---|
+| T4, free | Gemma 4 12B | about 12 GB |
+| L4, needs compute units | Gemma 4 26B, fewer wrong answers | about 20 GB |
+
+The answer appears while it is being written.
 
 ## How it works
 
@@ -94,7 +100,9 @@ programme chosen by the student, 0.71 when the model thinks first and 0.73 when 
 takes about ten times as long and gave no answer to 11 of 113 questions.
 
 **On a free GPU.** Gemma 4 12B also fits on the free T4 of Colab. On dev it is correct as often as 26B (0.74), but wrong
-twice as often (0.11 instead of 0.05). E4B reaches 0.59 there. The whole page with 12B was not tried on a T4 yet.
+twice as often (0.11 instead of 0.05). E4B reaches 0.59 there. The whole page runs on a T4, with the search models and 12B
+in 12.9 of its 15.4 GB. In a short test, the first question took 38 seconds, because the search models were still loading.
+A new question after that took 17 seconds with a long answer, and one whose search was already saved took 5.
 
 **Why Colab?** The language models were compared on Colab, because my laptop has no dedicated GPU. On the laptop, 26B took
 about two minutes per answer with the long prompts. The smaller E4B took about one minute, and about half a minute with
@@ -113,11 +121,12 @@ All steps, including what did not help, are in [eval/results.md](eval/results.md
 
 ## Run it on your own computer
 
-You need Python, LibreOffice (for the DOCX files) and [Ollama](https://ollama.com). The preparation was
-tested on Linux and on Colab, not yet on Windows, and the whole page with the smaller model was not tried locally yet.
+You need Python, LibreOffice (one regulation is a `.doc` file) and [Ollama](https://ollama.com). The preparation was
+tested on Linux and on Colab, on Windows only with the PDF files. The whole page with the smaller model was not tried
+locally yet.
 
 ```sh
-pip install torch transformers sentencepiece pymupdf
+pip install -r requirements.txt
 python scripts/download.py      # the regulations from the university's website
 python scripts/extract.py       # their text
 python scripts/chunk.py         # the passages
@@ -135,14 +144,22 @@ LLM_MODEL=gemma4:e4b-it-qat python src/app.py
 `LLM_URL` sets another server; the default is Ollama on this computer. `python src/test_app.py` runs the tests of the page
 and needs no model.
 
+## Documentation
+
+- [Architecture](docs/architecture.md): the path of a question, the files, the server and the reasons behind the design
+- [Data](docs/data.md): how the regulations become passages, and how to add a document
+- [Evaluation](docs/evaluation.md): the questions, the metrics and how to measure again
+- [Development](docs/development.md): setup, checks, conventions and common problems
+
 ## What is where
 
 | Path | Content |
 |---|---|
+| [docs/](docs) | the documentation |
 | [src/](src) | the assistant, its server and the web page |
-| [scripts/](scripts) | download, text extraction, passages, search, reranker, evaluation |
+| [scripts/](scripts) | download, text extraction, passages, search, prompt, evaluation |
 | [eval/](eval) | questions, answers, verdicts and results |
-| [notebooks/](notebooks) | the Colab demo and the comparison of the models |
+| [notebooks/](notebooks) | the Colab demo and the comparisons of the models |
 | [metadata.csv](metadata.csv) | the 20 documents with programme, date and source |
 
 The cat on the shelf is Kadu. When he walks, he is a 3D double. The body is
@@ -150,3 +167,8 @@ The cat on the shelf is Kadu. When he walks, he is a 3D double. The body is
 with a new coat and new steps. The steps follow a real cat, traced from a video by
 [Bishop, Pai and Schmitt (2008)](https://doi.org/10.1371/journal.pone.0003808), CC BY 2.5. The page uses the fonts
 Barlow and Source Serif 4 under the SIL Open Font License.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the fonts and the 3D model of the cat, which keep the
+licences named above, or the texts of the regulations, which come from the University of Passau.
