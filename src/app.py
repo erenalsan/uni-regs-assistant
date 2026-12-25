@@ -131,11 +131,15 @@ class Handler(SimpleHTTPRequestHandler):
         return self.recorded[question]
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 refuses connections when a browser loads all files of the page at once
+
+
 def main() -> None:
     recorded = recorded_answers() if "--recorded" in sys.argv else None
     if recorded is None:
         assistant.load_chunks()  # fail now, not at the first question
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), partial(Handler, recorded=recorded))
+    server = Server(("127.0.0.1", PORT), partial(Handler, recorded=recorded))
     print(f"http://127.0.0.1:{PORT}" + (f" ({len(recorded)} recorded answers)" if recorded else ""), flush=True)
     server.serve_forever()
 

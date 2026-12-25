@@ -4,8 +4,9 @@ import json
 import threading
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 
 import app
 import assistant
@@ -30,7 +31,7 @@ class FakeModel(BaseHTTPRequestHandler):
 
 def serve(handler) -> str:
     """Start a server on a free port and return its address."""
-    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = app.Server(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{server.server_port}"
 
@@ -98,6 +99,14 @@ def test_server() -> None:
     for bad in ({"question": "?"}, {"question": " "}, {"question": "x" * 501}, {"programme": ""}, [],
                 {"question": question, "programme": "B.Sc. Astrologie"}, {"question": question, "programme": ["x"]}):
         assert post(address, bad)[0] == 400, bad
+
+
+def test_many_files() -> None:
+    """A browser loads the files of the page at the same time; none may be refused."""
+    address = serve(partial(app.Handler, recorded=None))
+    with ThreadPoolExecutor(60) as pool:
+        replies = pool.map(lambda _: urllib.request.urlopen(f"{address}/style.css").status, range(180))
+        assert set(replies) == {200}
 
 
 if __name__ == "__main__":

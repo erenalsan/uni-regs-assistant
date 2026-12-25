@@ -5,7 +5,7 @@ Mathematics (FIM) at the University of Passau. It searches the published regulat
 question and shows the passages the answer comes from, with the cited sentences marked. If the regulations do not answer
 the question, it should say so instead of guessing.
 
-![A question is asked, the clerk thinks, the cited binder comes out of the shelf and the cited sentences are marked](docs/demo.gif)
+![A question is asked, the cat walks along the shelf to the cited binder, and the cited sentences are marked](docs/demo.gif)
 
 The regulations are only published in German and spread over many documents: general rules per degree, one regulation per
 programme, and amendments that change single sentences of the others. The assistant covers 20 of them, for five
@@ -145,4 +145,8 @@ and needs no model.
 | [notebooks/](notebooks) | the Colab demo and the comparison of the models |
 | [metadata.csv](metadata.csv) | the 20 documents with programme, date and source |
 
-The clerk is Kadu, a ginger and white cat. The page uses the fonts Barlow and Source Serif 4 under the SIL Open Font License.
+The cat on the shelf is Kadu. When he walks, he is a 3D double. The body is
+[cat Walk](https://sketchfab.com/3d-models/cat-walk-fc6e597a81ce4dc291dcca6a9e6888ba) by Erina eka syaharani, CC BY 4.0,
+with a new coat and new steps. The steps follow a real cat, traced from a video by
+[Bishop, Pai and Schmitt (2008)](https://doi.org/10.1371/journal.pone.0003808), CC BY 2.5. The page uses the fonts
+Barlow and Source Serif 4 under the SIL Open Font License.

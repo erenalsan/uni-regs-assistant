@@ -38,54 +38,61 @@
 
   <nav aria-label="The searched documents">
     <div id="office">
-      <div id="shelf"></div>
-      <!-- The clerk: Kadu, a ginger and white cat with a tracker on the collar. data-mood: idle, thinking, found or sorry -->
-      <svg id="clerk" data-mood="idle" viewBox="0 0 260 220" aria-hidden="true">
-        <g class="thought">
-          <circle cx="105" cy="76" r="4.5"/><circle cx="96" cy="66" r="6"/>
-          <path d="M22 60a20 20 0 0 1-2-38 24 24 0 0 1 42-10 20 20 0 0 1 28 22 16 16 0 0 1-12 26z"/>
-          <text x="50" y="45">§ 3</text><text x="50" y="45">§ 8</text><text x="50" y="45">§ 14</text><text x="50" y="45">§ 5</text>
-        </g>
-        <g class="tail"><path class="limb rim" d="M222 212C250 210 258 190 247 168"/><path class="limb" d="M222 212C250 210 258 190 247 168"/><path class="stripe" d="M240 199L252 206M246 187L259 188"/></g>
-        <path class="fur edge" d="M114 220C112 184 128 150 175 150C222 150 238 184 236 220z"/>
-        <path class="stripe" d="M120 190C126 189 131 191 135 194M117 204C123 203 128 205 132 208M230 190C224 189 219 191 215 194M233 204C227 203 222 205 218 208"/>
-        <path class="light" d="M175 150C196 150 208 160 205 178C203 186 199 187 201 193C195 194 194 199 194 204C188 204 183 212 175 220C167 212 162 204 156 204C156 199 155 194 149 193C151 187 147 186 145 178C142 160 154 150 175 150z"/>
-        <path class="collar" d="M151 160Q175 177 199 160"/>
-        <rect class="dark" x="160" y="163" width="30" height="17" rx="5"/>
-        <g class="head">
-          <g class="ear left"><path class="fur edge" d="M121 90C116 66 117 43 124 24C138 29 153 40 163 55z"/><path class="skin" d="M127 68C124 55 125 44 128 36C137 40 145 47 151 56z"/><path class="hair" d="M149 59C143 56 138 50 136 43M142 62C136 58 133 52 131 46"/></g>
-          <g class="ear right"><path class="fur edge" d="M229 90C234 66 233 43 226 24C212 29 197 40 187 55z"/><path class="skin" d="M223 68C226 55 225 44 222 36C213 40 205 47 199 56z"/><path class="hair" d="M201 59C207 56 212 50 214 43M208 62C214 58 217 52 219 46"/></g>
-          <path class="fur edge" d="M175 51C192 49 211 55 221 72 C227 82 230 94 231 104 C233 109 237 112 241 114 C237 117 234 118 231 118 C233 123 235 127 237 130 C232 131 228 131 225 131 C217 147 198 158 175 158C152 158 133 147 125 131 C122 131 118 131 113 130 C115 127 117 123 119 118 C116 118 113 117 109 114 C113 112 117 109 119 104 C120 94 123 82 129 72 C139 55 158 49 175 51z"/>
-          <path class="cream" d="M184 90C188 76 208 74 217 88C220 100 212 108 202 106C192 104 185 100 184 90zM166 90C162 76 142 74 133 88C130 100 138 108 148 106C158 104 165 100 166 90z"/>
-          <path class="stripe" d="M175 55L175 67M185 55C185 62 183 67 180 71M165 55C165 62 167 67 170 71M196 58C196 65 193 70 189 74M154 58C154 65 157 70 161 74M207 65C207 70 205 74 202 77M143 65C143 70 145 74 148 77M219 92C224 93 227 92 230 91M131 92C126 93 123 92 120 91M218 102C224 105 229 105 232 104M132 102C126 105 121 105 118 104M216 113C221 117 226 118 230 118M134 113C129 117 124 118 120 118"/>
-          <path class="light" d="M175 70C178 84 181 96 186 103 C201 103 212 112 212 125 C212 142 195 156 175 156C155 156 138 142 138 125 C138 112 149 103 164 103 C169 96 172 84 175 70z"/>
-          <g class="eyes">
-            <path class="iris" d="M186 95C189 82 206 79 214 91C210 105 194 107 186 95zM164 95C161 82 144 79 136 91C140 105 156 107 164 95z"/>
-            <g class="pupils"><ellipse class="dark" cx="150" cy="94.5" rx="6" ry="8"/><ellipse class="dark" cx="200" cy="94.5" rx="6" ry="8"/><circle class="light" cx="152" cy="91" r="2"/><circle class="light" cx="202" cy="91" r="2"/></g>
-          </g>
-          <path class="line glad" d="M186 98C193 88 206 87 214 93M164 98C157 88 144 87 136 93"/>
-          <path class="skin" d="M166 112C170 109 180 109 184 112C184 117 179 121 175 123C171 121 166 117 166 112z"/><circle class="freckle" cx="170" cy="107" r="1.5"/>
-          <path class="line smile" d="M175 123L175 128C178 135 187 135 191 130M175 123L175 128C172 135 163 135 159 130"/>
-          <path class="line flat" d="M175 123L175 129M165 136Q175 129 185 136"/>
-          <path class="whiskers" d="M199 122C216 116 236 114 254 116M151 122C134 116 114 114 96 116M200 127C218 125 236 127 252 132M150 127C132 125 114 127 98 132M199 132C214 134 230 140 243 148M151 132C136 134 120 140 107 148"/>
-        </g>
-        <g class="page">
-          <path class="light" d="M66 126h46v62h-46z"/><path class="mark" d="M73 149h32v9h-32z"/>
-          <path class="line" d="M73 138h32M73 168h32M73 178h20"/>
-          <path class="limb rim" d="M130 216L108 197"/><path class="limb" d="M130 216L108 197"/><ellipse class="light" cx="103" cy="191" rx="14" ry="11"/><path class="toes" d="M98 187v7M106 187v7"/>
-        </g>
-        <g class="chin"><path class="limb rim" d="M126 218L146 172"/><path class="limb" d="M126 218L146 172"/><path class="light rim-dark" d="M136 169C131 157 140 149 151 149C162 149 168 155 165 163C162 171 142 178 136 169z"/><path class="toes" d="M149 153l1 7M157 153l0 7"/></g>
-        <g class="left-paw"><path class="light" d="M120 220C119 208 126 201 138 201C150 201 157 208 156 220z"/><path class="toes" d="M132 210v8M144 210v8"/></g>
-        <path class="light" d="M194 220C193 208 200 201 212 201C224 201 231 208 230 220z"/><path class="toes" d="M206 210v8M218 210v8"/>
-      </svg>
+      <div id="shelf">
+        <!-- Kadu, a ginger and white cat. Seated he is painted in layers, walking he is a strip of 12 pictures.
+             data-mood: idle, thinking, found or sorry -->
+        <div id="clerk" data-mood="idle" aria-hidden="true">
+          <svg class="seated" viewBox="0 0 260 220">
+            <defs>
+              <radialGradient id="iris"><stop offset=".5" stop-color="#7d8355"/><stop offset=".82" stop-color="#b9ba86"/><stop offset="1" stop-color="#4d4a2c"/></radialGradient>
+              <linearGradient id="lid-shade" x2="0" y2="1"><stop offset=".15" stop-color="#1c130c" stop-opacity=".75"/><stop offset=".55" stop-color="#1c130c" stop-opacity="0"/></linearGradient>
+              <clipPath id="lids-open"><path id="almonds" d="M180 82C182 76.5 185 74 189 74.2C193 74.5 195.5 77 196.2 81C195 85.8 191.5 88 187.5 87.7C183.5 87.4 181 85.5 180 82zM213.8 82.5C215 78.8 218 77.2 221.8 77.5C226 77.9 229 80.8 230 86C227.5 90 225 91.3 221.5 91C217.5 90.6 214.8 87.5 213.8 82.500z"/></clipPath>
+            </defs>
+            <g class="thought">
+              <circle cx="121" cy="59" r="4"/><circle cx="106" cy="56" r="5.5"/>
+              <path d="M22 60a20 20 0 0 1-2-38 24 24 0 0 1 42-10 20 20 0 0 1 28 22 16 16 0 0 1-12 26z"/>
+              <text x="50" y="45">§ 3</text><text x="50" y="45">§ 8</text><text x="50" y="45">§ 14</text><text x="50" y="45">§ 5</text>
+            </g>
+            <image class="tail" href="kadu/tail.webp" x="-24" y="206" width="60" height="110"/>
+            <g transform="translate(20 -18.6) scale(.86)">
+              <image href="kadu/body.webp" x="-25.1" y="29.4" width="279" height="249.2"/>
+              <g transform="translate(24.3 15.3) scale(.88)">
+                <g class="head">
+                  <image class="ear left" href="kadu/ear-b.webp" x="144.6" y="4.7" width="58.1" height="69.8"/>
+                  <image class="ear right" href="kadu/ear-a.webp" x="208.5" y="4.7" width="58.1" height="69.8"/>
+                  <image href="kadu/head.webp" x="127.1" y="4.7" width="139.5" height="139.5"/>
+                  <g class="eyes">
+                    <g clip-path="url(#lids-open)">
+                      <path class="dark" d="M175 66h60v30h-60z"/>
+                      <g class="pupils"><circle class="iris" cx="188" cy="80.8" r="7.8"/><circle class="iris" cx="222" cy="84.2" r="7.8"/><circle class="dark" cx="188" cy="80.3" r="5"/><circle class="dark" cx="222" cy="83.7" r="5"/></g>
+                      <path fill="url(#lid-shade)" d="M178 74h20v14h-20zM212 77h20v14h-20z"/>
+                      <circle class="light" cx="190" cy="78" r="1.2"/><circle class="light" cx="224" cy="81.4" r="1.2"/>
+                    </g>
+                    <use class="line lashes" href="#almonds"/>
+                  </g>
+                  <image class="lids" href="kadu/lids.webp" x="167.8" y="62.8" width="69.8" height="34.9"/>
+                  <path class="line glad" d="M179 81C183 87 192 88 197 83M213 85C217 91 226 92 231 87"/>
+                  <path class="whiskers" d="M186 107C170 104 152 104 138 108M187 110C172 111 156 116 143 125M190 113C178 117 167 124 158 134M224 109C236 106 247 106 257 109M223 112C235 113 246 117 255 124M220 115C230 119 238 125 244 133"/>
+                </g>
+              </g>
+            </g>
+            <g class="page">
+              <path class="light" d="M196 150h50v70h-50z"/><path class="mark" d="M203 176h36v9h-36z"/>
+              <path class="line" d="M203 164h36M203 196h36M203 207h22"/>
+            </g>
+          </svg>
+          <div class="walk"></div>
+        </div>
+      </div>
     </div>
-    <p id="caption"></p>
+    <div id="strip">
+      <p id="status" role="status"></p>
+      <p id="caption"></p>
+    </div>
   </nav>
 </div>
 
 <main>
-  <p id="status" role="status"></p>
-
   <div id="result" hidden>
     <section id="answer" aria-label="Answer" aria-live="polite">
       <h2></h2>
