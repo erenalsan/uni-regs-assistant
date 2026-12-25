@@ -280,29 +280,40 @@ nav { view-transition-name: shelf; }
 /* The clerk. Every mood is a pose, so it also works without motion. */
 #clerk { display: block; height: clamp(9rem, 30vh, 16rem); overflow: visible; }
 .asked #clerk { height: 10.5rem; }
-#clerk .fur { fill: #8a8a8c; }
+#clerk .fur { fill: #dc7d22; }
+#clerk .cream { fill: #f0ab62; }
+#clerk .edge { stroke: var(--paper); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; } /* a ginger cat in front of an orange wall */
 #clerk .light, .thought { fill: var(--paper); }
 #clerk .dark, .thought text { fill: var(--ink); }
-#clerk .jumper { fill: var(--link); }
+#clerk .skin { fill: #eda196; }
+#clerk .freckle { fill: #a94f0c; }
+#clerk .iris { fill: #c3c566; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 #clerk .mark { fill: var(--marker); }
-#clerk .sleeve { fill: none; stroke: #004a83; stroke-width: 26; stroke-linecap: round; }
-#clerk .line, .glasses { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-#clerk .glasses { fill: var(--paper); }
+#clerk :is(.line, .collar, .toes, .whiskers, .stripe, .hair, .limb) { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+#clerk .stripe { stroke: #ad540f; stroke-width: 4.5; }
+#clerk .collar { stroke-width: 9; }
+#clerk .toes { stroke: var(--edge); }
+#clerk :is(.whiskers, .hair) { stroke: var(--paper); stroke-width: 1.5; }
+#clerk .limb { stroke: #dc7d22; stroke-width: 20; }
+#clerk .limb.rim { stroke: var(--paper); stroke-width: 24; }
+#clerk .rim-dark { stroke: var(--edge); stroke-width: 1.5; }
 .thought text { font-size: 26px; font-weight: 600; text-anchor: middle; }
 .thought text:not(:last-child) { opacity: 0; }
-#clerk :is(.head, .ear, .eyes, .brows) { transition: transform .3s; }
+#clerk :is(.head, .ear, .pupils) { transition: transform .3s; }
+.pupils { transform-origin: 175px 94px; }
 .head { transform-origin: 175px 160px; }
 .ear.left { transform-origin: 145px 70px; }
 .ear.right { transform-origin: 205px 70px; }
-.eyes { transform-origin: 175px 92px; animation: blink 5s infinite; }
+.eyes { transform-origin: 175px 94px; animation: blink 5s infinite; }
 @keyframes blink { 0%, 96%, 100% { scale: 1; } 98% { scale: 1 .1; } }
 #clerk:not([data-mood="thinking"]) :is(.thought, .chin),
 #clerk:not([data-mood="found"]) :is(.page, .glad),
 #clerk:not([data-mood="sorry"]) .flat,
 [data-mood="thinking"] .left-paw, [data-mood="found"] :is(.left-paw, .eyes), [data-mood="sorry"] .smile { display: none; }
 [data-mood="thinking"] .head { transform: rotate(-5deg); }
-[data-mood="thinking"] .eyes { transform: translate(-5px, -6px); animation: ponder 2.8s ease-in-out infinite; }
-[data-mood="thinking"] .brows { transform: translateY(-5px); }
+[data-mood="thinking"] .pupils { transform: translate(-4px, -4px); animation: ponder 2.8s ease-in-out infinite; }
+.tail { transform-origin: 222px 212px; }
+[data-mood="thinking"] .tail { animation: swish 2.8s ease-in-out infinite; }
 [data-mood="thinking"] .ear.right { animation: twitch 2.8s infinite; }
 [data-mood="thinking"] .thought text { animation: leaf 1.6s infinite; } /* the delays are negative: each number has its own quarter */
 .thought text:nth-of-type(2) { animation-delay: -1.2s !important; }
@@ -311,8 +322,10 @@ nav { view-transition-name: shelf; }
 [data-mood="found"] .page { animation: hand-over .4s cubic-bezier(.3, 1.4, .5, 1); }
 [data-mood="sorry"] .ear.left { transform: rotate(-38deg); }
 [data-mood="sorry"] .ear.right { transform: rotate(38deg); }
+[data-mood="sorry"] .pupils { transform: translateY(-1px); }
 [data-mood="sorry"] .head { transform: translateY(5px); }
-@keyframes ponder { 0%, 40%, 100% { transform: translate(-5px, -6px); } 50%, 90% { transform: translate(5px, -6px); } }
+@keyframes ponder { 0%, 40%, 100% { transform: translate(-4px, -4px); } 50%, 90% { transform: translate(4px, -4px); } }
+@keyframes swish { 50% { transform: rotate(-9deg); } }
 @keyframes twitch { 0%, 84%, 92%, 100% { transform: none; } 88%, 96% { transform: rotate(9deg); } }
 @keyframes leaf { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
 @keyframes hand-over { from { transform: translateY(70px); } }

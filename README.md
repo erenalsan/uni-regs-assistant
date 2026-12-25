@@ -145,4 +145,4 @@ and needs no model.
 | [notebooks/](notebooks) | the Colab demo and the comparison of the models |
 | [metadata.csv](metadata.csv) | the 20 documents with programme, date and source |
 
-The clerk is a wolf, the animal in the arms of Passau. The page uses the fonts Barlow and Source Serif 4 under the SIL Open Font License.
+The clerk is Kadu, a ginger and white cat. The page uses the fonts Barlow and Source Serif 4 under the SIL Open Font License.
