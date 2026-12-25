@@ -302,3 +302,29 @@ Limits: one judge from the same family as the model. After a restart two runs wo
 
 Files in `eval/variants/`: `prompts_options.jsonl`, `answers_options.jsonl` (first answers only),
 `verdicts_options.jsonl` and `verdicts_options_second.jsonl` (the second grading, with the repeated "thorough" answers).
+
+## Step 13: sentences the answer should have mentioned
+
+The most frequent fault is a missing condition. Telling the model to state every condition made more answers wrong
+(step 10). So here the model does not write the condition: in a second step it picks up to three sentences of the
+passages that the answer leaves out, and the program shows them word for word below the answer ("Also check"), for
+English questions with a translation by the model (`python scripts/compare_answers.py ask notes`).
+
+The rule was set before the run: keep it if there are clearly more correct answers (p < 0.05), at most a third of the
+sentences is needless, and no translation misleads.
+
+| Dev, 154 questions | |
+|---|---|
+| answers that got sentences | 31, with 34 sentences |
+| answers that became fully correct | 2 |
+| answers that became wrong | 2 |
+| sentences: needed / useful / needless | 4 / 6 / 24 |
+| translations that mislead | 0 of 22 |
+| additional time, median | 1.3 s |
+
+Not kept. Most sentences repeat what the answer already says, and most of the incomplete answers got none or the wrong
+one. Two sentences even mislead, because they belong to another case, for example the 4 weeks of one kind of module shown
+as if they applied to every portfolio exam. Copying the text word for word does not protect against that.
+
+Graded by Gemini, answers blind and in shuffled order. A second grading agrees on every answer and gives 5 / 6 / 23 for
+the sentences. Files: `answers_options.jsonl` (way `notes`) and `verdicts_notes.jsonl`.
