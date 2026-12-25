@@ -1,0 +1,497 @@
+/* Barlow is the assistant speaking, Source Serif is the regulation. Yellow marks only what an answer cites. */
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-400.woff2); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/barlow-600.woff2); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 400; src: url(fonts/source-serif-400.woff2); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 600; src: url(fonts/source-serif-600.woff2); font-display: swap; }
+
+/* The page is an archive: a wall in the orange of the university, a shelf with one binder per document, a cat who
+   walks on it to the binder with the answer, and a desk with that binder open. The colours are those of uni-passau.de,
+   some a little darker. */
+:root {
+  --paper: #ffffff;
+  --desk: #f1f1f1;
+  --edge: #c9c8c8;
+  --ink: #343434;
+  --quiet: #5c5c5c;
+  --wall: #fd8900;
+  --link: #005ba1;
+  --marker: #ffe24d;
+  --side: clamp(1rem, 4vw, 3.5rem);
+}
+
+/* One binder colour per regulation; its amendments and its tabs have the same. */
+[data-group="0"] { --binder: #666666; }
+[data-group="1"] { --binder: #343434; }
+[data-group="2"] { --binder: #702785; }
+[data-group="3"] { --binder: #005ba1; }
+[data-group="4"] { --binder: #006039; }
+[data-group="5"] { --binder: #990000; }
+[data-group="6"] { --binder: #437f22; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 Barlow, sans-serif;
+}
+
+#wall { display: flex; flex-direction: column; flex: 1; background: var(--wall); }
+/* After the first question the question bar stays in view. It can only stick to the page if #wall is no box. */
+.asked #wall { display: contents; }
+.asked :is(header, form, nav) { background: var(--wall); }
+.asked form { position: sticky; top: 0; }
+header, form, #examples, #shelf, #strip, main, footer {
+  width: 100%;
+  padding-inline: max(var(--side), calc((100% - 80rem) / 2)); /* backgrounds go to the edge, content does not */
+}
+header { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: baseline; padding-top: 1.5rem; }
+h1 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 600; }
+header p { margin: 0; }
+footer { padding-block: 1.25rem; color: var(--quiet); font-size: 1rem; }
+footer p { max-width: 48rem; margin: 0; }
+.asked footer { margin-top: 3rem; }
+
+/* The form reads as one sentence and is the largest thing on the page. */
+form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 0; align-items: end; padding-top: clamp(1.5rem, 6vh, 4rem); }
+.sentence { margin: 0 0 1rem; font-size: clamp(1.625rem, 4.2vw, 3.25rem); line-height: 1.25; letter-spacing: -.01em; }
+.asked form { padding-block: .875rem .75rem; }
+.asked .sentence { margin-bottom: .625rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+select, input, button { font: inherit; color: inherit; border-radius: 0; }
+.sentence select {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  field-sizing: content;
+}
+.sentence select:disabled { opacity: 1; color: inherit; cursor: progress; }
+option { background: var(--paper); color: var(--ink); font-size: 1rem; }
+#question {
+  display: block;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: .875rem 1rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.375rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+::placeholder { color: var(--quiet); opacity: 1; }
+#ask {
+  height: 3.75rem;
+  padding: 0 2rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#ask:hover { background: #000; }
+#ask:disabled { background: var(--quiet); cursor: progress; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+#question:focus-visible { outline-offset: -3px; }
+article:focus-visible { outline: none; }
+
+/* The suggestions are a speech bubble at the field: things students ask. */
+#field { position: relative; }
+#bubble {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + .875rem);
+  left: 0;
+  width: min(100%, 50rem);
+  padding: .5rem;
+  border-radius: .875rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 .5rem 1.75rem rgb(0 0 0 / .3);
+  transform-origin: 2.25rem -.875rem;
+  animation: speak .28s cubic-bezier(.3, 1.4, .5, 1);
+}
+/* its pointer */
+#bubble::before {
+  content: "";
+  position: absolute;
+  top: -.8125rem;
+  left: 1.5rem;
+  width: 1.5rem;
+  height: .875rem;
+  background: var(--paper);
+  clip-path: polygon(0 100%, 30% 0, 100% 100%);
+}
+@keyframes speak { from { opacity: 0; transform: scale(.85); } }
+#suggestions { max-height: 55vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+/* the questions are sorted like the shelf: one section per programme */
+#suggestions .section {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: .375rem .75rem;
+  background: var(--paper);
+  box-shadow: inset 0 -2px var(--binder);
+  font-weight: 600;
+}
+#suggestions .section + li { margin-top: .25rem; }
+#suggestions [role="option"] {
+  scroll-margin-top: 3rem;
+  padding: .5rem .75rem .5rem 1.625rem;
+  border-radius: .5rem;
+  /* a small binder in the colour of the programme */
+  background: linear-gradient(var(--binder), var(--binder)) no-repeat .75rem 50% / .3125rem calc(100% - 1rem);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-size .2s;
+}
+#suggestions [aria-selected="true"] { background-color: var(--desk); background-size: .5rem calc(100% - .5rem); }
+#suggestions small { color: var(--quiet); font-size: 1rem; font-weight: 400; }
+#no-match { margin: 0; padding: .5rem .75rem; }
+
+#examples ul { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.asked #examples { display: none; }
+#examples button, .link {
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.link { color: var(--link); }
+#examples button:hover, .link:hover { text-decoration-thickness: 2px; }
+
+/* The shelf goes from wall to wall. From the top: room for the cat, the board he walks on, the gap into which binders
+   are pulled up, the binders. */
+nav { margin-top: auto; }
+.asked nav { margin-top: 0; }
+#office {
+  --cat: clamp(6rem, 20vh, 11rem);
+  --board: .625rem;
+  --pull: 1.75rem;
+  --height: clamp(10rem, 27vh, 15rem);
+  background:
+    linear-gradient(var(--ink), var(--ink)) no-repeat 0 var(--cat) / 100% var(--board),
+    linear-gradient(rgb(90 35 0 / .5), rgb(90 35 0 / .16) 5rem) no-repeat 0 var(--cat);
+}
+.asked #office { --cat: 6.75rem; --pull: 1.125rem; --height: 8rem; }
+/* Passau behind the shelf, only a little darker than the wall: he walks along the river. After the first question
+   the wall is lower and the town smaller. */
+#office { --river: 1.75rem; position: relative; }
+#town, #rivers { position: absolute; left: 0; width: 100%; pointer-events: none; }
+#town {
+  --town: calc(var(--cat) * 1.15);
+  top: calc(var(--cat) - var(--river) - var(--town));
+  height: var(--town);
+  background: url(town.svg) no-repeat 50% 100% / auto 100%;
+}
+.asked #town { --town: calc((var(--cat) - var(--river)) * 1.2); }
+.asked #office { --river: 1.25rem; }
+#rivers { top: calc(var(--cat) - var(--river)); height: var(--river); fill: rgb(90 35 0 / .2); }
+#rivers g { fill: none; stroke: rgb(255 255 255 / .35); stroke-width: 1.25; }
+#rivers g path { stroke-dasharray: 130 170 60 240; vector-effect: non-scaling-stroke; }
+#rivers g path:nth-child(2) { stroke-dasharray: 0 210 170 130 40 50; }
+#rivers g path:nth-child(3) { stroke-dasharray: 40 90 90 200 120 60; }
+.searching #rivers g { animation: flow 20s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -600; } }
+#examples { position: relative; z-index: 1; } /* in front of the town */
+#shelf {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: calc(var(--cat) + var(--board) + var(--pull) + var(--height));
+  padding-top: calc(var(--cat) + var(--board) + var(--pull));
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.binder {
+  position: relative;
+  display: flex;
+  flex: 5 0 3.25rem;
+  justify-content: center;
+  height: 100%;
+  padding-top: .75rem;
+  /* the darker edges are the folds of the cardboard */
+  background: linear-gradient(90deg, rgb(0 0 0 / .22) 5px, transparent 5px calc(100% - 3px), rgb(255 255 255 / .16) 0) var(--binder);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 var(--pull) 0 var(--binder); /* continues below, so that no gap opens under it when it moves up */
+  transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .3s;
+}
+.binder.thin { flex: 2 0 1.875rem; height: 90%; }
+.binder:not([data-group="0"], .thin) { margin-left: .5rem; }
+.spine {
+  width: calc(100% - 1.125rem);
+  height: calc(100% - 3.5rem);
+  overflow: hidden;
+  padding: .625rem 0;
+  background: var(--paper);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.thin .spine { width: calc(100% - .75rem); font-size: .8125rem; font-weight: 400; }
+/* the finger hole */
+.binder::after {
+  content: "";
+  position: absolute;
+  bottom: .75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid #c6d0d2;
+  border-radius: 50%;
+  background: #1c1c1c;
+}
+.thin::after { width: .875rem; height: .875rem; border-width: 2px; }
+.asked .binder { padding-top: .5rem; }
+.asked .binder::after { bottom: .375rem; width: 1rem; height: 1rem; border-width: 2px; }
+.asked .spine { height: calc(100% - 2rem); padding-block: .25rem; font-size: .75rem; }
+.asked .thin .spine { font-size: .6875rem; }
+.binder:hover, .binder:focus-visible { transform: translateY(calc(var(--pull) * -.35)); }
+.binder.out:not(.read, .cited) { opacity: .28; }
+.binder:is(.read, .hint) { transform: translateY(calc(var(--pull) * -.35)); }
+.binder.cited { transform: translateY(calc(var(--pull) * -1)); }
+/* a marker flag on the binders the answer cites */
+.binder.cited::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -.5rem;
+  right: 18%;
+  width: .75rem;
+  height: 1.5rem;
+  background: var(--marker);
+  transform-origin: bottom;
+  animation: flag .3s .35s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+@keyframes flag { from { transform: scaleY(0); } }
+/* once, when the page opens: the binders are put on the shelf */
+.arriving .binder { animation: arrive .5s calc(var(--place) * 35ms) cubic-bezier(.3, 1.2, .5, 1) backwards; }
+@keyframes arrive { from { opacity: 0; transform: translateY(calc(var(--pull) * -1.1)); } }
+#strip { padding-block: .625rem; background: var(--ink); color: var(--paper); font-size: 1rem; }
+#strip p { margin: 0; }
+#status:not(:empty) + #caption { display: none; }
+#status.error { font-weight: 600; }
+
+/* The first question: bar and shelf move to their new places instead of jumping. */
+form { position: relative; z-index: 2; view-transition-name: question-bar; } /* above the shelf, for the bubble */
+nav { view-transition-name: shelf; }
+.asked nav { box-shadow: 0 -4rem 0 var(--wall); } /* no gap below the bar while both move */
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, .8, .3, 1); }
+::view-transition-group(question-bar) { z-index: 1; }
+/* only the new picture moves, a cross-fade would show every word twice */
+::view-transition-old(question-bar), ::view-transition-old(shelf) { display: none; }
+::view-transition-new(question-bar), ::view-transition-new(shelf) { animation: none; }
+
+/* The cat. Every mood is a pose, so it also works without motion. page.js moves him along the shelf. */
+#clerk { position: absolute; top: 0; left: 0; width: calc(var(--cat) * 1.12); height: var(--cat); z-index: 1; pointer-events: none; }
+/* Sitting, walking and tapping, his head is at the same place. The new picture covers the old one before that one goes. */
+.seated, .walk, .tap { position: absolute; transition: opacity .12s, scale 0s .2s; }
+.seated { bottom: 0; left: 0; height: 95%; overflow: visible; }
+.walk {
+  bottom: -2.8%;
+  left: calc(var(--cat) * -.816);
+  height: 119.6%;
+  aspect-ratio: 420 / 256;
+  background: url(kadu/walk.webp) 0 0 / 600% 600%;
+  transform-origin: 70.1% 50%; /* the middle of #clerk */
+}
+/* the same scale and place as .walk, with more room below for the paw */
+.tap {
+  bottom: -32.2%;
+  left: calc(var(--cat) * -.816);
+  height: 149%;
+  aspect-ratio: 616 / 446;
+  background: url(kadu/tap.webp) 0 0 / 500% 300%;
+  transform-origin: 66.9% 50%;
+}
+.walk, .tap { opacity: 0; transition: opacity .12s .08s; }
+.walking .walk, .tapping .tap { opacity: 1; transition-delay: 0s; }
+:is(.walking, .tapping) .seated { opacity: 0; transition-delay: .08s, .2s; }
+.to-left :is(.seated, .walk, .tap) { scale: -1 1; }
+.to-left .thought text { scale: -1 1; transform-box: fill-box; transform-origin: center; }
+.tail { transform-origin: 20px 208px; animation: sway 5s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-7deg); } }
+#clerk .light, .thought { fill: var(--paper); }
+#clerk .dark, .thought text { fill: #1c130c; }
+#clerk .iris { fill: url(#iris); }
+#clerk .mark { fill: var(--marker); }
+#clerk :is(.line, .whiskers) { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+#clerk .glad { stroke: #2a1608; stroke-width: 1.8; }
+#clerk .lashes { stroke: #2a1608; stroke-width: 1.3; }
+#clerk .whiskers { stroke: var(--paper); stroke-width: .8; }
+#clerk .head { filter: drop-shadow(-2px 4px 4px rgb(60 25 0 / .45)); }
+#clerk .page { filter: drop-shadow(0 2px 3px rgb(60 25 0 / .4)); }
+.thought text { font-size: 26px; font-weight: 600; text-anchor: middle; }
+.thought text:not(:last-child) { opacity: 0; }
+#clerk :is(.head, .ear, .pupils) { transition: transform .3s; }
+.head { transform-origin: 200px 128px; }
+.ear.left { transform-origin: 174px 56px; }
+.ear.right { transform-origin: 236px 54px; }
+.lids { opacity: 0; animation: blink 5s infinite; }
+@keyframes blink { 0%, 96%, 100% { opacity: 0; } 97%, 99% { opacity: 1; } }
+#clerk:not([data-mood="thinking"]) .thought,
+#clerk:not([data-mood="found"]) :is(.page, .glad),
+[data-mood="found"] .eyes { display: none; }
+[data-mood="found"] .lids { opacity: 1; animation: none; }
+[data-mood="thinking"] .head { transform: rotate(-5deg); }
+[data-mood="thinking"] .pupils { transform: translate(-2px, -2px); animation: ponder 2.8s ease-in-out infinite; }
+[data-mood="thinking"] .ear.right { animation: twitch 2.8s infinite; }
+[data-mood="thinking"] .thought text { animation: leaf 1.6s infinite; } /* the delays are negative: each number has its own quarter */
+.thought text:nth-of-type(2) { animation-delay: -1.2s !important; }
+.thought text:nth-of-type(3) { animation-delay: -.8s !important; }
+.thought text:nth-of-type(4) { animation-delay: -.4s !important; }
+[data-mood="found"] .page { animation: hand-over .4s cubic-bezier(.3, 1.4, .5, 1); }
+[data-mood="sorry"] .ear.left { transform: rotate(-38deg); }
+[data-mood="sorry"] .ear.right { transform: rotate(38deg); }
+[data-mood="sorry"] .pupils { transform: translateY(-1px); }
+[data-mood="sorry"] .head { transform: translateY(5px); }
+@keyframes ponder { 0%, 40%, 100% { transform: translate(-2px, -2px); } 50%, 90% { transform: translate(2px, -2px); } }
+@keyframes twitch { 0%, 84%, 92%, 100% { transform: none; } 88%, 96% { transform: rotate(9deg); } }
+@keyframes leaf { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes hand-over { from { transform: translateY(70px); } }
+
+#result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3.5rem; margin-top: 2rem; }
+#answer h2 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.25; font-weight: 600; }
+#answer-text { max-width: 36rem; font-size: 1.25rem; }
+#answer-text p, #answer-text ul, #answer-text ol { margin: 0 0 .75rem; }
+#answer-text ul, #answer-text ol { padding-left: 1.25rem; }
+.cite { padding: 0; font-size: .9em; font-weight: 600; }
+.cite[aria-current="true"] { background: var(--marker); color: var(--ink); }
+#uncited { margin-top: 1.5rem; color: var(--quiet); font-size: 1rem; }
+#uncited .link { margin-right: 1rem; }
+
+/* While an answer is in the making: what is going on, a cursor behind the text, and a sheet of fixed height. */
+#activity { display: none; gap: .75rem; align-items: center; color: var(--quiet); font-size: 1.125rem; }
+[aria-busy="true"] #activity { display: flex; }
+#activity svg { width: 5.5rem; fill: var(--ink); }
+#activity use { animation: step 2s infinite backwards; }
+#activity use:nth-of-type(2) { animation-delay: .3s; }
+#activity use:nth-of-type(3) { animation-delay: .6s; }
+#activity use:nth-of-type(4) { animation-delay: .9s; }
+@keyframes step { 0% { opacity: .12; } 8%, 45% { opacity: 1; } 75%, 100% { opacity: .12; } }
+[aria-busy="true"] #answer-text > p:last-child::after,
+[aria-busy="true"] #answer-text > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: .125em;
+  height: 1.05em;
+  margin-left: .15em;
+  background: var(--ink);
+  vertical-align: -.15em;
+  animation: cursor 1s steps(1) infinite;
+}
+@keyframes cursor { 50% { opacity: 0; } }
+#source[inert] #passage { height: 26rem; overflow: hidden; }
+#source[inert] #passage::after { /* a longer passage fades out */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5rem;
+  background: linear-gradient(transparent, var(--paper));
+}
+/* nothing found yet: the lines of an empty sheet, with a light that runs over them */
+#passage:empty {
+  background:
+    linear-gradient(transparent, var(--paper), transparent) no-repeat 0 0 / 100% 9rem,
+    repeating-linear-gradient(transparent 0 1.75rem, var(--edge) 0 calc(1.75rem + 1px)) var(--paper);
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan { to { background-position: 0 100%, 0 0; } }
+
+/* Register tabs on a folder: one per cited passage. */
+#source { align-self: start; min-width: 0; scroll-margin-top: 11rem; }
+#tabs { padding-left: 2.5rem; display: flex; flex-wrap: wrap; gap: .25rem; }
+#tabs button {
+  padding: .375rem .75rem;
+  border: 0;
+  background: var(--binder);
+  color: var(--paper);
+  font-size: 1rem;
+  cursor: pointer;
+}
+#tabs button:hover { background: var(--ink); }
+#tabs button[aria-current="true"] { background: var(--paper); color: var(--ink); font-weight: 600; }
+/* the cited binder lies open: its cardboard at the side, two rings hold the sheet */
+#passage {
+  position: relative;
+  min-height: 13rem;
+  border-left: 2.5rem solid var(--binder);
+  padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 1.75rem;
+  background: var(--paper);
+  font: 400 1.0625rem/1.6 "Source Serif", serif;
+  overflow-wrap: anywhere;
+}
+#passage::before {
+  content: "";
+  position: absolute;
+  top: 3.25rem;
+  left: -1rem;
+  width: 1.625rem;
+  height: .4375rem;
+  border-radius: 1rem;
+  background: linear-gradient(#eef2f3, #98a3a6);
+  box-shadow: 0 5.5rem 0 #b4bec0;
+}
+#passage h3 { margin: 0 0 .25rem; font-size: 1.25rem; line-height: 1.3; }
+.origin { margin: 0 0 1.25rem; font: 400 1rem/1.4 Barlow, sans-serif; color: var(--quiet); }
+.origin a { color: var(--link); }
+.rule { padding-left: calc(1rem + 6px); }
+.rule p { margin: 0 0 .5rem; }
+.rule.cited {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 6px 100%;
+  animation: stroke .6s .2s ease-out backwards;
+}
+@keyframes stroke { from { background-size: 6px 0; } }
+.rule sup { margin-right: .15em; font-size: .7em; line-height: 0; color: var(--quiet); }
+.marked {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 100% 100%;
+  animation: mark .4s calc(.2s + var(--place, 0) * .25s) ease-out backwards;
+}
+@keyframes mark { from { background-size: 0 100%; } }
+.scroll { overflow-x: auto; margin: 0 0 .75rem; }
+table { border-collapse: collapse; font: 400 .9375rem/1.4 Barlow, sans-serif; overflow-wrap: normal; }
+th, td { padding: .375rem .625rem; border: 1px solid var(--edge); text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+.quotes { margin-top: 1.25rem; font-size: .9375rem; color: var(--quiet); }
+.quotes summary { font-family: Barlow, sans-serif; color: var(--link); cursor: pointer; }
+.quotes p { margin: .5rem 0 0; }
+
+@media (max-width: 56rem) {
+  #result { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 48rem) {
+  .spine { font-size: .8125rem; }
+  .thin .spine { font-size: .75rem; }
+}
+@media (max-width: 36rem) {
+  #bubble { width: calc(100vw - 2 * var(--side)); }
+  #office, .asked #office { --cat: 6rem; --height: 9.5rem; }
+  .spine { height: calc(100% - 3rem); padding-block: .25rem; font-size: .75rem; }
+  .thin .spine { font-size: .75rem; }
+  #passage { border-left-width: 1.5rem; }
+  #tabs { padding-left: 1.5rem; }
+  #ask { padding: 0 1rem; } /* stays beside the field, below it the bubble would cover it */
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

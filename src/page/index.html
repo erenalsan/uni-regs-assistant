@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the FIM study regulations</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body class="arriving">
+<div id="wall">
+  <header>
+    <h1>Ask the FIM study regulations</h1>
+    <p>Computer science and mathematics at the University of Passau</p>
+  </header>
+
+  <form id="form">
+    <div>
+      <p class="sentence">
+        <label for="programme">I study</label>
+        <select id="programme"><option value="">any FIM programme</option></select>
+        <label for="question">and want to know:</label>
+      </p>
+      <div id="field">
+        <input type="text" id="question" maxlength="500" required autocomplete="off" spellcheck="false"
+          placeholder="Ask in German or English" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+        <div id="bubble" hidden>
+          <ul id="suggestions" role="listbox" aria-label="Suggested questions"></ul>
+          <p id="no-match" hidden>No recorded question fits. Try another word or programme.</p>
+        </div>
+      </div>
+    </div>
+    <button id="ask" disabled>Ask</button>
+  </form>
+
+  <section id="examples" aria-label="Example questions"><ul></ul></section>
+
+  <nav aria-label="The searched documents">
+    <div id="office">
+      <div id="town"></div>
+      <!-- Ilz, Danube and Inn meet; the ripples move while the cat searches -->
+      <svg id="rivers" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0C200 0 330 4 470 8H1000V40H0V33C200 33 330 29 420 27C330 25 200 25 0 25V17C200 17 330 18 420 18C330 14 200 8 0 8z"/>
+        <g><path d="M0 4.0Q10 5.5 20 4.1Q30 2.6 40 4.2Q50 5.8 60 4.4Q70 3.1 80 4.8Q90 6.5 100 5.2Q110 3.9 120 5.6Q130 7.4 140 6.1Q150 4.9 160 6.7Q170 8.5 180 7.3Q190 6.1 200 7.9Q210 9.7 220 8.5Q230 7.3 240 9.2Q250 11.0 260 9.8Q270 8.6 280 10.4Q290 12.2 300 11.0Q310 9.8 320 11.6Q330 13.4 340 12.1Q350 10.9 360 12.6Q370 14.3 380 13.0Q390 11.7 400 13.4Q410 15.0 420 13.7Q430 12.3 440 13.9Q450 15.4 460 14.0Q470 12.5 480 14.0Q490 15.5 500 14.0Q510 12.5 520 14.0Q530 15.5 540 14.0Q550 12.5 560 14.0Q570 15.5 580 14.0Q590 12.5 600 14.0Q610 15.5 620 14.0Q630 12.5 640 14.0Q650 15.5 660 14.0Q670 12.5 680 14.0Q690 15.5 700 14.0Q710 12.5 720 14.0Q730 15.5 740 14.0Q750 12.5 760 14.0Q770 15.5 780 14.0Q790 12.5 800 14.0Q810 15.5 820 14.0Q830 12.5 840 14.0Q850 15.5 860 14.0Q870 12.5 880 14.0Q890 15.5 900 14.0Q910 12.5 920 14.0Q930 15.5 940 14.0Q950 12.5 960 14.0Q970 15.5 980 14.0Q990 12.5 1000 14.0"/><path d="M0 21.0Q10 22.5 20 21.0Q30 19.5 40 21.1Q50 22.6 60 21.1Q70 19.7 80 21.2Q90 22.8 100 21.3Q110 19.9 120 21.5Q130 23.1 140 21.6Q150 20.2 160 21.8Q170 23.4 180 22.0Q190 20.6 200 22.2Q210 23.8 220 22.4Q230 21.0 240 22.5Q250 24.1 260 22.7Q270 21.3 280 22.9Q290 24.5 300 23.1Q310 21.7 320 23.3Q330 24.9 340 23.4Q350 22.0 360 23.6Q370 25.1 380 23.7Q390 22.3 400 23.8Q410 25.4 420 23.9Q430 22.4 440 24.0Q450 25.5 460 24.0Q470 22.5 480 24.0Q490 25.5 500 24.0Q510 22.5 520 24.0Q530 25.5 540 24.0Q550 22.5 560 24.0Q570 25.5 580 24.0Q590 22.5 600 24.0Q610 25.5 620 24.0Q630 22.5 640 24.0Q650 25.5 660 24.0Q670 22.5 680 24.0Q690 25.5 700 24.0Q710 22.5 720 24.0Q730 25.5 740 24.0Q750 22.5 760 24.0Q770 25.5 780 24.0Q790 22.5 800 24.0Q810 25.5 820 24.0Q830 22.5 840 24.0Q850 25.5 860 24.0Q870 22.5 880 24.0Q890 25.5 900 24.0Q910 22.5 920 24.0Q930 25.5 940 24.0Q950 22.5 960 24.0Q970 25.5 980 24.0Q990 22.5 1000 24.0"/><path d="M0 36.5Q10 38.0 20 36.5Q30 35.0 40 36.4Q50 37.9 60 36.3Q70 34.8 80 36.2Q90 37.7 100 36.1Q110 34.5 120 35.9Q130 37.3 140 35.8Q150 34.2 160 35.6Q170 37.0 180 35.4Q190 33.7 200 35.1Q210 36.5 220 34.9Q230 33.3 240 34.7Q250 36.1 260 34.5Q270 32.9 280 34.3Q290 35.6 300 34.0Q310 32.4 320 33.8Q330 35.2 340 33.7Q350 32.1 360 33.5Q370 34.9 380 33.3Q390 31.8 400 33.2Q410 34.7 420 33.1Q430 31.6 440 33.0Q450 34.5 460 33.0Q470 31.5 480 33.0Q490 34.5 500 33.0Q510 31.5 520 33.0Q530 34.5 540 33.0Q550 31.5 560 33.0Q570 34.5 580 33.0Q590 31.5 600 33.0Q610 34.5 620 33.0Q630 31.5 640 33.0Q650 34.5 660 33.0Q670 31.5 680 33.0Q690 34.5 700 33.0Q710 31.5 720 33.0Q730 34.5 740 33.0Q750 31.5 760 33.0Q770 34.5 780 33.0Q790 31.5 800 33.0Q810 34.5 820 33.0Q830 31.5 840 33.0Q850 34.5 860 33.0Q870 31.5 880 33.0Q890 34.5 900 33.0Q910 31.5 920 33.0Q930 34.5 940 33.0Q950 31.5 960 33.0Q970 34.5 980 33.0Q990 31.5 1000 33.0"/></g>
+      </svg>
+      <div id="shelf">
+        <!-- Kadu, a ginger and white cat. Seated he is painted in layers, walking and tapping he is a sheet of pictures.
+             data-mood: idle, thinking, found or sorry -->
+        <div id="clerk" data-mood="idle" aria-hidden="true">
+          <svg class="seated" viewBox="0 0 260 220">
+            <defs>
+              <radialGradient id="iris"><stop offset=".5" stop-color="#7d8355"/><stop offset=".82" stop-color="#b9ba86"/><stop offset="1" stop-color="#4d4a2c"/></radialGradient>
+              <linearGradient id="lid-shade" x2="0" y2="1"><stop offset=".15" stop-color="#1c130c" stop-opacity=".75"/><stop offset=".55" stop-color="#1c130c" stop-opacity="0"/></linearGradient>
+              <clipPath id="lids-open"><path id="almonds" d="M180 82C182 76.5 185 74 189 74.2C193 74.5 195.5 77 196.2 81C195 85.8 191.5 88 187.5 87.7C183.5 87.4 181 85.5 180 82zM213.8 82.5C215 78.8 218 77.2 221.8 77.5C226 77.9 229 80.8 230 86C227.5 90 225 91.3 221.5 91C217.5 90.6 214.8 87.5 213.8 82.500z"/></clipPath>
+            </defs>
+            <g class="thought">
+              <circle cx="121" cy="59" r="4"/><circle cx="106" cy="56" r="5.5"/>
+              <path d="M22 60a20 20 0 0 1-2-38 24 24 0 0 1 42-10 20 20 0 0 1 28 22 16 16 0 0 1-12 26z"/>
+              <text x="50" y="45">§ 3</text><text x="50" y="45">§ 8</text><text x="50" y="45">§ 14</text><text x="50" y="45">§ 5</text>
+            </g>
+            <image class="tail" href="kadu/tail.webp" x="-24" y="206" width="60" height="110"/>
+            <g transform="translate(20 -18.6) scale(.86)">
+              <image href="kadu/body.webp" x="-25.1" y="29.4" width="279" height="249.2"/>
+              <g transform="translate(24.3 15.3) scale(.88)">
+                <g class="head">
+                  <image class="ear left" href="kadu/ear-b.webp" x="144.6" y="4.7" width="58.1" height="69.8"/>
+                  <image class="ear right" href="kadu/ear-a.webp" x="208.5" y="4.7" width="58.1" height="69.8"/>
+                  <image href="kadu/head.webp" x="127.1" y="4.7" width="139.5" height="139.5"/>
+                  <g class="eyes">
+                    <g clip-path="url(#lids-open)">
+                      <path class="dark" d="M175 66h60v30h-60z"/>
+                      <g class="pupils"><circle class="iris" cx="188" cy="80.8" r="7.8"/><circle class="iris" cx="222" cy="84.2" r="7.8"/><circle class="dark" cx="188" cy="80.3" r="5"/><circle class="dark" cx="222" cy="83.7" r="5"/></g>
+                      <path fill="url(#lid-shade)" d="M178 74h20v14h-20zM212 77h20v14h-20z"/>
+                      <circle class="light" cx="190" cy="78" r="1.2"/><circle class="light" cx="224" cy="81.4" r="1.2"/>
+                    </g>
+                    <use class="line lashes" href="#almonds"/>
+                  </g>
+                  <image class="lids" href="kadu/lids.webp" x="167.8" y="62.8" width="69.8" height="34.9"/>
+                  <path class="line glad" d="M179 81C183 87 192 88 197 83M213 85C217 91 226 92 231 87"/>
+                  <path class="whiskers" d="M186 107C170 104 152 104 138 108M187 110C172 111 156 116 143 125M190 113C178 117 167 124 158 134M224 109C236 106 247 106 257 109M223 112C235 113 246 117 255 124M220 115C230 119 238 125 244 133"/>
+                </g>
+              </g>
+            </g>
+            <g class="page">
+              <path class="light" d="M196 150h50v70h-50z"/><path class="mark" d="M203 176h36v9h-36z"/>
+              <path class="line" d="M203 164h36M203 196h36M203 207h22"/>
+            </g>
+          </svg>
+          <div class="walk"></div>
+          <div class="tap"></div>
+        </div>
+      </div>
+    </div>
+    <div id="strip">
+      <p id="status" role="status"></p>
+      <p id="caption"></p>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <div id="result" hidden>
+    <section id="answer" aria-label="Answer" aria-live="polite">
+      <h2></h2>
+      <div id="answer-text"></div>
+      <div id="activity">
+        <!-- the paws of the cat, one step after the other -->
+        <svg viewBox="0 0 104 24" aria-hidden="true">
+          <defs><g id="paw"><ellipse cx="9" cy="12" rx="5" ry="4.4"/><circle cx="13" cy="4.6" r="2"/><circle cx="17" cy="8.6" r="2"/><circle cx="17" cy="14" r="2"/><circle cx="13" cy="18.4" r="2"/></g></defs>
+          <use href="#paw" y="3"/><use href="#paw" x="27" y="-2"/><use href="#paw" x="54" y="3"/><use href="#paw" x="81" y="-2"/>
+        </svg>
+        <span></span>
+      </div>
+      <p id="advice" hidden>The examination office (Prüfungssekretariat) or your study advisor can help with this question.</p>
+      <div id="uncited"></div>
+    </section>
+    <section id="source" aria-label="Regulation text">
+      <div id="tabs"></div>
+      <article id="passage" lang="de" tabindex="-1"></article>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>A student project, not a service of the university. The answers are written by a language model and can be wrong.
+    Only the published regulations are binding.</p>
+</footer>
+</body>
+</html>
