@@ -93,7 +93,7 @@ def test_server() -> None:
     address = serve(partial(app.Handler, recorded=recorded))
     question = next(iter(recorded))
     assert post(address, {"question": question})[1]["passages"]
-    assert len(app.suggestions(recorded)) == 154
+    assert {entry["question"] for entry in app.suggestions()} == set(recorded)
     for reply in recorded.values():  # the page fades what was not searched, so no passage may come from there
         assert {view["doc"] for view in reply["passages"]} <= set(reply["searched"])
     for bad in ({"question": "?"}, {"question": " "}, {"question": "x" * 501}, {"programme": ""}, [],

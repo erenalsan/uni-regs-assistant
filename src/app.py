@@ -52,12 +52,13 @@ def recorded_answers() -> dict[str, dict]:
     return replies
 
 
-def suggestions(recorded: dict[str, dict] | None) -> list[dict]:
-    """The questions the page suggests, with their programme if it is known."""
-    if recorded is None:
+def suggestions() -> list[dict]:
+    """The questions the page suggests, with their programme if it is known. The test questions stay unseen."""
+    path = EVAL / "questions_draft.jsonl"
+    if not path.exists():  # only src/ was copied to another computer
         return [{"question": question, "programme": None} for question in EXAMPLES]
-    rows = map(json.loads, (EVAL / "questions_draft.jsonl").read_text(encoding="utf-8").splitlines())
-    return [{"question": row["question"], "programme": row["programme"]} for row in rows if row["question"] in recorded]
+    rows = map(json.loads, path.read_text(encoding="utf-8").splitlines())
+    return [{"question": row["question"], "programme": row["programme"]} for row in rows if row["split"] == "dev"]
 
 
 def parse(body: bytes) -> tuple[str, str | None]:
@@ -104,7 +105,7 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path != "/info":
             return super().do_GET()
         self.reply(200, {"examples": EXAMPLES, "programmes": LEVELS, "documents": assistant.shelf(),
-                         "suggestions": suggestions(self.recorded), "recorded": self.recorded is not None})
+                         "suggestions": suggestions(), "recorded": self.recorded is not None})
 
     def do_POST(self) -> None:
         if self.path != "/ask":
