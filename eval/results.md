@@ -255,3 +255,49 @@ first results were seen.
 What topk could gain in answers: of the 7 dev questions where only it finds everything, Gemma 4 26B already answers 2
 correctly with the present search, 4 partly, and refuses 1. That is at most 5 of 113 questions, and the answers with topk
 were not measured. It is the first candidate if the search is changed.
+
+## Step 12: choosing the programme, thinking first, checking the answer
+
+Can the assistant answer better without a new model? Four ways on the dev questions, Gemma 4 26B on a Colab L4 with the
+six prompts of step 10 (`scripts/compare_answers.py`):
+
+- today: the programme is guessed from the question, the model answers at once
+- programme: the student has chosen the programme on the page
+- thorough: programme, and the model thinks before it answers (at most 4000 tokens)
+- checked: programme, and the model checks its answer against the passages in a second step
+
+Graded by Gemini as in step 10, blind and in shuffled order, on the 113 answerable dev questions. The judge saw the
+passages of both searches. "No answer" means that no finished answer was saved, most likely because the thoughts used up
+all tokens; the reason itself was not saved.
+
+| Dev | correct | partly | wrong | refused | no answer | answered although not covered (41) | median s |
+|---|---|---|---|---|---|---|---|
+| today | 0.74 | 0.15 | 0.04 | 0.06 | 0.00 | 1 | 1.7 |
+| programme | 0.73 | 0.14 | 0.06 | 0.06 | 0.00 | 0 | 1.6 |
+| thorough | 0.71 | 0.11 | 0.04 | 0.05 | 0.10 | 0 | about 16 |
+| checked | 0.73 | 0.15 | 0.05 | 0.07 | 0.00 | 0 | about 5 |
+
+Correct answers against "today": programme 5 better, 6 worse (p = 1.00); thorough 8 better, 12 worse (p = 0.50); checked
+4 better, 6 worse (p = 0.75).
+
+Kept: today's way. No other way gives more correct answers.
+
+- **Programme**: all needed passages are in 103 instead of 98 of the 113 prompts and none is lost, but the answers do not
+  get better. Choosing it stays possible. A passage that was split into parts counts as found with any part.
+- **Thorough**: 11 of the 113 questions got no answer. On the other 102 it is correct on 80 and "programme" on 76, too
+  small a difference to tell from chance.
+- **Checked**: the second step changes the verdict of 3 answers, and none becomes correct.
+
+Why answers fail, for "programme": of the 30 that are not fully correct, 7 lack a needed passage and 23 have all of them.
+Most of the 23 leave out a condition. Others miss that a rule applies only to some students, or cannot connect a
+reference such as "the module group of § 4 Abs. 3 Nr. 5" with the name in the question.
+
+How reliable is this? A second grading of the same 327 answers in another order changed 3 verdicts and no conclusion. 47
+questions were answered twice by "thorough"; 38 and 37 of these answers are correct.
+
+Limits: one judge from the same family as the model. After a restart two runs worked at the same time, so most
+"thorough" and all "checked" answers exist twice; the first one counts, which was decided before grading. The time of
+"thorough" is therefore from the 43 answers before the restart, the one of "checked" is too high. Not checked on test.
+
+Files in `eval/variants/`: `prompts_options.jsonl`, `answers_options.jsonl` (first answers only),
+`verdicts_options.jsonl` and `verdicts_options_second.jsonl` (the second grading, with the repeated "thorough" answers).

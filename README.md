@@ -89,6 +89,10 @@ The prompts were shortened afterwards to at most six passages. In a new, separat
 these prompts was correct on 0.73, partly correct on 0.17, wrong on 0.04 and refused 0.06 of the answerable questions. The
 judge prompt was new, so this cannot be compared with the table. The final prompts were not checked on test.
 
+Three ways to get better answers from the same model did not help on dev. Correct were 0.74 as it is, 0.73 with the
+programme chosen by the student, 0.71 when the model thinks first and 0.73 when it checks its own answer. Thinking first
+takes about ten times as long and gave no answer to 11 of 113 questions.
+
 **Why Colab?** The language models were compared on Colab, because my laptop has no dedicated GPU. On the laptop, 26B took
 about two minutes per answer with the long prompts. The smaller E4B took about one minute, and about half a minute with
 the short ones, plus the search (median of five questions).
