@@ -328,3 +328,28 @@ as if they applied to every portfolio exam. Copying the text word for word does 
 
 Graded by Gemini, answers blind and in shuffled order. A second grading agrees on every answer and gives 5 / 6 / 23 for
 the sentences. Files: `answers_options.jsonl` (way `notes`) and `verdicts_notes.jsonl`.
+
+## Step 14: a model for the free GPU of Colab
+
+Gemma 4 26B needs an L4, which costs compute units. Gemma 4 12B (7 GB, `gemma4:12b-it-qat`) and E4B (6 GB) also fit on
+the free T4. Both answered the 154 dev questions there with today's prompts (`colab_154.jsonl`,
+`notebooks/compare_llms.ipynb`). The answers of 26B are those of step 12 ("today"), from an L4. Gemini graded all three
+together, blind and in shuffled order.
+
+| Dev | correct | partly | wrong | refused | answered although not covered (41) | median s |
+|---|---|---|---|---|---|---|
+| E4B | 0.59 | 0.25 | 0.12 | 0.04 | 2 | 1.9 (T4) |
+| 12B | 0.74 | 0.09 | 0.11 | 0.06 | 1 | 5.7 (T4) |
+| 26B | 0.74 | 0.14 | 0.05 | 0.06 | 1 | 1.7 (L4) |
+
+- 12B against E4B: 23 questions only 12B answers correctly, 6 only E4B (p = 0.002), and not more wrong answers. The rule
+  set before the run was p < 0.05 and not more wrong answers, so 12B is the choice for the free T4.
+- 12B against 26B: as many correct answers (8 questions better, 8 worse), but 12 instead of 6 wrong ones (p = 0.15; in a
+  second grading 13 instead of 5, p = 0.04). 26B stays the default.
+
+The second grading, in another order, changed 6 of 335 verdicts and none of these decisions.
+
+Not measured: whether the search models and 12B fit on a T4 together, and the bigger models Gemma 4 31B, Qwen 3.8 27B and
+Qwen4 35B, because no G4 or A100 was available. The notebook is prepared for them and skips finished models.
+
+Files in `eval/variants/`: `answers_154_<model>.jsonl`, `verdicts_154.jsonl` and `verdicts_154_second.jsonl`.

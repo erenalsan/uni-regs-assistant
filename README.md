@@ -93,6 +93,9 @@ Three ways to get better answers from the same model did not help on dev. Correc
 programme chosen by the student, 0.71 when the model thinks first and 0.73 when it checks its own answer. Thinking first
 takes about ten times as long and gave no answer to 11 of 113 questions.
 
+**On a free GPU.** Gemma 4 12B also fits on the free T4 of Colab. On dev it is correct as often as 26B (0.74), but wrong
+twice as often (0.11 instead of 0.05). E4B reaches 0.59 there. The whole page with 12B was not tried on a T4 yet.
+
 **Why Colab?** The language models were compared on Colab, because my laptop has no dedicated GPU. On the laptop, 26B took
 about two minutes per answer with the long prompts. The smaller E4B took about one minute, and about half a minute with
 the short ones, plus the search (median of five questions).
