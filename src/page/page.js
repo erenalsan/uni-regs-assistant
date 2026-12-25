@@ -347,7 +347,7 @@ async function ask(event) {
   if ($("ask").disabled || !$("question").value.trim()) return; // Enter and the examples also work while a question is running
   const question = asked = $("question").value.trim();
   closeBubble();
-  $("ask").disabled = $("programme").disabled = $("effort").disabled = true;
+  $("ask").disabled = $("programme").disabled = true;
   $("result").hidden = true;
   scrollTo({ top: 0 }); // the question bar is also used from further down
   document.body.classList.remove("arriving");
@@ -355,14 +355,11 @@ async function ask(event) {
   clearDesk();
   showScope();
   setMood("thinking");
-  const think = $("effort").value === "thorough"; // the model thinks before it answers
-  setStatus(think ? "Let me think about that. It can take a minute."
-    : isRecorded ? "Let me look that up." : "Let me look that up. The first question takes longer.");
+  setStatus(isRecorded ? "Let me look that up." : "Let me look that up. The first question takes longer.");
   // a recorded answer is there at once; this keeps the thinking clerk visible
   const pause = new Promise((resolve) => setTimeout(resolve, isRecorded && !calm.matches ? 1400 : 0));
   try {
-    const body = JSON.stringify({ question, programme: $("programme").value, think });
-    const response = await fetch("ask", { method: "POST", body });
+    const response = await fetch("ask", { method: "POST", body: JSON.stringify({ question, programme: $("programme").value }) });
     const reply = await response.json();
     if (!response.ok) throw new Error(reply.error || "The server could not answer. Ask again.");
     await pause;
@@ -375,7 +372,7 @@ async function ask(event) {
     const isOwn = !(error instanceof TypeError || error instanceof SyntaxError);
     setStatus(isOwn ? error.message : "The server does not answer. Check that it is running, then ask again.", true);
   } finally {
-    $("ask").disabled = $("programme").disabled = $("effort").disabled = false;
+    $("ask").disabled = $("programme").disabled = false;
     document.body.classList.remove("searching");
     readyForNext();
   }
@@ -415,8 +412,6 @@ async function start() {
   $("programme").append(...Object.keys(levels).map((name) => make("option", name)));
   binders = new Map(info.documents.map((doc, place) => [doc.id, binder(doc, place)]));
   $("shelf").append(...binders.values());
-  $("any-answer").hidden = !isRecorded; // only quick answers were recorded
-  $("choose-answer").hidden = isRecorded;
   if (isRecorded) $("question").placeholder = "Type a word, choose a question";
   const known = info.examples.filter((question) => suggestions.some((entry) => entry.question === question));
   $("examples").querySelector("ul").append(...known.map(exampleItem));

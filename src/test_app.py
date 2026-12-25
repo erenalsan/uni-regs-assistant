@@ -96,8 +96,7 @@ def test_server() -> None:
     for reply in recorded.values():  # the page fades what was not searched, so no passage may come from there
         assert {view["doc"] for view in reply["passages"]} <= set(reply["searched"])
     for bad in ({"question": "?"}, {"question": " "}, {"question": "x" * 501}, {"programme": ""}, [],
-                {"question": question, "programme": "B.Sc. Astrologie"}, {"question": question, "programme": ["x"]},
-                {"question": question, "think": "yes"}):
+                {"question": question, "programme": "B.Sc. Astrologie"}, {"question": question, "programme": ["x"]}):
         assert post(address, bad)[0] == 400, bad
 
 

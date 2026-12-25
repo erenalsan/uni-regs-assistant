@@ -26,7 +26,7 @@ from programme import in_scope  # noqa: E402
 
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:11434/v1/chat/completions")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemma4:26b-a4b-it-qat")
-# With thinking, the limit includes the thoughts. More would last longer than the tunnel of the demo waits (100 s).
+# With thinking, the limit includes the thoughts. Only scripts/compare_answers.py uses it: it did not help (step 12).
 ANSWER_TOKENS, THINKING_TOKENS = 600, 4000
 
 # a line below a passage that quotes another one: "§ 4 Abs. 3: ...", or says to whom an amendment applies
@@ -168,19 +168,19 @@ def ask_model(messages: list[dict], think: bool = False) -> str:
     except (ValueError, LookupError, TypeError, AttributeError) as error:
         raise ModelError("The language model sent a reply that cannot be read. Ask again.") from error
     if think and is_cut_off:  # the thoughts used up the tokens, so conditions may be missing at the end
-        raise ModelError("The language model thought for too long. Choose a quick answer or rephrase the question.")
+        raise ModelError("The language model thought for too long.")
     if not answer:
         raise ModelError("The language model sent an empty answer. Ask again or rephrase the question.")
     return answer
 
 
-def answer(question: str, programme: str | None = None, think: bool = False) -> dict:
-    """Search, ask the model and return what the page shows. Thinking first takes longer."""
+def answer(question: str, programme: str | None = None) -> dict:
+    """Search, ask the model and return what the page shows."""
     from export_prompts import SYSTEM, prompt_texts, user_message
 
     passages = find_passages(question, programme)
     texts = prompt_texts(passages)
     reply = ask_model([{"role": "system", "content": SYSTEM},
-                       {"role": "user", "content": user_message(question, texts)}], think)
+                       {"role": "user", "content": user_message(question, texts)}])
     return {**result(reply, [(chunk["id"], text) for chunk, text in zip(passages, texts)]),
             "searched": searched(question, programme)}

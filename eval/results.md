@@ -286,6 +286,7 @@ Kept: today's way. No other way gives more correct answers.
   get better. Choosing it stays possible. A passage that was split into parts counts as found with any part.
 - **Thorough**: 11 of the 113 questions got no answer. On the other 102 it is correct on 80 and "programme" on 76, too
   small a difference to tell from chance.
+  The page had offered it as a choice; the choice was removed.
 - **Checked**: the second step changes the verdict of 3 answers, and none becomes correct.
 
 Why answers fail, for "programme": of the 30 that are not fully correct, 7 lack a needed passage and 23 have all of them.

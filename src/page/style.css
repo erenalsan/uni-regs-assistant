@@ -58,7 +58,7 @@ footer p { max-width: 48rem; margin: 0; }
 
 /* The form reads as one sentence and is the largest thing on the page. */
 form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 0; align-items: end; padding-top: clamp(1.5rem, 6vh, 4rem); }
-.sentence { margin: 0 0 1rem; font-size: clamp(1.625rem, 4.2vw, 3.25rem); line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.sentence { margin: 0 0 1rem; font-size: clamp(1.625rem, 4.2vw, 3.25rem); line-height: 1.25; letter-spacing: -.01em; }
 .asked form { padding-block: .875rem .75rem; }
 .asked .sentence { margin-bottom: .625rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
 select, input, button { font: inherit; color: inherit; border-radius: 0; }
