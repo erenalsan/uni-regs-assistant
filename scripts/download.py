@@ -8,14 +8,12 @@ Usage (from the project root):
 - Uses only the Python standard library.
 """
 
-import csv
 import time
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-METADATA = ROOT / "metadata.csv"
-RAW_DIR = ROOT / "data" / "raw"
+from common import RAW_DIR, read_metadata
+
 DELAY_SECONDS = 3
 USER_AGENT = "uni-regs-assistant/0.1 (student research project)"
 
@@ -30,10 +28,7 @@ def download(url: str, target: Path) -> None:
 def main() -> None:
     """Download what is missing and report what failed."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-
-    with METADATA.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-
+    rows = read_metadata()
     skipped, failed = 0, []
     for i, row in enumerate(rows, start=1):
         target = RAW_DIR / row["file"]

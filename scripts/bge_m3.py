@@ -8,13 +8,14 @@ sentence-transformers only returns the dense one, so this file runs the model di
 
 import functools
 import hashlib
-from pathlib import Path
 
 import numpy as np
 
+from common import EMBEDDINGS
+
 MODEL_ID = "BAAI/bge-m3"
 BATCH = 8
-CACHE = Path(__file__).resolve().parent.parent / "data" / "processed" / "embeddings" / "bge_m3.npz"
+CACHE = EMBEDDINGS / "bge_m3.npz"
 
 Lexical = dict[int, float]  # token id -> weight
 Encoded = tuple[np.ndarray, Lexical]  # (dense vector, lexical weights)

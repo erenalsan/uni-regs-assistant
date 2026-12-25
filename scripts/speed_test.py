@@ -1,15 +1,15 @@
 """Measure how long a language model takes on this computer. Needs only Python and a running llama-server (llama.cpp).
 
-Start the server with one model (the commands are in HANDOVER.md), then run in a second window:
+Start the server with one model (the commands are in docs/evaluation.md), then run in a second window:
     python scripts/speed_test.py
 """
 
 import json
 import statistics
 import urllib.request
-from pathlib import Path
 
-PROMPTS = Path(__file__).resolve().parent.parent / "eval" / "prompts.jsonl"
+from common import PROMPTS, read_jsonl
+
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 # the same settings as in notebooks/compare_llms.ipynb; without the cache every prompt is read in full
 OPTIONS = {"temperature": 0, "seed": 0, "max_tokens": 600, "cache_prompt": False,
@@ -26,8 +26,8 @@ def ask(messages: list[dict]) -> dict:
 
 def pick_prompts(count: int = 5) -> list[dict]:
     """Dev prompts spread evenly from the shortest to the longest."""
-    prompts = [json.loads(line) for line in PROMPTS.read_text(encoding="utf-8").splitlines()]
-    dev = sorted((p for p in prompts if p["split"] == "dev"), key=lambda p: len(p["messages"][1]["content"]))
+    dev = [p for p in read_jsonl(PROMPTS) if p["split"] == "dev"]
+    dev.sort(key=lambda p: len(p["messages"][1]["content"]))
     return [dev[round(i * (len(dev) - 1) / (count - 1))] for i in range(count)]
 
 

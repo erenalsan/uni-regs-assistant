@@ -349,7 +349,11 @@ together, blind and in shuffled order.
 
 The second grading, in another order, changed 6 of 335 verdicts and none of these decisions.
 
-Not measured: whether the search models and 12B fit on a T4 together, and the bigger models Gemma 4 31B, Qwen 3.8 27B and
-Qwen4 35B, because no G4 or A100 was available. The notebook is prepared for them and skips finished models.
+The whole page on a T4 with 12B (`notebooks/demo.ipynb`): the search models fit next to it, 12.9 of 15.4 GB are used. Three
+questions, one run: 38 s for the first one, which waits for the search models, 5 s with a saved search and 17 s for a new
+question with a long answer.
+
+Not measured: the bigger models Gemma 4 31B, Qwen 3.8 27B and Qwen4 35B, because no G4 or A100 was available. The notebook
+is prepared for them and skips finished models.
 
 Files in `eval/variants/`: `answers_154_<model>.jsonl`, `verdicts_154.jsonl` and `verdicts_154_second.jsonl`.

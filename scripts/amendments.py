@@ -139,8 +139,8 @@ def self_check() -> None:
         "text": "Header\n[1] Tritt am 1. März 2026 in Kraft. [2] Gilt erstmalig für WS 2026/27.",
         "context": "", "links": [],
     }
-    rule1 = {"id": "b#§ 4 Abs. 1", "doc": "b", "section": "§ 4", "ref": "§ 4 Abs. 1", "text": "H\n(1) Alt.", "links": []}
-    rule2 = {"id": "b#§ 5", "doc": "b", "section": "§ 5", "ref": "§ 5", "text": "H\nAndere Regel.", "links": []}
+    rule1 = {"section": "§ 4", "ref": "§ 4 Abs. 1", "text": "H\n(1) Alt.", "links": []}
+    rule2 = {"section": "§ 5", "ref": "§ 5", "text": "H\nAndere Regel.", "links": []}
     connect_items([item], [trans], [rule1, rule2], {"§ 4": "(1) Alt."})
     connect_transitions([item], [trans])
     assert rule1["links"] == ["a#§ 1", "a#§ 2"]
@@ -150,9 +150,8 @@ def self_check() -> None:
 
     text = "Header\nDie Prüfungsordnung wird geändert: § 4 Abs. 3 wird aufgehoben."
     para_repeal = {**item, "id": "c#§ 1", "text": text}
-    rule3 = {"id": "b#§ 5", "doc": "b", "section": "§ 5", "ref": "§ 5", "text": "H\nAndere Regel.", "links": []}
-    connect_items([para_repeal], [trans], [rule3], {"§ 4": "(3) Weg."})
-    assert rule3["links"] == []
+    connect_items([para_repeal], [trans], [rule2], {"§ 4": "(3) Weg."})
+    assert rule2["links"] == []
 
 
 if __name__ == "__main__":

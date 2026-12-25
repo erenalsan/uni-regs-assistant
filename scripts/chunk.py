@@ -12,15 +12,11 @@ Every chunk text starts with a header naming the document and §, because "Abs. 
 
 import json
 import re
-from pathlib import Path
 
 from amendments import connect
+from common import CHUNKS, PROCESSED, ROOT, write_jsonl
 from references import cited_quotes
 from split_text import split_passage
-
-ROOT = Path(__file__).resolve().parent.parent
-PROCESSED = ROOT / "data" / "processed"
-OUT = PROCESSED / "chunks.jsonl"
 
 MAX_SECTION = 1500  # decides which passages exist; the eval gold names them, so changing it changes the gold ids
 MAX_CHARS = 1200  # header and context come on top; together they stay below the 512 tokens of e5
@@ -124,10 +120,10 @@ def main() -> None:
 
     ids = [c["id"] for c in chunks]
     assert len(ids) == len(set(ids)), "duplicate chunk ids"
-    OUT.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in chunks), encoding="utf-8")
+    write_jsonl(CHUNKS, chunks)
 
     lengths = sorted(len(c["text"]) for c in chunks)
-    print(f"{len(chunks)} chunks -> {OUT.relative_to(ROOT)}; chars min {lengths[0]}, "
+    print(f"{len(chunks)} chunks -> {CHUNKS.relative_to(ROOT)}; chars min {lengths[0]}, "
           f"median {lengths[len(lengths) // 2]}, max {lengths[-1]}")
 
 

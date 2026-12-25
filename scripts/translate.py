@@ -6,13 +6,14 @@ and the prompts use is_english() to tell the language model in which language to
 
 import json
 import re
-from pathlib import Path
+
+from common import EMBEDDINGS
 
 MODEL_ID = "Helsinki-NLP/opus-mt-en-de"
 # Hugging Face's own safetensors conversion; the main branch only has an old pickle, which could run code on loading
 REVISION = "0012d6d6ff4b4dd06bee042d3294295f0e587abd"
 BATCH = 16
-CACHE = Path(__file__).resolve().parent.parent / "data" / "processed" / "embeddings" / "translations.json"
+CACHE = EMBEDDINGS / "translations.json"
 
 # Words typical of one language in questions. "in" and "an" are left out because both languages use them all the time.
 ENGLISH = set(

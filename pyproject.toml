@@ -1,0 +1,12 @@
+# Only settings of the linter: uvx ruff check. The packages are in requirements.txt.
+[tool.ruff]
+line-length = 120
+src = ["scripts", "src"]
+extend-exclude = ["*.ipynb"]  # the notebooks follow the habits of Colab
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "C4", "SIM", "UP", "ARG", "RET", "PIE", "C901"]
+ignore = [
+    "B905",   # zip() without strict: the lengths belong together by construction
+    "SIM905", # word lists are easier to read as one string
+]

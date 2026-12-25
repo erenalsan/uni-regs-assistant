@@ -13,6 +13,10 @@ let seat = null; // the binder he sits above, null for his own place at the righ
 let active = -1; // place of the highlighted suggestion
 // walk.webp: one stride of a real cat. Its length is in heights of the cat, `last` is the picture he stops in.
 const STRIDE = { pictures: 36, length: 1.02, perSecond: 1.7, last: 26 };
+// tap.webp: from the last picture of the stride he lifts a paw (0-6), hits what is below him (7-10), lifts it again (11-14).
+const LIFT = [0, 1, 2, 3, 4, 5, 6];
+const HIT = [7, 8, 9, 10, 11, 12, 13, 14];
+const TAP = { order: [...LIFT, ...HIT, ...HIT, ...LIFT.toReversed()], hit: 9, pause: 50 };
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Create an element; everything from the server goes in as text, never as HTML. */
@@ -22,6 +26,10 @@ function make(tag, text = "", props = {}) {
   return element;
 }
 
+const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+// ---------- The answer and its passages ----------
+
 /** "P1, S2; P3" -> [{number: 1, sentences: [2]}, {number: 3, sentences: []}] */
 function citations(inside) {
   return [...inside.matchAll(/\bP(\d+)((?:(?!\bP\d).)*)/g)].map(([, number, rest]) => ({
@@ -30,6 +38,9 @@ function citations(inside) {
       Array.from({ length: Math.max(1, Math.min(50, (to || from) - from + 1)) }, (_, i) => Number(from) + i)),
   }));
 }
+
+/** The citations of a whole answer. */
+const citationsIn = (text) => [...text.matchAll(/\[[^\]]*\bP\d[^\]]*\]/g)].flatMap(([inside]) => citations(inside));
 
 function citationButton({ number, sentences }) {
   const button = make("button", passages.get(number).label, { type: "button", className: "link cite" });
@@ -119,6 +130,13 @@ function quotesBox(quotes) {
   return box;
 }
 
+/** Highlight the tab and the citations of the open passage. */
+function markCurrent(number) {
+  for (const button of document.querySelectorAll("[data-number]")) {
+    button.setAttribute("aria-current", String(Number(button.dataset.number) === number));
+  }
+}
+
 /** Show a passage. Without a cited sentence the whole passage gets a stroke in the margin. */
 function openPassage(number, sentences = [], move = false) {
   const passage = passages.get(number);
@@ -133,9 +151,7 @@ function openPassage(number, sentences = [], move = false) {
   $("passage").replaceChildren(make("h3", `${passage.ref} ${passage.title}`), origin, rule);
   if (passage.quotes.length) $("passage").append(quotesBox(passage.quotes));
 
-  for (const button of document.querySelectorAll("[data-number]")) {
-    button.setAttribute("aria-current", String(Number(button.dataset.number) === number));
-  }
+  markCurrent(number);
   $("source").dataset.group = binders.get(passage.doc)?.dataset.group;
   $("source").hidden = false;
   if (isNew && !calm.matches) { // the sheet unrolls
@@ -155,6 +171,8 @@ function passageButton(passage, className) {
   button.addEventListener("click", () => openPassage(passage.number, passage.sentences, true));
   return button;
 }
+
+// ---------- The shelf ----------
 
 /** One binder per document. It opens the original; amendments are the thin ones next to their regulation. */
 function binder(doc, place) {
@@ -178,6 +196,7 @@ function fadeBinders(searched = [...binders.keys()]) {
   }
 }
 
+/** Back to the shelf without an answer: which documents apply to the chosen programme. */
 function showScope() {
   fadeBinders();
   setMood("idle");
@@ -199,16 +218,17 @@ function pullBinders(cited, uncited, searched) {
     $("caption").append(` ${searched.length} of ${binders.size} were searched for this question.`);
   }
   const source = cited[0] ?? uncited[0];
-  if (source) walkTo(binders.get(source.doc));
+  if (source) playWith(binders.get(source.doc));
 }
 
+// ---------- Showing a reply ----------
+
+/** The complete reply: the answer, a tab for every cited passage and the first of them opened. */
 function show(question, reply) {
   passages = new Map(reply.passages.map((passage) => [passage.number, { ...passage, sentences: [] }]));
-  for (const [inside] of reply.answer.matchAll(/\[[^\]]*\bP\d[^\]]*\]/g)) {
-    for (const { number, sentences } of citations(inside)) {
-      const passage = passages.get(number);
-      if (passage) Object.assign(passage, { cited: true, sentences: [...passage.sentences, ...sentences] });
-    }
+  for (const { number, sentences } of citationsIn(reply.answer)) {
+    const passage = passages.get(number);
+    if (passage) Object.assign(passage, { cited: true, sentences: [...passage.sentences, ...sentences] });
   }
   const all = [...passages.values()];
   const cited = all.filter((passage) => passage.cited);
@@ -229,10 +249,78 @@ function show(question, reply) {
   if (cited.length) openPassage(cited[0].number, cited[0].sentences);
 }
 
+/** While it is being worked on, a screen reader waits and nothing on the desk can be opened. */
+function setBusy(isBusy) {
+  $("answer").ariaBusy = String(isBusy);
+  $("answer-text").inert = $("source").inert = isBusy;
+}
+
+function setActivity(text) {
+  $("activity").querySelector("span").textContent = text;
+}
+
+/** The desk until the passages are found: the question and an empty sheet. */
+function showSearch(question) {
+  passages = new Map();
+  $("answer").querySelector("h2").textContent = question;
+  for (const id of ["answer-text", "tabs", "uncited", "passage"]) $(id).replaceChildren();
+  $("source").dataset.group = "0";
+  $("advice").hidden = true;
+  $("source").hidden = $("result").hidden = false;
+  setActivity("Searching the documents");
+  setBusy(true);
+}
+
+/** Leaf through the passages the model is reading, until it cites one. */
+async function leafThrough(mine) {
+  const numbers = [...passages.keys()];
+  for (let i = 0; mine === patrol && !$("answer-text").querySelector(".cite"); i++) {
+    openPassage(numbers[i % numbers.length]);
+    if (calm.matches) return;
+    await wait(1800);
+  }
+}
+
+function showReading(found, mine) {
+  passages = new Map(found.map((passage) => [passage.number, passage]));
+  $("tabs").replaceChildren(...found.map((passage) => passageButton(passage, "")));
+  setActivity(`Reading ${found.length === 1 ? "one passage" : `${found.length} passages`}`);
+  leafThrough(mine);
+}
+
+/** An unfinished answer without the half of a citation or of the ** for bold words. Opens what it cites last. */
+function showDraft(answer) {
+  let text = answer.replace(/\[[^\]]*$/, "");
+  if (text.split("**").length % 2 === 0) text = text.replace(/\*\*(?!.*\*\*)/s, "");
+  if (!text.trim()) return;
+  const countCites = () => $("answer-text").querySelectorAll(".cite").length;
+  const before = countCites();
+  showAnswer(text);
+  setActivity("Writing the answer");
+  const last = citationsIn(text).filter(({ number }) => passages.has(number)).at(-1);
+  if (!last) return;
+  passages.get(last.number).cited = true;
+  if (countCites() > before) openPassage(last.number, last.sentences);
+  else markCurrent(last.number); // the buttons in the text are new
+}
+
+/** Show the work on the answer. Asks again and again, because not every proxy passes on a stream. */
+async function followDraft(id, mine) {
+  while (mine === patrol) {
+    await wait(400);
+    const draft = await fetch(`draft?${id}`).then((response) => response.json()).catch(() => ({}));
+    if (mine !== patrol || !draft.passages?.length) continue;
+    if (!passages.size) showReading(draft.passages, mine);
+    showDraft(draft.answer);
+  }
+}
+
 function setStatus(text, isError = false) {
   $("status").textContent = text;
   $("status").classList.toggle("error", isError);
 }
+
+// ---------- The question field and its suggestions ----------
 
 /** The old question stays readable but selected, so typing replaces it. A phone would open its keyboard over the answer. */
 function readyForNext() {
@@ -293,6 +381,7 @@ function suggestionItem(question, programme, words) {
   return item;
 }
 
+/** The name of a programme and its questions. */
 function suggestionSection([programme, questions], words) {
   const items = questions.map((question) => suggestionItem(question, programme, words));
   if (!programme) return items;
@@ -302,6 +391,7 @@ function suggestionSection([programme, questions], words) {
   return [head, ...items];
 }
 
+/** Show the suggestions that fit the typed words. */
 function openBubble() {
   if ($("ask").disabled) return;
   const words = typedWords();
@@ -347,8 +437,10 @@ function askThis(question) {
   $("form").requestSubmit();
 }
 
+// ---------- The cat ----------
+
 /** Where the cat stands above a binder, or at the right end of the shelf. */
-function place(binder) {
+function spotAbove(binder) {
   const all = [...binders.values()];
   const [start, last] = [all[0].offsetLeft, all.at(-1)];
   const end = last.offsetLeft + last.offsetWidth - $("clerk").offsetWidth;
@@ -358,10 +450,10 @@ function place(binder) {
 
 /** Put the cat above a binder without a walk. On a phone the shelf is wider than the screen and follows him. */
 function sit(binder, behavior = "auto") {
-  const to = place(binder);
+  const to = spotAbove(binder);
   stroll++;
   seat = binder;
-  $("clerk").classList.remove("walking");
+  $("clerk").classList.remove("walking", "tapping");
   $("clerk").style.transform = `translateX(${to}px)`;
   $("shelf").scrollTo({ left: to - ($("shelf").clientWidth - $("clerk").offsetWidth) / 2, behavior });
   return to;
@@ -380,7 +472,7 @@ function gently(time, ramp) {
   return time < ramp ? time * time / (2 * ramp * (1 - ramp)) : (time - ramp / 2) / (1 - ramp);
 }
 
-/** Walk to a binder and sit down above it. Ends early if he is sent somewhere else. */
+/** Walk to a binder and sit down above it. False if he was sent somewhere else on the way. */
 async function walkTo(binder) {
   const clerk = $("clerk");
   const from = new DOMMatrix(getComputedStyle(clerk).transform).m41;
@@ -389,7 +481,7 @@ async function walkTo(binder) {
   // one picture for each piece of the way, so his paws stay where they touch the shelf
   const step = STRIDE.length * clerk.offsetHeight / STRIDE.pictures * Math.sign(to - from);
   const steps = Math.round((to - from) / step) || 0;
-  if (calm.matches || steps < 3) return;
+  if (calm.matches || steps < 3) return true;
   const seconds = Math.min(steps / STRIDE.pictures / STRIDE.perSecond + .3, 3.6);
   const ramp = Math.min(.3 / seconds, .5);
   const show = (left) =>
@@ -400,32 +492,53 @@ async function walkTo(binder) {
   const start = performance.now();
   for (let time = 0; time < 1;) {
     time = Math.min((await new Promise(requestAnimationFrame) - start) / 1000 / seconds, 1);
-    if (mine !== stroll) return;
+    if (mine !== stroll) return false;
     show(steps - Math.round(steps * gently(time, ramp)));
   }
   clerk.classList.remove("walking");
+  return true;
 }
 
-const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
+/** Walk to a binder and hit it twice with a paw, like a toy. */
+async function playWith(binder) {
+  if (!await walkTo(binder) || calm.matches) return;
+  const mine = stroll;
+  const paw = $("clerk").querySelector(".tap");
+  for (const picture of TAP.order) {
+    paw.style.backgroundPosition = `${picture % 5 * 25}% ${Math.floor(picture / 5) * 50}%`;
+    $("clerk").classList.add("tapping"); // in the same frame in which the walk ends
+    if (picture === TAP.hit) wobble(binder);
+    await wait(TAP.pause);
+    if (mine !== stroll) return;
+  }
+  $("clerk").classList.remove("tapping");
+}
+
+/** A binder that was hit sinks a little and swings back. */
+function wobble(binder) {
+  const swing = ["0", "1.6deg", "-1.1deg", ".5deg", "0"];
+  binder.animate({ rotate: swing, translate: ["0", "0 5px", "0", "0", "0"] }, { duration: 380, easing: "ease-out" });
+}
 
 /** While the answer is being written the cat looks at one binder after the other, always one close to him. */
 async function searchShelf(mine) {
   while (mine === patrol && !calm.matches) {
     const others = [...$("shelf").querySelectorAll(".binder:not(.out)")].filter((binder) => binder !== seat);
-    const way = (binder) => Math.abs(place(binder) - place(seat));
+    const way = (binder) => Math.abs(spotAbove(binder) - spotAbove(seat));
     const near = others.sort((a, b) => way(a) - way(b)).slice(0, 5);
     const next = near[Math.floor(Math.random() * near.length)];
     if (!next) return;
-    await walkTo(next);
+    await playWith(next);
     if (mine !== patrol) return;
     next.classList.add("hint");
-    await wait(1100);
+    await wait(700);
     if (mine === patrol) next.classList.remove("hint");
   }
 }
 
 function endSearch() {
   patrol++;
+  setBusy(false);
   activate(-1); // lowers the binder he was looking at
 }
 
@@ -433,6 +546,8 @@ function endSearch() {
 function setMood(mood) {
   $("clerk").dataset.mood = mood;
 }
+
+// ---------- Asking ----------
 
 /** The first question moves the page from the wall to the desk. */
 async function clearDesk() {
@@ -447,6 +562,7 @@ async function clearDesk() {
   return transition.updateCallbackDone;
 }
 
+/** Send the question, let the cat search meanwhile, then show the reply or the error. */
 async function ask(event) {
   event.preventDefault();
   if ($("ask").disabled || !$("question").value.trim()) return; // Enter and the examples also work while a question is running
@@ -459,13 +575,20 @@ async function ask(event) {
   document.body.classList.add("searching");
   showScope();
   setMood("thinking");
-  const mine = ++patrol; // taken now: the answer can be faster than the change of the page
-  clearDesk().then(() => searchShelf(mine));
+  const mine = ++patrol;
+  const id = String(Math.random());
+  clearDesk().then(() => {
+    if (mine !== patrol) return; // the answer was faster than the change of the page
+    showSearch(question);
+    searchShelf(mine);
+    if (!isRecorded) followDraft(id, mine);
+  });
   setStatus(isRecorded ? "Let me look that up." : "Let me look that up. The first question takes longer.");
   // a recorded answer is there at once; the cat needs a moment to search
   const pause = wait(isRecorded && !calm.matches ? 1400 : 0);
   try {
-    const response = await fetch("ask", { method: "POST", body: JSON.stringify({ question, programme: $("programme").value }) });
+    const body = JSON.stringify({ question, programme: $("programme").value, id });
+    const response = await fetch("ask", { method: "POST", body });
     const reply = await response.json();
     if (!response.ok) throw new Error(reply.error || "The server could not answer. Ask again.");
     await pause;
@@ -475,6 +598,7 @@ async function ask(event) {
     setMood(reply.covered ? "found" : "sorry");
   } catch (error) {
     endSearch();
+    $("result").hidden = true; // an unfinished answer may miss a condition
     setMood("sorry");
     // fetch() throws a TypeError without a connection, json() a SyntaxError when a proxy answers instead of the server
     const isOwn = !(error instanceof TypeError || error instanceof SyntaxError);

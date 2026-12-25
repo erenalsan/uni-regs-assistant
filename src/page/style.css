@@ -5,7 +5,8 @@
 @font-face { font-family: "Source Serif"; font-weight: 600; src: url(fonts/source-serif-600.woff2); font-display: swap; }
 
 /* The page is an archive: a wall in the orange of the university, a shelf with one binder per document, a cat who
-   walks on it to the binder with the answer, and a desk with that binder open. The colours are those of uni-passau.de, some a little darker. */
+   walks on it to the binder with the answer, and a desk with that binder open. The colours are those of uni-passau.de,
+   some a little darker. */
 :root {
   --paper: #ffffff;
   --desk: #f1f1f1;
@@ -188,6 +189,26 @@ nav { margin-top: auto; }
     linear-gradient(rgb(90 35 0 / .5), rgb(90 35 0 / .16) 5rem) no-repeat 0 var(--cat);
 }
 .asked #office { --cat: 6.75rem; --pull: 1.125rem; --height: 8rem; }
+/* Passau behind the shelf, only a little darker than the wall: he walks along the river. After the first question
+   the wall is lower and the town smaller. */
+#office { --river: 1.75rem; position: relative; }
+#town, #rivers { position: absolute; left: 0; width: 100%; pointer-events: none; }
+#town {
+  --town: calc(var(--cat) * 1.15);
+  top: calc(var(--cat) - var(--river) - var(--town));
+  height: var(--town);
+  background: url(town.svg) no-repeat 50% 100% / auto 100%;
+}
+.asked #town { --town: calc((var(--cat) - var(--river)) * 1.2); }
+.asked #office { --river: 1.25rem; }
+#rivers { top: calc(var(--cat) - var(--river)); height: var(--river); fill: rgb(90 35 0 / .2); }
+#rivers g { fill: none; stroke: rgb(255 255 255 / .35); stroke-width: 1.25; }
+#rivers g path { stroke-dasharray: 130 170 60 240; vector-effect: non-scaling-stroke; }
+#rivers g path:nth-child(2) { stroke-dasharray: 0 210 170 130 40 50; }
+#rivers g path:nth-child(3) { stroke-dasharray: 40 90 90 200 120 60; }
+.searching #rivers g { animation: flow 20s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -600; } }
+#examples { position: relative; z-index: 1; } /* in front of the town */
 #shelf {
   position: relative;
   display: flex;
@@ -209,6 +230,7 @@ nav { margin-top: auto; }
   background: linear-gradient(90deg, rgb(0 0 0 / .22) 5px, transparent 5px calc(100% - 3px), rgb(255 255 255 / .16) 0) var(--binder);
   color: var(--ink);
   text-decoration: none;
+  box-shadow: 0 var(--pull) 0 var(--binder); /* continues below, so that no gap opens under it when it moves up */
   transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .3s;
 }
 .binder.thin { flex: 2 0 1.875rem; height: 90%; }
@@ -248,10 +270,19 @@ nav { margin-top: auto; }
 .binder.out:not(.read, .cited) { opacity: .28; }
 .binder:is(.read, .hint) { transform: translateY(calc(var(--pull) * -.35)); }
 .binder.cited { transform: translateY(calc(var(--pull) * -1)); }
-/* the binder continues below, so that no gap opens under it when it moves up */
-.binder { box-shadow: 0 var(--pull) 0 var(--binder); }
 /* a marker flag on the binders the answer cites */
-.binder.cited::before { content: ""; position: absolute; top: -.5rem; right: 18%; width: .75rem; height: 1.5rem; background: var(--marker); z-index: 1; transform-origin: bottom; animation: flag .3s .35s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+.binder.cited::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -.5rem;
+  right: 18%;
+  width: .75rem;
+  height: 1.5rem;
+  background: var(--marker);
+  transform-origin: bottom;
+  animation: flag .3s .35s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
 @keyframes flag { from { transform: scaleY(0); } }
 /* once, when the page opens: the binders are put on the shelf */
 .arriving .binder { animation: arrive .5s calc(var(--place) * 35ms) cubic-bezier(.3, 1.2, .5, 1) backwards; }
@@ -273,8 +304,8 @@ nav { view-transition-name: shelf; }
 
 /* The cat. Every mood is a pose, so it also works without motion. page.js moves him along the shelf. */
 #clerk { position: absolute; top: 0; left: 0; width: calc(var(--cat) * 1.12); height: var(--cat); z-index: 1; pointer-events: none; }
-/* Sitting and walking, his head is at the same place. The new picture covers the old one before that one goes. */
-.seated, .walk { position: absolute; transition: opacity .12s, scale 0s .2s; }
+/* Sitting, walking and tapping, his head is at the same place. The new picture covers the old one before that one goes. */
+.seated, .walk, .tap { position: absolute; transition: opacity .12s, scale 0s .2s; }
 .seated { bottom: 0; left: 0; height: 95%; overflow: visible; }
 .walk {
   bottom: -2.8%;
@@ -283,12 +314,20 @@ nav { view-transition-name: shelf; }
   aspect-ratio: 420 / 256;
   background: url(kadu/walk.webp) 0 0 / 600% 600%;
   transform-origin: 70.1% 50%; /* the middle of #clerk */
-  opacity: 0;
-  transition: opacity .12s .08s;
 }
-.walking .walk { opacity: 1; transition-delay: 0s; }
-.walking .seated { opacity: 0; transition-delay: .08s, .2s; }
-.to-left :is(.seated, .walk) { scale: -1 1; }
+/* the same scale and place as .walk, with more room below for the paw */
+.tap {
+  bottom: -32.2%;
+  left: calc(var(--cat) * -.816);
+  height: 149%;
+  aspect-ratio: 616 / 446;
+  background: url(kadu/tap.webp) 0 0 / 500% 300%;
+  transform-origin: 66.9% 50%;
+}
+.walk, .tap { opacity: 0; transition: opacity .12s .08s; }
+.walking .walk, .tapping .tap { opacity: 1; transition-delay: 0s; }
+:is(.walking, .tapping) .seated { opacity: 0; transition-delay: .08s, .2s; }
+.to-left :is(.seated, .walk, .tap) { scale: -1 1; }
 .to-left .thought text { scale: -1 1; transform-box: fill-box; transform-origin: center; }
 .tail { transform-origin: 20px 208px; animation: sway 5s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-7deg); } }
@@ -340,6 +379,44 @@ nav { view-transition-name: shelf; }
 .cite[aria-current="true"] { background: var(--marker); color: var(--ink); }
 #uncited { margin-top: 1.5rem; color: var(--quiet); font-size: 1rem; }
 #uncited .link { margin-right: 1rem; }
+
+/* While an answer is in the making: what is going on, a cursor behind the text, and a sheet of fixed height. */
+#activity { display: none; gap: .75rem; align-items: center; color: var(--quiet); font-size: 1.125rem; }
+[aria-busy="true"] #activity { display: flex; }
+#activity svg { width: 5.5rem; fill: var(--ink); }
+#activity use { animation: step 2s infinite backwards; }
+#activity use:nth-of-type(2) { animation-delay: .3s; }
+#activity use:nth-of-type(3) { animation-delay: .6s; }
+#activity use:nth-of-type(4) { animation-delay: .9s; }
+@keyframes step { 0% { opacity: .12; } 8%, 45% { opacity: 1; } 75%, 100% { opacity: .12; } }
+[aria-busy="true"] #answer-text > p:last-child::after,
+[aria-busy="true"] #answer-text > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: .125em;
+  height: 1.05em;
+  margin-left: .15em;
+  background: var(--ink);
+  vertical-align: -.15em;
+  animation: cursor 1s steps(1) infinite;
+}
+@keyframes cursor { 50% { opacity: 0; } }
+#source[inert] #passage { height: 26rem; overflow: hidden; }
+#source[inert] #passage::after { /* a longer passage fades out */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5rem;
+  background: linear-gradient(transparent, var(--paper));
+}
+/* nothing found yet: the lines of an empty sheet, with a light that runs over them */
+#passage:empty {
+  background:
+    linear-gradient(transparent, var(--paper), transparent) no-repeat 0 0 / 100% 9rem,
+    repeating-linear-gradient(transparent 0 1.75rem, var(--edge) 0 calc(1.75rem + 1px)) var(--paper);
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan { to { background-position: 0 100%, 0 0; } }
 
 /* Register tabs on a folder: one per cited passage. */
 #source { align-self: start; min-width: 0; scroll-margin-top: 11rem; }

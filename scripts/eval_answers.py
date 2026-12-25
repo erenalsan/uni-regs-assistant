@@ -17,14 +17,12 @@ import re
 import sys
 from pathlib import Path
 
+from common import EVAL, PROMPTS, QUESTIONS
+from prompt import REFUSAL_RE
 from translate import ENGLISH, GERMAN
 
-ROOT = Path(__file__).resolve().parent.parent
-QUESTIONS = ROOT / "eval" / "questions_draft.jsonl"
-DEFAULT_PROMPTS = ROOT / "eval" / "prompts.jsonl"
-DEFAULT_REVIEW = ROOT / "eval" / "answers_review.md"
+DEFAULT_REVIEW = EVAL / "answers_review.md"
 
-REFUSAL_RE = re.compile(r"""^[\s*_`#"']*NOT_COVERED\b""")
 # "[P1, S2; P3, Satz 1]" also names sentences: only the numbers after a P are passages.
 # A plain "[2]" is the number of a sentence.
 CITATION_RE = re.compile(r"\[[^\]]*\bP\d[^\]]*\]")
@@ -132,14 +130,14 @@ def resolve_passage_counts(answers_dir: Path, prompts_arg: str | None) -> tuple[
         if not path.exists():
             sys.exit(f"prompts file not found: {path}")
         return passage_counts_in(path), f"using {path}"
-    if not DEFAULT_PROMPTS.exists():
+    if not PROMPTS.exists():
         return None, "skipping bad_cite check: no prompts file found (pass --prompts PATH to enable)"
     # the notebook names the folder after the prompts file it used
     suffix = re.search(r"_([0-9a-f]{8})$", answers_dir.name)
-    digest = hashlib.sha256(DEFAULT_PROMPTS.read_bytes()).hexdigest()[:8]
+    digest = hashlib.sha256(PROMPTS.read_bytes()).hexdigest()[:8]
     if suffix and suffix.group(1) != digest:
-        return None, f"skipping bad_cite check: {DEFAULT_PROMPTS.name} is now {digest} (pass --prompts PATH to enable)"
-    return passage_counts_in(DEFAULT_PROMPTS), f"using {DEFAULT_PROMPTS} (hash {digest})"
+        return None, f"skipping bad_cite check: {PROMPTS.name} is now {digest} (pass --prompts PATH to enable)"
+    return passage_counts_in(PROMPTS), f"using {PROMPTS} (hash {digest})"
 
 
 def mean_str(values: list[bool | float]) -> str:

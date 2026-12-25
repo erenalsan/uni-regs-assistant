@@ -6,15 +6,13 @@ Checks every gold and gold_alt id exists in chunks.jsonl, then writes eval/revie
 each question with its expected answer and the full text of its gold chunks.
 """
 
-import csv
 import json
 import sys
 from collections import Counter
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-OUT = ROOT / "eval" / "review.md"
+from common import CHUNKS, EVAL, ROOT, read_jsonl, read_metadata
+
+OUT = EVAL / "review.md"
 
 TYPES = {"factual", "table", "amendment", "programme", "unanswerable"}
 LANGS = {"de", "en"}
@@ -24,7 +22,7 @@ SPLITS = {"dev", "test"}  # tune on dev, report test
 def passage_texts() -> dict[str, str]:
     """"<doc>#<§ Abs.>" -> text of all its chunks."""
     passages: dict[str, str] = {}
-    for chunk in map(json.loads, CHUNKS.read_text(encoding="utf-8").splitlines()):
+    for chunk in read_jsonl(CHUNKS):
         key = f"{chunk['doc']}#{chunk['ref']}"
         passages[key] = f"{passages[key]}\n\n{chunk['text']}" if key in passages else chunk["text"]
     return passages
@@ -58,8 +56,7 @@ def main() -> None:
     path = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "eval/questions_draft.jsonl")
     questions = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     passages = passage_texts()
-    with (ROOT / "metadata.csv").open(encoding="utf-8") as f:
-        programmes = {row["programme"] for row in csv.DictReader(f)}
+    programmes = {row["programme"] for row in read_metadata()}
 
     errors = [error for q in questions for error in question_errors(q, programmes, passages)]
     errors += [f"duplicate id {i}" for i, count in Counter(q["id"] for q in questions).items() if count > 1]

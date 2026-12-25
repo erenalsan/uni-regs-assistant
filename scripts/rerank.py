@@ -8,12 +8,13 @@ import functools
 import hashlib
 import json
 import math
-from pathlib import Path
+
+from common import EMBEDDINGS
 
 MODEL_ID = "BAAI/bge-reranker-v2-m3"
 BATCH = 8
 MAX_TOKENS = 640  # question, chunk and context fit
-CACHE = Path(__file__).resolve().parent.parent / "data" / "processed" / "embeddings" / "rerank.json"
+CACHE = EMBEDDINGS / "rerank.json"
 
 Pair = tuple[str, str]  # (question, passage)
 

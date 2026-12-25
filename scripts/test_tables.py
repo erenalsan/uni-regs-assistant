@@ -5,13 +5,14 @@ import re
 
 import pymupdf
 
-from extract import METADATA, OUT_DIR, RAW_DIR, csv, to_pdf
+from common import PROCESSED, RAW_DIR, read_metadata
+from extract import to_pdf
 
 
 def markdown_tables(text: str) -> list[list[list[str]]]:
     """Tables as rows of cells; each table starts with the row above a "| --- |" line."""
     blocks = re.findall(r"(?:^\|.*\n?)+", text, flags=re.M)
-    tables = []
+    tables, previous = [], []
     for block in blocks:
         rows = [[c.strip() for c in ln.strip()[1:-1].split("|")] for ln in block.strip().split("\n")]
         for row in rows:
@@ -62,11 +63,9 @@ def check_totals(tables: list[list[list[str]]]) -> int:
 
 
 if __name__ == "__main__":
-    with METADATA.open(newline="", encoding="utf-8") as f:
-        files = [row["file"] for row in csv.DictReader(f)]
-    for name in files:
+    for name in [row["file"] for row in read_metadata()]:
         src = RAW_DIR / name
-        doc = json.loads((OUT_DIR / f"{src.stem}.json").read_text(encoding="utf-8"))
+        doc = json.loads((PROCESSED / f"{src.stem}.json").read_text(encoding="utf-8"))
         text = "\n".join(s["text"] for s in doc["sections"])
         tables = markdown_tables(text)
         assert all(len(r) == len(t[0]) for t in tables for r in t), name

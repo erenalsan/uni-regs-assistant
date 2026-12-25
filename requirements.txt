@@ -1,0 +1,7 @@
+# Not needed for the recorded answers (python src/app.py --recorded): that is only Python.
+pymupdf          # text of the PDF files
+numpy
+torch            # search models; without a GPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers
+sentencepiece
+sacremoses       # only scripts/eval_retrieval.py, for the measured translation

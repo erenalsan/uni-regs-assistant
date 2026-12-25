@@ -1,12 +1,12 @@
 """Answer one question about the study regulations: search passages, ask the language model, name the sources.
 
 Search and prompt are the ones measured in eval/results.md, so this file reuses the code in scripts/.
-The language model is any server with the OpenAI chat interface (Ollama, llama-server), set by two environment variables:
+The language model is any server with the OpenAI chat interface (Ollama, llama-server). Two environment variables
+choose it:
     LLM_URL    default http://127.0.0.1:11434/v1/chat/completions
     LLM_MODEL  default gemma4:26b-a4b-it-qat
 """
 
-import csv
 import functools
 import http.client
 import json
@@ -16,13 +16,15 @@ import sys
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from eval_answers import REFUSAL_RE  # noqa: E402
+from common import CHUNKS, read_jsonl, read_metadata  # noqa: E402
 from programme import in_scope  # noqa: E402
+from prompt import REFUSAL_RE, prompt_messages, prompt_texts  # noqa: E402
 
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:11434/v1/chat/completions")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemma4:26b-a4b-it-qat")
@@ -40,8 +42,7 @@ class ModelError(Exception):
 @functools.cache
 def documents() -> dict[str, dict]:
     """File name without ending -> its row in metadata.csv."""
-    with (ROOT / "metadata.csv").open(encoding="utf-8", newline="") as f:
-        return {Path(row["file"]).stem: row for row in csv.DictReader(f)}
+    return {Path(row["file"]).stem: row for row in read_metadata()}
 
 
 def document_names(doc: dict) -> tuple[str, str]:
@@ -117,12 +118,9 @@ def result(answer: str, passages: list[tuple[str, str]]) -> dict:
 
 
 @functools.cache
-def load_chunks() -> tuple[list[dict], list[str]]:
-    """(chunks, their searched texts), read once."""
-    from eval_retrieval import CHUNKS, full_text, read_jsonl
-
-    chunks = read_jsonl(CHUNKS)
-    return chunks, [full_text(chunk) for chunk in chunks]
+def load_chunks() -> list[dict]:
+    """All passages of all documents, read once."""
+    return read_jsonl(CHUNKS)
 
 
 def searched(question: str, programme: str | None) -> list[str]:
@@ -133,17 +131,19 @@ def searched(question: str, programme: str | None) -> list[str]:
 def find_passages(question: str, programme: str | None) -> list[dict]:
     """The chunks for the prompt. Without a programme, the question decides which documents are searched."""
     # imported here so that recorded answers can be shown without numpy and torch
-    import numpy as np
+    from search import best_passages, search
 
+    chunks = load_chunks()
+    return best_passages(search([question], chunks, programme)[0], chunks)
+
+
+def load_models() -> None:
+    """Load the two search models, so that the first question does not wait for them."""
     import bge_m3
-    from eval_retrieval import reranked
-    from export_prompts import PASSAGES, with_links
+    import rerank
 
-    chunks, texts = load_chunks()
-    dense, _ = bge_m3.scores([question], texts)
-    allowed = np.array([[in_scope(question, chunk, programme) for chunk in chunks]])
-    scores = reranked(np.where(allowed, dense, -np.inf), [question], texts)[0]
-    return with_links([chunks[i] for i in np.argsort(-scores)[:PASSAGES]], {chunk["id"]: chunk for chunk in chunks})
+    bge_m3.load_model()
+    rerank.load_model()
 
 
 def options(think: bool) -> dict:
@@ -152,13 +152,33 @@ def options(think: bool) -> dict:
             "reasoning_effort": "medium" if think else "none", "chat_template_kwargs": {"enable_thinking": think}}
 
 
-def ask_model(messages: list[dict], think: bool = False) -> str:
-    """Send the prompt to the language model and return its answer, without its thoughts."""
-    body = json.dumps({"model": LLM_MODEL, "messages": messages, **options(think)}).encode()
+def read_stream(lines: Iterable[bytes], on_text: Callable[[str], None]) -> dict:
+    """Pass on the answer after every new piece; return the same as a reply that comes at once."""
+    text, finish_reason = "", None
+    for line in lines:
+        if not line.startswith(b"data: ") or line.strip() == b"data: [DONE]":
+            continue
+        choices = json.loads(line.removeprefix(b"data: "))["choices"]
+        if choices:  # the last piece can have none, only the number of tokens
+            text += choices[0]["delta"].get("content") or ""
+            finish_reason = choices[0].get("finish_reason") or finish_reason
+            on_text(text)
+    if not finish_reason:
+        raise ValueError("the answer ended too early")
+    return {"message": {"content": text}, "finish_reason": finish_reason}
+
+
+def ask_model(messages: list[dict], think: bool = False, on_text: Callable[[str], None] | None = None) -> str:
+    """Send the prompt to the language model and return its answer, without its thoughts.
+
+    on_text gets the unfinished answer again and again while it is written.
+    """
+    settings = {**options(think), "stream": on_text is not None}
+    body = json.dumps({"model": LLM_MODEL, "messages": messages, **settings}).encode()
     request = urllib.request.Request(LLM_URL, body, {"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=600) as reply:
-            choice = json.load(reply)["choices"][0]
+            choice = read_stream(reply, on_text) if on_text else json.load(reply)["choices"][0]
             answer = (choice["message"]["content"] or "").strip()
             is_cut_off = choice.get("finish_reason") == "length"
     except urllib.error.HTTPError as error:  # for example 404: Ollama does not have the model
@@ -174,13 +194,25 @@ def ask_model(messages: list[dict], think: bool = False) -> str:
     return answer
 
 
-def answer(question: str, programme: str | None = None) -> dict:
-    """Search, ask the model and return what the page shows."""
-    from export_prompts import SYSTEM, prompt_texts, user_message
+def may_refuse(text: str) -> bool:
+    """Whether an unfinished answer is a refusal or can still become one."""
+    return bool(REFUSAL_RE.match(text)) or "NOT_COVERED".startswith(text.lstrip(" \n\t*_`#\"'"))
 
+
+def answer(question: str, programme: str | None = None, on_draft: Callable[[dict], None] | None = None) -> dict:
+    """Search, ask the model and return what the page shows.
+
+    on_draft gets the result() of the unfinished answer; the first one has only the passages.
+    """
     passages = find_passages(question, programme)
     texts = prompt_texts(passages)
-    reply = ask_model([{"role": "system", "content": SYSTEM},
-                       {"role": "user", "content": user_message(question, texts)}])
-    return {**result(reply, [(chunk["id"], text) for chunk, text in zip(passages, texts)]),
-            "searched": searched(question, programme)}
+    sources = [(chunk["id"], text) for chunk, text in zip(passages, texts)]
+
+    def on_text(text: str) -> None:
+        if not may_refuse(text):
+            on_draft(result(text, sources))
+
+    if on_draft:
+        on_draft(result("", sources))
+    reply = ask_model(prompt_messages(question, texts), on_text=on_text if on_draft else None)
+    return {**result(reply, sources), "searched": searched(question, programme)}

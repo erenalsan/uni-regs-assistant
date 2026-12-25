@@ -2,7 +2,7 @@
 
 Usage (from the project root):
     python scripts/compare_embeddings.py encode <name>   score all passages with one model, in its own environment
-    python scripts/compare_embeddings.py report          compare the scored models with bge-m3, with the reranker as well
+    python scripts/compare_embeddings.py report          compare the scored models with bge-m3, also with the reranker
 """
 
 import json
@@ -12,10 +12,11 @@ import time
 
 import numpy as np
 
+import bge_m3
 import eval_retrieval as ev
-from programme import in_scope
+from common import CHUNKS, EMBEDDINGS, QUESTIONS, read_jsonl
+from search import full_text, reranked, scope_mask
 
-SCORES = ev.ROOT / "data" / "processed" / "embeddings"
 BATCH = 4
 
 # The revision is fixed because topk runs its own Python code (trust_remote_code); the code of this one was read.
@@ -28,8 +29,8 @@ MODELS = {
 
 def load(name: str):
     """The model with the settings of its model card; both classes have the same methods."""
-    import torch
     import sentence_transformers as st
+    import torch
 
     spec = MODELS[name]
     if name == "topk-small":  # one vector per token instead of one per text
@@ -45,8 +46,8 @@ def encode(name: str) -> None:
     """Save the scores (questions x passages), the time per question and the GPU memory."""
     import torch
 
-    questions = [q["question"] for q in ev.read_jsonl(ev.QUESTIONS)]
-    passages = [ev.full_text(c) for c in ev.read_jsonl(ev.CHUNKS)]
+    questions = [q["question"] for q in read_jsonl(QUESTIONS)]
+    passages = [full_text(c) for c in read_jsonl(CHUNKS)]
     model = load(name)
     model.encode_query(questions[:2])  # the first call is slow and does not count
     documents = model.encode_document(passages, batch_size=BATCH)
@@ -58,11 +59,11 @@ def encode(name: str) -> None:
         seconds.append(time.perf_counter() - start)
     scores = np.array(rows)
     assert scores.shape == (len(questions), len(passages)) and np.isfinite(scores).all()
-    SCORES.mkdir(parents=True, exist_ok=True)
-    np.save(SCORES / f"scores_{name}.npy", scores)
+    EMBEDDINGS.mkdir(parents=True, exist_ok=True)
+    np.save(EMBEDDINGS / f"scores_{name}.npy", scores)
     cost = {"ms per question": round(1000 * float(np.median(seconds))),
             "GPU GB": round(torch.cuda.max_memory_allocated() / 1e9, 1)}
-    (SCORES / f"cost_{name}.json").write_text(json.dumps(cost))
+    (EMBEDDINGS / f"cost_{name}.json").write_text(json.dumps(cost))
     print(name, cost)
 
 
@@ -88,16 +89,16 @@ def compare(run: tuple[str, str], baseline: str, questions: list[dict], ranks: d
 
 def score_runs(questions: list[dict], chunks: list[dict]) -> dict[tuple[str, str], np.ndarray]:
     """(system, chunks searched) -> scores; "+r" is the reranker on the ten best, as in the assistant."""
-    texts = [q["question"] for q in questions], [ev.full_text(c) for c in chunks]
-    systems = {"bge-m3": ev.bge_m3.scores(*texts)[0]}
-    systems |= {name: np.load(path) for name in MODELS if (path := SCORES / f"scores_{name}.npy").exists()}
-    guessed = np.array([[in_scope(q["question"], c) for c in chunks] for q in questions])
+    texts = [q["question"] for q in questions], [full_text(c) for c in chunks]
+    systems = {"bge-m3": bge_m3.scores(*texts)[0]}
+    systems |= {name: np.load(path) for name in MODELS if (path := EMBEDDINGS / f"scores_{name}.npy").exists()}
+    guessed = scope_mask(texts[0], chunks)
     runs = {}
     for name, scores in systems.items():
         assert scores.shape == guessed.shape, f"{name} was scored with other passages, encode it again"
         runs[name, "all"] = scores
         runs[name, "guessed"] = np.where(guessed, scores, -np.inf)
-        runs[f"{name}+r", "guessed"] = ev.reranked(runs[name, "guessed"], *texts)
+        runs[f"{name}+r", "guessed"] = reranked(runs[name, "guessed"], *texts)
     return runs
 
 
@@ -105,7 +106,7 @@ def report() -> None:
     """The table of eval_retrieval.py for every model, then the comparison with bge-m3."""
     ev.self_check()
     assert sign_test(3, 0) == 0.25 and sign_test(2, 2) == 1.0
-    questions, chunks = ev.read_jsonl(ev.QUESTIONS), ev.read_jsonl(ev.CHUNKS)
+    questions, chunks = read_jsonl(QUESTIONS), read_jsonl(CHUNKS)
     masks = [ev.gold_masks(q, chunks) for q in questions]
     runs = score_runs(questions, chunks)
     ranks = {run: [ev.gold_ranks(row, mask) for row, mask in zip(scores, masks)] for run, scores in runs.items()}
@@ -121,7 +122,7 @@ def report() -> None:
         if scope == "guessed":  # the assistant uses bge-m3 with the reranker
             compare((name, scope), "bge-m3+r", questions, ranks)
     for name in MODELS:
-        if (path := SCORES / f"cost_{name}.json").exists():
+        if (path := EMBEDDINGS / f"cost_{name}.json").exists():
             print(name, path.read_text())
 
 

@@ -20,9 +20,8 @@ import re
 import sys
 import time
 
-from eval_answers import REFUSAL_RE
-from eval_retrieval import QUESTIONS, ROOT, read_jsonl
-from export_prompts import SYSTEM, prompt_texts, user_message
+from common import QUESTIONS, ROOT, VARIANTS, read_jsonl, write_jsonl
+from prompt import REFUSAL_RE, prompt_messages, prompt_texts
 
 sys.path.insert(0, str(ROOT / "src"))
 import assistant  # noqa: E402  the code of the page is what gets measured
@@ -30,8 +29,8 @@ import assistant  # noqa: E402  the code of the page is what gets measured
 RUN = sys.argv[2] if len(sys.argv) > 2 else "dev"
 SPLIT = "test" if RUN == "test" else "dev"
 NAME = "test" if SPLIT == "test" else "options"
-PROMPTS = ROOT / "eval" / "variants" / f"prompts_{NAME}.jsonl"
-ANSWERS = ROOT / "eval" / "variants" / f"answers_{NAME}.jsonl"
+PROMPTS = VARIANTS / f"prompts_{NAME}.jsonl"
+ANSWERS = VARIANTS / f"answers_{NAME}.jsonl"
 WAYS = {"dev": ["today", "programme", "thorough", "checked", "notes"], "notes": ["notes"],
         "test": ["today", "programme"]}
 DRAFTS = {"checked": "programme", "notes": "today"}  # these ways continue the answer of another way
@@ -62,10 +61,9 @@ def search() -> None:
             continue
         for scope, programme in (("today", None), ("programme", question["programme"])):
             passages = assistant.find_passages(question["question"], programme)
-            message = user_message(question["question"], prompt_texts(passages))
             rows.append({"id": question["id"], "scope": scope, "passages": [chunk["id"] for chunk in passages],
-                         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": message}]})
-    PROMPTS.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+                         "messages": prompt_messages(question["question"], prompt_texts(passages))})
+    write_jsonl(PROMPTS, rows)
     print(len(rows), "prompts ->", PROMPTS.relative_to(ROOT))
 
 

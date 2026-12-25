@@ -1,8 +1,6 @@
 """Compare retrievers on the eval questions.
 
-Usage (from the project root, with .venv active):
-    pip install torch --index-url https://download.pytorch.org/whl/cpu
-    pip install transformers sentencepiece sacremoses
+Usage (from the project root, needs data/processed/chunks.jsonl):
     python scripts/eval_retrieval.py            # about a minute
     python scripts/eval_retrieval.py --rerank   # plus the reranker, about 8 s per question that is not cached yet
 
@@ -26,38 +24,22 @@ Refusal: the assistant answers if the top score reaches a threshold chosen on th
 Writes the rank of every gold passage to eval/retrieval_ranks.jsonl.
 """
 
-import json
 import re
 import sys
 from collections import Counter
-from pathlib import Path
 
 import numpy as np
 
 import bge_m3
-from programme import in_scope
-from rerank import rerank_scores
+from common import CHUNKS, EVAL, QUESTIONS, read_jsonl, write_jsonl
+from search import full_text, reranked, scope_mask
 from translate import to_german
 
-ROOT = Path(__file__).resolve().parent.parent
-CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
-QUESTIONS = ROOT / "eval" / "questions_draft.jsonl"
-OUT = ROOT / "eval" / "retrieval_ranks.jsonl"
+OUT = EVAL / "retrieval_ranks.jsonl"
 
 LEXICAL_WEIGHT = 0.2  # chosen on dev from 0.1, 0.2, 0.3, 0.5 and 1
-RERANKED = 10  # candidates per question; 20 is not better on dev and takes twice as long
 MAX_NEEDLESS = 0.05  # share of answerable dev questions that the lenient threshold may refuse
 K1, B = 1.5, 0.75  # usual BM25 defaults
-
-
-def read_jsonl(path: Path) -> list[dict]:
-    """One dict per line of the file."""
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-
-
-def full_text(chunk: dict) -> str:
-    """What is searched and shown of a chunk: its text and the passages it quotes."""
-    return f"{chunk['text']}\n{chunk['context']}".strip()
 
 
 def tokenize(text: str) -> list[str]:
@@ -80,17 +62,6 @@ def bm25_scores(questions: list[str], passages: list[str]) -> np.ndarray:
     return scores
 
 
-def reranked(scores: np.ndarray, questions: list[str], passages: list[str]) -> np.ndarray:
-    """The best candidates of every question get 1 + their reranker score, so that they stay ahead of the others."""
-    result = scores - scores[np.isfinite(scores)].max()  # at most 0, so below every reranked passage
-    # (row, column) of the candidates: every question number RERANKED times, next to the numbers of its best passages
-    rows = np.repeat(np.arange(len(questions)), RERANKED)
-    columns = np.argsort(-scores, axis=1)[:, :RERANKED].ravel()
-    pairs = [(questions[row], passages[column]) for row, column in zip(rows, columns)]
-    result[rows, columns] = 1 + np.array(rerank_scores(pairs))
-    return result
-
-
 def system_scores(questions: list[str], passages: list[str]) -> dict[str, np.ndarray]:
     """One matrix (questions x passages) per system; every system after bge-m3 adds one part to it."""
     german = to_german(questions)
@@ -104,8 +75,8 @@ def system_scores(questions: list[str], passages: list[str]) -> dict[str, np.nda
     }
 
 
-def scope_mask(questions: list[dict], chunks: list[dict]) -> np.ndarray:
-    """True where a chunk applies to the question's programme: its own FStuPO plus the general rules of its level."""
+def programme_mask(questions: list[dict], chunks: list[dict]) -> np.ndarray:
+    """True where a chunk applies to the programme of the asker: its own FStuPO plus the general rules of its level."""
     level = {c["programme"]: c["level"] for c in chunks}
     return np.array([[c["programme"] in (q["programme"], f"FIM (all {level[q['programme']]} programmes)")
                       for c in chunks] for q in questions])
@@ -210,7 +181,8 @@ def self_check() -> None:
     both = {"gold": ["a", "b"]}
     assert recall(both, {"a": 1, "b": 9}, 5) == 0.5
     assert recall(both | {"gold_alt": ["c"]}, {"a": 7, "b": 9, "c": 2}, 5) == 1.0
-    chunks = [{"id": ref + text, "doc": "d", "ref": ref, "text": text} for ref, text in (("a", "x"), ("b", "x"), ("a", "y"))]
+    chunks = [{"id": ref + text, "doc": "d", "ref": ref, "text": text}
+              for ref, text in (("a", "x"), ("b", "x"), ("a", "y"))]
     masks = gold_masks({"id": "q", "gold": ["d#a"], "evidence": {"d#a": ["x", "y"]}}, chunks)
     assert gold_ranks(np.array([0.1, 0.5, 0.9]), masks) == {"d#a": 3}
     assert metrics(both, {"a": 1, "b": 9}) == [True, True, 0.5, False, True, 1.0]
@@ -248,11 +220,8 @@ def print_reports(questions: list[dict], runs: dict[tuple, np.ndarray], ranks: d
 
 def write_ranks(questions: list[dict], ranks: dict[tuple, list[dict]]) -> None:
     """One line per system, scope and question, to look up which questions fail."""
-    with OUT.open("w", encoding="utf-8") as f:
-        for (name, scope), rows in ranks.items():
-            for question, row in zip(questions, rows):
-                record = {"model": name, "scope": scope, "id": question["id"], "ranks": row}
-                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    write_jsonl(OUT, ({"model": name, "scope": scope, "id": question["id"], "ranks": row}
+                      for (name, scope), rows in ranks.items() for question, row in zip(questions, rows)))
 
 
 def main() -> None:
@@ -260,14 +229,14 @@ def main() -> None:
     self_check()
     chunks, questions = read_jsonl(CHUNKS), read_jsonl(QUESTIONS)
     masks = [gold_masks(q, chunks) for q in questions]
-    in_programme = scope_mask(questions, chunks)
+    in_programme = programme_mask(questions, chunks)
     for question, quotes_of, allowed in zip(questions, masks, in_programme):
         reachable = all(allowed[mask].any() for quotes in quotes_of.values() for mask in quotes)
         assert reachable, f"{question['id']}: gold out of scope"
 
     runs = score_runs(questions, chunks, scopes={
         "all": np.ones_like(in_programme),
-        "guessed": np.array([[in_scope(q["question"], c) for c in chunks] for q in questions]),
+        "guessed": scope_mask([q["question"] for q in questions], chunks),
         "programme": in_programme,
     })
     ranks = {run: [gold_ranks(row, mask) for row, mask in zip(scores, masks)] for run, scores in runs.items()}

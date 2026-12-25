@@ -1,7 +1,6 @@
 """Extract clean, section-structured text from the regulation documents.
 
-Usage (from the project root, with .venv active):
-    pip install pymupdf
+Usage (from the project root, needs pymupdf):
     python scripts/extract.py
 
 Reads metadata.csv, processes every file in data/raw/, and writes to data/processed/:
@@ -19,7 +18,6 @@ Steps for every document:
     sudo apt install -y libreoffice-writer
 """
 
-import csv
 import json
 import re
 import subprocess
@@ -28,11 +26,9 @@ from pathlib import Path
 
 import pymupdf
 
-ROOT = Path(__file__).resolve().parent.parent
-METADATA = ROOT / "metadata.csv"
-RAW_DIR = ROOT / "data" / "raw"
+from common import PROCESSED, RAW_DIR, read_metadata
+
 CONVERTED_DIR = RAW_DIR / "converted"
-OUT_DIR = ROOT / "data" / "processed"
 
 # Words after a line-end hyphen that mean "Studien- und ..." (keep the hyphen).
 KEEP_HYPHEN_BEFORE = {"und", "oder", "bzw", "sowie", "bis"}
@@ -242,7 +238,8 @@ def drop_stray_hyphens(text: str) -> str:
 def clean(text: str) -> str:
     """Repair what the conversion to PDF left behind: soft hyphens, superscript sentence numbers, extra spaces."""
     text = re.sub(r"\xad\s*", "", text)  # soft hyphens from the .doc conversion: "beson\xad deren" -> "besonderen"
-    text = re.sub(r"([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\s*", lambda m: f"[{m.group(1).translate(SUPERSCRIPTS)}] ", text)  # "²Die" -> "[2] Die"
+    # "²Die" -> "[2] Die"
+    text = re.sub(r"([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\s*", lambda m: f"[{m.group(1).translate(SUPERSCRIPTS)}] ", text)
     text = SENTENCE_NO_RE.sub(r"[\1] ", text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r" *\n *", "\n", text)
@@ -351,18 +348,17 @@ def process(row: dict) -> None:
 
     text, preamble, sections = extract(pdf, row["doc_type"])
     document = {"metadata": row, "preamble": preamble, "sections": sections}
-    (OUT_DIR / f"{source.stem}.txt").write_text(text, encoding="utf-8")
-    (OUT_DIR / f"{source.stem}.json").write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
+    (PROCESSED / f"{source.stem}.txt").write_text(text, encoding="utf-8")
+    as_json = json.dumps(document, ensure_ascii=False, indent=2)
+    (PROCESSED / f"{source.stem}.json").write_text(as_json, encoding="utf-8")
     print(f"{row['file']}: {len(text):,} chars, {len(sections)} sections")
     warn_about_gaps(sections)
 
 
 def main() -> None:
     """Process every document listed in metadata.csv."""
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with METADATA.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    for row in rows:
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    for row in read_metadata():
         process(row)
 
 
